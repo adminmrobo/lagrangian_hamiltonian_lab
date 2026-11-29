@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "02_hamiltonian.html", "en": "02_hamiltonian.en.html", "zh": "02_hamiltonian.zh.html", "ja": "02_hamiltonian.ja.html", "uz": "02_hamiltonian.uz.html", "ru": "02_hamiltonian.ru.html", "vi": "02_hamiltonian.vi.html"}, "cur": "ja", "auto": true, "key": "lagrangian_hamiltonian_l_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>二枚の地図 ②編 — 合意の地図 — ハミルトニアン</title>
+<meta name="description" content="位置・運動量の地図の上にエネルギー（T + V）の器を立て、いまこの瞬間の矢印を読みます。">
+<meta property="og:type" content="article"><meta property="og:title" content="二枚の地図 ②編 — 合意の地図 — ハミルトニアン"><meta property="og:description" content="位置・運動量の地図の上にエネルギー（T + V）の器を立て、いまこの瞬間の矢印を読みます。">
+<meta property="og:image" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/assets/og/og_02.jpg"><meta property="og:url" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="alternate" hreflang="ko" href="02_hamiltonian.html"><link rel="alternate" hreflang="en" href="02_hamiltonian.en.html"><link rel="alternate" hreflang="zh-CN" href="02_hamiltonian.zh.html"><link rel="alternate" hreflang="ja" href="02_hamiltonian.ja.html"><link rel="alternate" hreflang="uz" href="02_hamiltonian.uz.html"><link rel="alternate" hreflang="ru" href="02_hamiltonian.ru.html"><link rel="alternate" hreflang="vi" href="02_hamiltonian.vi.html"><link rel="alternate" hreflang="x-default" href="02_hamiltonian.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">二枚の<i>地図</i></a><div class="links"><a href="#r05">5番の部屋</a><a href="#r06">6番の部屋</a><a href="#r07">7番の部屋</a><a href="#r08">8番の部屋</a><a href="#r08b">8-1番の部屋</a></div></div></nav>
+<div class="cover"><div class="frame"><img class="art" src="assets/img/cover_02.webp" alt="②編 · 部屋5〜8-1" width="1600" height="900"><span class="cap">②編 · 部屋5〜8-1</span></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">②編 · 部屋5〜8-1</span><h1>合意の地図 — ハミルトニアン</h1><p class="lead">速度の軸を運動量の軸に変え、エネルギーを<b>足すと</b>器ができます。ボールはその器の縁を回ります。</p>
+<p class="byline">文 · アン・サンソン((株)M-Robo 代表) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · 2026-11-19 · v1.4</p></div></header>
+<section><div class="wrap"><div class="three"><h2>初めての方へ — このページを3行で</h2><ul>
+<li><b>何を</b>: 位置・運動量の地図の上にエネルギー（T + V）の器を立て、いまこの瞬間の矢印を読みます。</li><li><b>なぜ大切か</b>: エネルギーが保たれる計算、モメンタム学習、標本抽出、量子力学はすべてこの地図の上で動いています。</li><li><b>業務では</b>: 長時間のシミュレーションがなぜずれるのか、学習がなぜ堂々巡りするのかを説明できます。</li></ul>
+<p>コードや数式を知らなくても大丈夫です。式は助手の箱の中だけにあります。</p>
+<details class="abbr"><summary>原語・略語の説明(開く)</summary><dl><dt>ラグランジアン L</dt><dd>運動エネルギー − 位置エネルギー(T − V)。最適化では 目的 − λ × 条件</dd><dt>ハミルトニアン H</dt><dd>運動エネルギー + 位置エネルギー(T + V)</dd><dt>作用 S</dt><dd>道の上の L をすべて足した点数</dd><dt>λ(ラムダ)、ラグランジュの未定乗数</dt><dd>条件一つの値(影の価格)</dd><dt>運動量 p</dt><dd>質量 × 速度(質量 = 物体がもつ量、kg)</dd><dt>位相空間</dt><dd>位置・運動量の二軸でできた地図</dd><dt>ルジャンドル変換</dt><dd>速度軸を運動量軸に変えて描く式(H = p·v − L)</dd><dt>共役状態変数 μ・q</dt><dd>時間の上の影の価格</dd><dt>SVM·RLHF·HMC</dt><dd>サポートベクターマシン · 人間フィードバックによる強化学習 · ハミルトニアン・モンテカルロ</dd><dt>HNN·LNN</dt><dd>ハミルトニアンニューラルネットワーク · ラグランジアンニューラルネットワーク</dd><dt>KL</dt><dd>二つの確率がどれだけ違うか。距離のように使うが向きがあり対称ではない</dd><dt>記号の読み方</dt><dd>各部屋の助手の箱の下「記号の読み方」に、その部屋に出た記号の読み方と意味があります。例:∂ ラウンドディ(偏微分)、∫ インテグラル(すべて足す)、∇ ナブラ(上り坂の矢印)、λ ラムダ(影の価格)</dd></dl></details></div>
+</div></section>
+<section><div class="wrap"><div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>二つ目の章は足し算の地図だ。軸を一つ変えて描く。</div></div><div class="line r"><img src="assets/chars/moa_e16.webp" alt="モア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">モア</b>私のチームです。いまこの瞬間どこへ向かうかが大事なんですよね。</div></div><div class="line"><img src="assets/chars/sia_e09.webp" alt="シア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">シア</b>私の地図と本当に同じ動きが出てくるんですか？</div></div></div></div></section>
+<section class="room" id="r05"><div class="wrap">
+<div class="roomno">5番の部屋</div>
+<h2>速度の軸を運動量の軸に — 地図を描き直す</h2><p class="muted">運動量 = 質量 × 速度、そして H = T + V</p>
+<div class="tags"><span class="tag src">原資料① The Hamiltonian Operator · @askwhyvalley（1・3番項目）</span><span class="tag how">方法: 軸を一つ変えて描く</span><span class="tag day">日常: 同じ速さの自転車とトラック</span></div>
+<div class="duo">
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — 同じ速さでも自転車とトラックでは止めにくさが違います。</li><li><b>前の部屋の限界</b> — ①編の地図（位置・速度）は質量の違いを軸に入れられません。</li><li><b>解決</b> — 速度の代わりに運動量（質量 × 速度）を軸にし、エネルギーを足して（T + V）見ます。</li></ol><div class="easy"><b>쉽게 말하면</b> — 속도 축을 &quot;얼마나 멈추기 어려운가&quot; 축으로 바꿔 그린 지도가 해밀토니안의 지도입니다.</div></div>
+<div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> ルジャンドル変換という言葉が出てきましたけど、それって地図の描き直しですか？</div></div>
+<p class="saywords"><b>말로 먼저</b> — 속도 대신 &#x27;멈추기 어려운 정도(운동량)&#x27;를 축으로 씁니다. 그러면 빼기였던 점수가 에너지 더하기로 바뀝니다.</p>
+<p><b>学校の数学で見ると</b> — 一次関数（運動量 = 質量 × 速度）、二次関数</p>
+<div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>1kg、2m/s → p = 2、T = 2²/2 = 2J（1番の部屋と同じ）</li><li>2kg, 2m/s → p = 4, T = 4²/4 = 4J</li><li>確認: H = p·v − L = 2·2 − (2 − V) = 2 + V = T + V</li></ol></div>
+<details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品4つと記号の読み方</summary>
+<table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>p = m·v</td><td>運動量</td></tr><tr><td class='m'>T = p²/(2m)</td><td>運動量で書いた運動エネルギー</td></tr><tr><td class='m'>H = T + V</td><td>ハミルトニアン — エネルギーを足した値</td></tr><tr><td class='m'>H = p·v − L</td><td>ルジャンドル変換: ①編の L から H を作る式</td></tr></tbody></table>
+</details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> 速度の代わりに運動量で書いただけなのに、引き算が足し算に変わりました！</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>日常でいえば</h4><p>トラックが同じ速さで来てもより危険なのは、運動量のせいです。</p></div><div class="box ml"><h4>AIでは</h4><p>모멘텀 경사 하강의 &quot;모멘텀&quot;이 바로 이 운동량입니다. 지난 걸음의 기세를 기억합니다. ④편에서 봅니다.</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>軸の名前が一つ変わるだけです。地図に描かれた動きは同じです。同じボールを別の地図に写し描く。速度の軸を運動量の軸に変えるんだ。</div></div><div class="line"><img src="assets/chars/sia_e01.webp" alt="シア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">シア</b>軸の名前が変わるだけなら簡単ですね？</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>質量を変えてみて。右の地図の点は動くのに、左は同じままだよ。</div></div></div>
+<div class="panel"><div class="ph"><b>実験パネル5</b><small>質量を変えてみてください · 速度 2m/s、高さのエネルギー 0</small></div><div id="pp-p05" data-panel="p05"></div><div class="ctrl"><label>質量(kg) <input type="range" min="0.5" max="3" step="0.5" value="1" aria-label="質量"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解説</h4><p>左の地図（位置・速度）の点は、質量が変わってもそのままです。右の地図（位置・運動量）の点は上に上がります。</p><p>二つの地図は同じ動きを描いています。軸が違うだけです。</p></div>
+
+<div class="limit"><b>이 방의 한계</b> — 지도를 바꿔 그렸지만 아직 &quot;지형&quot;은 보지 않았습니다. 이 지도 위에 H를 높이로 세워 봅니다. → 6번 방</div>
+
+<div class="quiz" data-ans="1" data-ok="p = m·v = 2 × 3 = 6입니다." data-no="운동량 = 질량 × 속도입니다."><div class="qq">確認クイズ — 質量 2kg のボールが秒速 3m で動いています。運動量は？</div><div class="opts"><button type="button">5</button><button type="button">6</button><button type="button">1.5</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r06"><div class="wrap">
+<div class="roomno">6番の部屋</div>
+<h2>位相空間の器</h2><p class="muted">位置・運動量の二つの軸の上に H を高さとして立てると器になる</p>
+<div class="tags"><span class="tag src">原資料① The Hamiltonian Operator · @askwhyvalley（例(c) 調和振動子）</span><span class="tag how">方法: 高さ = エネルギーの地図</span><span class="tag day">日常: ブランコ</span></div>
+<div class="duo">
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — ばねにつないだボールが揺れる様子を一枚の地図で見たいのです。</li><li><b>前の部屋の限界</b> — 時間に対する位置のグラフだけでは、速度と位置を一緒に見にくいです。</li><li><b>解決</b> — 位置と運動量を二つの軸にし、エネルギー H を高さとして立てると器ができます。</li></ol><div class="easy"><b>簡単に言うと</b> — ブランコは高さと速さが絶えず変わりますが、二つを合わせたエネルギーは同じままです。</div></div>
+<div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> 位相空間ですか？「位相」という言葉からもう難しいです。</div></div>
+<p class="saywords"><b>まず言葉で</b> — 位置と運動量を床に敷き、エネルギーを高さとして立てると器になります。エネルギーが同じ場所をつなぐと丸になります。</p>
+<p><b>学校の数学で見ると</b> — 円の方程式 x² + y² = r²、二次関数のグラフ</p>
+<div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>出発の位置 1、運動量 0 → H = ½·0² + ½·1² = 0.5</li><li>H = 0.5 の場所は q² + p² = 1、半径 1 の円です。</li><li>出発の位置を 2 にすると H = 2、半径 2 の円</li></ol></div>
+<details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品4つと記号の読み方</summary>
+<table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>q</td><td>位置</td></tr><tr><td class='m'>p</td><td>運動量</td></tr><tr><td class='m'>H = ½p² + ½q²</td><td>ばねのエネルギー（質量 1、ばねの強さ 1）</td></tr><tr><td class='m'>H = 一定</td><td>同じ高さの丸い線（等高線）の上を回る</td></tr></tbody></table>
+</details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> 円の方程式が出てきました！エネルギーが同じ場所をつなぐと円になるんですね。</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>日常でいえば</h4><p>ブランコをもっと高く押すと、より大きな円を描きます。エネルギーがより大きいからです。</p></div><div class="box ml"><h4>AIでは</h4><p>器のシリーズの誤差の器と形が同じです。ただし、ここでは底へ下りずに縁を回ります。理由は7番の部屋で見ます。</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>ブランコを思い浮かべれば十分です。高さと速さは変わっても合計は同じです。位置と運動量を床に敷き、エネルギーを高さとして立てたんだ。</div></div><div class="line"><img src="assets/chars/sia_e19.webp" alt="シア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">シア</b>器だ！器のシリーズと同じですね！</div></div><div class="line r"><img src="assets/chars/moa_e09.webp" alt="モア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">モア</b>じゃあ、ボールは器の底へ転がり落ちるんですか？</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>出発点を引っ張ってみて。ボールが回る円の大きさが変わるよ。</div></div></div>
+<div class="panel"><div class="ph"><b>実験パネル6</b><small>出発点（赤い点）を引っ張ってください · 丸い線 = 同じエネルギー</small></div><div id="pp-p06" data-panel="p06"></div><div class="ctrl"></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解説</h4><p>出発点を外側に引っ張るほど H が大きくなり、円も大きくなります。</p><p>ボールは出発した高さの丸い線に沿って回ります。エネルギーは減らないので、底へ下りることはありません。</p></div>
+
+<div class="limit"><b>この部屋の限界</b> — なぜ下りずに回るのかは、まだ説明していません。矢印を描いてみる必要があります。→ 7番の部屋</div>
+
+<div class="quiz" data-ans="1" data-ok="H = ½·0² + ½·2² = 2입니다." data-no="H = ½p² + ½q²에 q = 2, p = 0을 넣어 보세요."><div class="qq">確認クイズ — 出発の位置 2、運動量 0 のばねボールのエネルギー H は？</div><div class="opts"><button type="button">1</button><button type="button">2</button><button type="button">4</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r07"><div class="wrap">
+<div class="roomno">7番の部屋</div>
+<h2>器を回る矢印 — ハミルトンの式</h2><p class="muted">矢印が上り坂と直角なので下りない</p>
+<div class="tags"><span class="tag src">原資料① The Hamiltonian Operator · @askwhyvalley（2番項目）</span><span class="tag how">方法: 今いる場所の矢印を描く</span><span class="tag day">日常: 山の中腹を巡る遊歩道</span></div>
+<div class="duo">
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — ボールがいまこの瞬間どこへ向かうのかを知りたいのです。</li><li><b>前の部屋の限界</b> — 6番の部屋の器だけを見ると、ボールは底へ転がりそうに見えます。</li><li><b>解決</b> — ハミルトンの式で矢印を描くと、上り坂と直角になります。だから縁を回ります。</li></ol><div class="easy"><b>簡単に言うと</b> — 山の中腹の遊歩道は、登りも下りもせず同じ高さを進みます。ボールの矢印がその道です。</div></div>
+<div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> ハミルトンの式は二行ありますね。なぜ一方にマイナスが付くんですか？</div></div>
+<p class="saywords"><b>まず言葉で</b> — 今いる場所の上り坂の向きを90度回した方向へ動きます。だから高さ（エネルギー）は変わらず、縁を回ります。</p>
+<p><b>学校の数学で見ると</b> — 微分（傾き）、ベクトルの内積（直角なら 0）</p>
+<div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>場所 (1, 0): 上り坂 ∇H = (1, 0)</li><li>進む向き = (p, −q) = (0, −1) — 下向き</li><li>二つの矢印の重なり点数 1 × 0 + 0 × (−1) = 0 → 直角</li></ol></div>
+<details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品4つと記号の読み方</summary>
+<table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>q̇ = ∂H/∂p</td><td>位置が変わる速さ = H を運動量で微分</td></tr><tr><td class='m'>ṗ = −∂H/∂q</td><td>運動量が変わる速さ = H を位置で微分してマイナス</td></tr><tr><td class='m'>∇H = (∂H/∂q, ∂H/∂p)</td><td>上り坂の矢印（勾配）</td></tr><tr><td class='m'>(q̇, ṗ) · ∇H = 0</td><td>進む向きと上り坂が直角</td></tr></tbody></table>
+<div class="symread"><b>記号の読み方</b><span><b>q̇</b> キュー・ドット — 位置が 1秒あたりに変わる量（速度）</span><span><b>ṗ</b> ピー・ドット — 運動量が 1秒あたりに変わる量</span><span><b>∂</b> ラウンド・ディー（偏微分）— 他はそのままにして一つだけ少し変えたときの変化の割合</span><span><b>∇</b> ナブラ — もっとも急な上り坂の矢印</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> マイナスが一つあるだけで、矢印が90度回るんですね！</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>日常でいえば</h4><p>勾配降下法はボールを下り坂へ転がし、ハミルトンの式はボールを縁の方へ回します。</p></div><div class="box ml"><h4>AIでは</h4><p>경사 하강(−∇H)은 바닥으로, 해밀턴 화살표는 둘레로 갑니다. ∇ 특별편의 &quot;도는 학습(GAN)&quot;도 이렇게 도는 화살표가 문제였습니다.</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>&quot;왜 바닥으로 안 굴러갈까?&quot;가 이 방의 질문입니다. 화살표 두 개만 보면 풀립니다.</div></div><div class="line r"><img src="assets/chars/moa_e09.webp" alt="モア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">モア</b>器なのに、なぜ底へ転がらないんですか？</div></div><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>矢印を描いてみればわかる。上り坂の矢印と進む矢印を一緒に見よう。</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>時間を動かしてみて。二つの矢印がいつも直角か確かめて。</div></div></div>
+<div class="panel"><div class="ph"><b>実験パネル7</b><small>時間を動かしてください · グレー = 上り坂、オレンジ = 進む向き</small></div><div id="pp-p07" data-panel="p07"></div><div class="ctrl"><label>時間 t <input type="range" min="0" max="6.25" step="0.25" value="0" aria-label="時間"></label><button type="button" data-toggle="grad" class="on">上り坂の矢印</button></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解説</h4><p>どの時刻でも、オレンジの矢印（進む向き）はグレーの矢印（上り坂）と直角です。</p><p>だからボールは高さ（エネルギー）を変えず、時計回りに一周します。一周は約 6.28秒（2π）です。</p></div>
+<div class="box aicheck"><h4>AIの判断コーナー — そのまま信じてよいか?</h4><p><b>AIの答え</b> AIが描いた位相の地図では、摩擦のないばねのボールが器の底（原点）へ吸い込まれました。</p><p><b>確かめる質問</b> 摩擦がないのに、エネルギー（高さ）は減れるでしょうか？ 矢印が上り坂と直角かを見てください。</p><details><summary>確認結果を見る</summary><p>減ることはありません。摩擦がなければ縁を回るはずです。底へ吸い込まれるなら、式に摩擦が紛れ込んだか、計算の歩み方が間違っています（12・13番の部屋）。</p></details></div>
+<div class="limit"><b>この部屋の限界</b> — 器の形はばねだから生じました。他の形の底でも通用するでしょうか？ → 8番の部屋</div>
+
+<div class="quiz" data-ans="1" data-ok="가는 쪽과 오르막의 겹침 점수가 0, 직각입니다." data-no="패널에서 회색과 주황 화살표의 각도를 보세요."><div class="qq">確認クイズ — ハミルトンの矢印が器の底へ下りないのはなぜ？</div><div class="opts"><button type="button">ボールが軽すぎるから</button><button type="button">進む矢印が上り坂と直角だから</button><button type="button">器が平らだから</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r08"><div class="wrap">
+<div class="roomno">8番の部屋</div>
+<h2>テイラーで見ると、どの底もばね</h2><p class="muted">底の近くを拡大すると、どんな地形も器（二次関数）になる</p>
+<div class="tags"><span class="tag src">原資料② Taylor Series · @askwhyvalley</span><span class="tag how">方法: 傾きと曲がりで近似する</span><span class="tag day">日常: 地球は丸いが、運動場は平ら</span></div>
+<div class="duo">
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — 振り子（振り子時計のおもり）の高さのエネルギーは 1 − cos q なので、ばねとは形が違います。</li><li><b>前の部屋の限界</b> — 6・7番の部屋の器は、ばねのときにだけ正確です。</li><li><b>解決</b> — テイラー級数で底の近くを拡大すると、どんな地形も二次関数（器）になります。</li></ol><div class="easy"><b>簡単に言うと</b> — 地球は丸くても運動場の大きさで見れば平らに見えるように、底の近くの地形は器に見えます。</div></div>
+<div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> テイラー級数は項が延々と続きますが、どこまで使えばいいんですか？</div></div>
+<p class="saywords"><b>まず言葉で</b> — 底の近くを大きく拡大すると、どんな形も二次関数（器）のように見えます。値・傾き・曲がりを順に足していくのがテイラー級数です。</p>
+<p><b>学校の数学で見ると</b> — 多項式、微分（傾き）、二階導関数（曲がり）</p>
+<div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>q = 0.5 での実際の 1 − cos 0.5 ≈ 0.1224</li><li>器による近似 0.5²/2 = 0.125</li><li>差は約 2.1% — 底の近くではほぼ同じです。</li><li>原資料②の e^x：x = 1 で 1次 2、2次 2.5、3次 2.667、実際 2.718</li></ol></div>
+<details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品4つと記号の読み方</summary>
+<table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>f(a)</td><td>0番目の項: その点の値</td></tr><tr><td class='m'>f′(a)(x − a)</td><td>1番目の項: 傾き</td></tr><tr><td class='m'>f″(a)(x − a)²/2!</td><td>2番目の項: 曲がり — 器の形</td></tr><tr><td class='m'>1 − cos q ≈ q²/2</td><td>振り子の底の近く = ばね</td></tr></tbody></table>
+<div class="symread"><b>記号の読み方</b><span><b>e^</b> e — 約 2.718 の数、e^x は e を x 回掛けた値</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> 底では傾きが 0 なので、2番目の項から見ればいいんですね！</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>日常でいえば</h4><p>振れが小さいとき、振り子時計がばねのように一定のリズムで揺れる理由です。</p></div><div class="box ml"><h4>AIでは</h4><p>勾配降下法は 1番目の項（傾き）だけ、ニュートン法は 2番目の項（曲がり、ヘッセ行列）まで使います。学習地形の底の近くが器に見えるのも、この 2番目の項のおかげです。</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>運動場が平らに見えるのと同じ理屈だ。拡大して見る練習です。振り子時計の底はばねと形が違う。それでも器だろうか？</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盤ボット" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">アバボット</b>形が違うなら、7番の部屋の話は全部無駄じゃないですか！</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>振れの大きさを大きくしてみて。どこまで器と同じか。</div></div></div>
+<div class="panel"><div class="ph"><b>実験パネル8</b><small>原資料② 描き直し · 関数を選び、x（または q）を変えてください</small></div><div id="pp-p08" data-panel="p08"></div><div class="ctrl"><button type="button" data-v="pend" class="on">振り子 1 − cos q</button><button type="button" data-v="exp">原資料② e^x</button><button type="button" data-v="sin">原資料② sin x</button><label>x <input type="range" min="0" max="2.5" step="0.1" value="0.5" aria-label="位置"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解説</h4><p>q が 0.5 以下なら差は 2% ほどです。2 付近に大きくなると差が広がります。</p><p>바닥 근처에서는 모든 지형이 그릇입니다. 그래서 7번 방의 &quot;둘레를 도는 화살표&quot;가 어디서나 통합니다.</p><p>原資料②の e^x・sin x のボタンでは、次数を上げるほど広い範囲で近似が合います。原資料の札の誤植（e^x の 2次、sin x の 3・5次）は、このパネルで正して書きました。</p></div>
+
+<div class="limit"><b>この部屋の限界</b> — ここまでは二つの地図を別々に見ました。同じ動きを並べて比べてみます。→ 8-1番の部屋</div>
+
+<div class="quiz" data-ans="2" data-ok="바닥에서는 기울기가 0이고, 2번째 항이 그릇 모양을 정합니다." data-no="원자료 ②의 &quot;2nd term (curvature)&quot;을 보세요."><div class="qq">確認クイズ — テイラー級数で底の形（器）を決める項は？</div><div class="opts"><button type="button">0番目の項（値）</button><button type="button">1番目の項（傾き）</button><button type="button">2番目の項（曲がり）</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r08b"><div class="wrap">
+<div class="roomno">8-1番の部屋</div>
+<h2>二つの地図を並べて</h2><p class="muted">同じばねが、左の地図では鞍、右の地図では器になる</p>
+<div class="tags"><span class="tag src">比較カード · 形式の参考 原資料③ Lagrange Multipliers · matharium</span><span class="tag how">方法: 同じ動きを二つの地図に一緒に描く</span><span class="tag day">日常: 同じ町の路線図と地形図</span></div>
+<div class="duo">
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — 二つの地図が本当に同じ動きを描いているのか確かめたいのです。</li><li><b>前の部屋の限界</b> — ①・②編は地図を一枚ずつ別々に見ました。</li><li><b>解決</b> — 同じ時刻の点を二つの地図に一緒に描いて比べます。</li></ol><div class="easy"><b>簡単に言うと</b> — 路線図と地形図は見た目が違っても、同じ町を描いています。</div></div>
+<div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> 左は鞍で右は器なのに、どうして同じ動きなんですか？</div></div>
+<p class="saywords"><b>まず言葉で</b> — 同じ瞬間を二つの地図に一緒に写します。右のエネルギーは変わらず、左の点数は絶えず変わります。</p>
+<p><b>学校の数学で見ると</b> — 円の方程式、双曲線（鞍の等高線）、三角関数 cos・sin</p>
+<div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>t = 1: 位置 cos 1 ≈ 0.54、運動量 −sin 1 ≈ −0.84</li><li>H = ½(0.84² + 0.54²) = 0.50 そのまま</li><li>L = ½(0.84²) − ½(0.54²) ≈ 0.21 — 時間とともに変わります。</li></ol></div>
+<details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品3つと記号の読み方</summary>
+<table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>L = ½v² − ½q²</td><td>左の地図の高さ — 鞍</td></tr><tr><td class='m'>H = ½p² + ½q²</td><td>右の地図の高さ — 器</td></tr><tr><td class='m'>q = cos t, p = v = −sin t</td><td>二つの地図が一緒に見つけた答え</td></tr></tbody></table>
+</details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> H は同じなのに L は変わり続けますね。だから左は道全体を足し合わせて見る必要があるんですね。</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>日常でいえば</h4><p>同じ旅を時刻表に書くこともできますし、地図に線を引くこともできます。</p></div><div class="box ml"><h4>AIでは</h4><p>同じ問題を別の変数で書き直すと解きやすくなることが多いです。元の問題と双対問題（③編の SVM）がその例です。</p></div></div>
+<figure class="fig"><img src="assets/fig/compare_card.svg" alt="ラグランジアン vs ハミルトニアン 比較カード" width="1080" height="1350" loading="lazy"><figcaption>比較カード — 同じばねを描いた二枚の地図 · 形式の参考 matharium「Lagrange Multipliers」· 内容はこのページで新たに書いたもの</figcaption></figure>
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>二つの地図は競争相手ではなく、同じ町を描いた二通りの絵です。</div></div><div class="line"><img src="assets/chars/sia_e01.webp" alt="シア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">シア</b>カード一枚に二つの地図が全部入っているんですね！</div></div><div class="line r"><img src="assets/chars/moa_e09.webp" alt="モア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">モア</b>同じ瞬間に二つの点が本当に同じ位置を指しているか見てみましょう。</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>時間を動かしてみて。右のエネルギーの数字に注目して。</div></div></div>
+<div class="panel"><div class="ph"><b>実験パネル8-1</b><small>時間を動かしてください · 左の等高線 = 鞍、右 = 器</small></div><div id="pp-p081" data-panel="p081"></div><div class="ctrl"><label>時間 t <input type="range" min="0" max="6.25" step="0.25" value="1" aria-label="時間"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解説</h4><p>二つの点はいつも同じ位置を指しています。同じ動きを別の軸で描いただけです。</p><p>右の H は 0.5 から変わりません。左の L は変わり続けるので、道全体を足し合わせてこそ意味が出てきます。</p></div>
+
+<div class="limit"><b>この部屋の限界</b> — 二つの地図は解き方が違うだけで答えは同じです。次は、AIモデルの中で各地図がどこに使われるかを見ます。→ ③編</div>
+
+<div class="quiz" data-ans="1" data-ok="H = T + V는 그대로입니다(에너지 보존)." data-no="패널에서 시간을 움직이며 두 숫자를 비교해 보세요."><div class="qq">確認クイズ — ばねが揺れている間、変わらない値は？</div><div class="opts"><button type="button">ラグランジアン L</button><button type="button">ハミルトニアン H</button><button type="button">位置 q</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section><div class="wrap"><div class="next"><a href="01_lagrangian.html">← ①編</a><a href="03_ai_lagrangian.html">③編 AIの中のラグランジアン — 柵のある学習 →</a></div></div></section><section id="kg"><div class="wrap"><h2>知識索引 — このページで探す</h2>
+<p class="muted">このページに出た部屋と概念をまとめました。検索して、「解説を見る」で本文に戻れます。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="muted">知識索引を出典付きでファイルにダウンロードします。Zotero(BibTeX・RIS)、Protégé(Turtle)、Neo4j・Gephi(CSV)、複数ページの統合(kg.json)に使えます。</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "02_hamiltonian", "series": "두 장의 지도", "nodes": [{"id": "lab:room/r05", "type": "Concept", "label": {"ko": "속도 축을 운동량 축으로 — 지도 바꿔 그리기", "en": "Legendre transform: velocity to momentum", "ja": "速度の軸を運動量の軸に — 地図を描き直す"}, "anchor": "#r05", "desc": "운동량 = 질량 × 속도, 그리고 H = T + V", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r06", "type": "Concept", "label": {"ko": "위상 공간의 그릇", "en": "Phase-space bowl (Hamiltonian)", "ja": "位相空間の器"}, "anchor": "#r06", "desc": "위치·운동량 두 축 위에 H를 높이로 세우면 그릇이 된다", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r07", "type": "Concept", "label": {"ko": "그릇을 도는 화살표 — 해밀턴 식", "en": "Hamilton's equations", "ja": "器を回る矢印 — ハミルトンの式"}, "anchor": "#r07", "desc": "화살표가 오르막과 직각이라 내려가지 않는다", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r08", "type": "Concept", "label": {"ko": "테일러로 보면 모든 바닥은 용수철", "en": "Taylor series: every minimum is a spring", "ja": "テイラーで見ると、どの底もばね"}, "anchor": "#r08", "desc": "바닥 근처를 확대하면 어떤 지형도 그릇(이차함수)이 된다", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r08b", "type": "Concept", "label": {"ko": "두 지도 나란히", "en": "Lagrangian vs Hamiltonian side by side", "ja": "二つの地図を並べて"}, "anchor": "#r08b", "desc": "같은 용수철이 왼쪽 지도에서는 안장, 오른쪽 지도에서는 그릇", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/lagrangian", "type": "Concept", "label": {"ko": "라그랑지안(T − V)", "en": "Lagrangian", "ja": "ラグランジアン(T − V)"}, "anchor": "#r02", "desc": "길 전체에 점수를 매기는 지도", "page": "01_lagrangian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/hamiltonian", "type": "Concept", "label": {"ko": "해밀토니안(T + V)", "en": "Hamiltonian", "ja": "ハミルトニアン(T + V)"}, "anchor": "#r06", "desc": "지금 이 순간의 화살표를 보는 지도", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:topic/hamiltonian", "type": "Topic", "label": {"ko": "해밀토니안", "en": "Hamiltonian formulation", "ja": "ハミルトニアン"}, "page": "02_hamiltonian", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}, {"id": "lab:topic/lagrangian-mechanics", "type": "Topic", "label": {"ko": "라그랑지안", "en": "Lagrangian formulation", "ja": "ラグランジアン"}, "page": "02_hamiltonian", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}, {"id": "lab:topic/taylor-approximation", "type": "Topic", "label": {"ko": "테일러 근사", "en": "Taylor approximation", "ja": "テイラー近似"}, "page": "02_hamiltonian", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 2, "via": "rehang-2026-11-24"}], "edges": [{"s": "lab:room/r05", "p": "motivates", "o": "lab:room/r06"}, {"s": "lab:room/r06", "p": "motivates", "o": "lab:room/r07"}, {"s": "lab:room/r07", "p": "motivates", "o": "lab:room/r08"}, {"s": "lab:room/r08", "p": "motivates", "o": "lab:room/r08b"}, {"s": "lab:concept/hamiltonian", "p": "usedIn", "o": "lab:room/r06"}, {"s": "lab:concept/hamiltonian", "p": "usedIn", "o": "lab:room/r07"}, {"s": "lab:concept/lagrangian", "p": "relatedTo", "o": "lab:concept/hamiltonian"}, {"s": "lab:concept/hamiltonian", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r06", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:concept/lagrangian", "p": "lab:broader", "o": "lab:topic/lagrangian-mechanics", "anchor": "#r02", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:room/r05", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r05", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:room/r06", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r06", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:room/r07", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r07", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:room/r08", "p": "lab:broader", "o": "lab:topic/taylor-approximation", "anchor": "#r08", "confidence": "high", "via": "rehang-2026-11-24"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:room/r05", "@type": "Concept", "skos:prefLabel": [{"@value": "속도 축을 운동량 축으로 — 지도 바꿔 그리기", "@language": "ko"}, {"@value": "Legendre transform: velocity to momentum", "@language": "en"}], "skos:definition": "운동량 = 질량 × 속도, 그리고 H = T + V", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r05"}, {"@id": "urn:lab:room/r06", "@type": "Concept", "skos:prefLabel": [{"@value": "위상 공간의 그릇", "@language": "ko"}, {"@value": "Phase-space bowl (Hamiltonian)", "@language": "en"}], "skos:definition": "위치·운동량 두 축 위에 H를 높이로 세우면 그릇이 된다", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r06"}, {"@id": "urn:lab:room/r07", "@type": "Concept", "skos:prefLabel": [{"@value": "그릇을 도는 화살표 — 해밀턴 식", "@language": "ko"}, {"@value": "Hamilton's equations", "@language": "en"}], "skos:definition": "화살표가 오르막과 직각이라 내려가지 않는다", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r07"}, {"@id": "urn:lab:room/r08", "@type": "Concept", "skos:prefLabel": [{"@value": "테일러로 보면 모든 바닥은 용수철", "@language": "ko"}, {"@value": "Taylor series: every minimum is a spring", "@language": "en"}], "skos:definition": "바닥 근처를 확대하면 어떤 지형도 그릇(이차함수)이 된다", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r08"}, {"@id": "urn:lab:room/r08b", "@type": "Concept", "skos:prefLabel": [{"@value": "두 지도 나란히", "@language": "ko"}, {"@value": "Lagrangian vs Hamiltonian side by side", "@language": "en"}], "skos:definition": "같은 용수철이 왼쪽 지도에서는 안장, 오른쪽 지도에서는 그릇", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r08b"}, {"@id": "urn:lab:concept/lagrangian", "@type": "Concept", "skos:prefLabel": [{"@value": "라그랑지안(T − V)", "@language": "ko"}, {"@value": "Lagrangian", "@language": "en"}], "skos:definition": "길 전체에 점수를 매기는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html#r02"}, {"@id": "urn:lab:concept/hamiltonian", "@type": "Concept", "skos:prefLabel": [{"@value": "해밀토니안(T + V)", "@language": "ko"}, {"@value": "Hamiltonian", "@language": "en"}], "skos:definition": "지금 이 순간의 화살표를 보는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r06"}, {"@id": "lab:topic/hamiltonian", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "해밀토니안", "@language": "ko"}, {"@value": "Hamiltonian formulation", "@language": "en"}]}, {"@id": "lab:topic/lagrangian-mechanics", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "라그랑지안", "@language": "ko"}, {"@value": "Lagrangian formulation", "@language": "en"}]}, {"@id": "lab:topic/taylor-approximation", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "테일러 근사", "@language": "ko"}, {"@value": "Taylor approximation", "@language": "en"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "askwhyvalley_hamiltonian", "type": "graphic", "title": "The Hamiltonian Operator (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}, "note": "사용자 제공 이미지. 다시 그려 실험 패널로 바꿈"}, {"id": "askwhyvalley_taylor", "type": "graphic", "title": "Taylor Series (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "matharium_lagrange", "type": "graphic", "title": "Lagrange Multipliers (infographic)", "author": [{"literal": "matharium"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "greydanus2019", "type": "paper-conference", "title": "Hamiltonian Neural Networks", "author": [{"family": "Greydanus"}, {"family": "Dzamba"}, {"family": "Yosinski"}], "issued": {"date-parts": [[2019]]}, "container-title": "NeurIPS"}, {"id": "cranmer2020", "type": "article", "title": "Lagrangian Neural Networks", "author": [{"family": "Cranmer"}], "issued": {"date-parts": [[2020]]}}, {"id": "chen2018", "type": "paper-conference", "title": "Neural Ordinary Differential Equations", "author": [{"family": "Chen"}], "issued": {"date-parts": [[2018]]}, "container-title": "NeurIPS"}, {"id": "su2014", "type": "paper-conference", "title": "A Differential Equation for Modeling Nesterov's Accelerated Gradient Method", "author": [{"family": "Su"}, {"family": "Boyd"}, {"family": "Candès"}], "issued": {"date-parts": [[2014]]}}, {"id": "ramsauer2020", "type": "article", "title": "Hopfield Networks is All You Need", "author": [{"family": "Ramsauer"}], "issued": {"date-parts": [[2020]]}}, {"id": "romer_am", "type": "book", "title": "Advanced Macroeconomics", "author": [{"family": "Romer", "given": "David"}], "publisher": "McGraw-Hill"}]</script>
+<script type="application/json" id="page-meta">{"title": "02_hamiltonian", "series": "二枚の地図", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2026-11-19", "version": "v1.4", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "두 장의 지도", "language": ["ja"], "translationOf": "02_hamiltonian.html"}</script>
+<footer><div class="wrap">
+<h3>出典</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>資料</th><th>このページで使った場所</th></tr></thead><tbody>
+<tr><td>[1]</td><td>@askwhyvalley、インフォグラフィック「The Hamiltonian Operator」(ユーザー提供画像、2026-11-19 確認)</td><td>部屋5〜7、19〜20。式を書き直して実験パネルに変えたもの。画像は貼り付けていません</td></tr>
+<tr><td>[2]</td><td>@askwhyvalley、インフォグラフィック「Taylor Series」(ユーザー提供画像)</td><td>部屋8</td></tr>
+<tr><td>[3]</td><td>matharium、インフォグラフィック「Lagrange Multipliers」(ユーザー提供画像)</td><td>部屋4、比較カードの形式</td></tr>
+<tr><td>[4]</td><td>Greydanus ほか(2019)「Hamiltonian Neural Networks」、Cranmer ほか(2020)「Lagrangian Neural Networks」、Chen ほか(2018)「Neural Ordinary Differential Equations」、Su・Boyd・Candès(2014)、Ramsauer ほか(2020)「Hopfield Networks is All You Need」</td><td>部屋12・14・21・22で、名前・年・一行の事実だけ紹介</td></tr>
+<tr><td>[5]</td><td>D. Romer「Advanced Macroeconomics」— ラムゼー・重複世代・投資の枠組みの解き方</td><td>部屋15〜18で解き方を紹介(主張はしない)</td></tr>
+</tbody></table></div>
+<h3>原典と違えて書いた箇所</h3>
+<p>原資料②の e^x 例の二次の注記「1 + x x x²/2」は、このページでは 1 + x + x²/2 に、sin x 例の三次の注記「x − x²/6」は x − x³/6 に直します。原資料①の記号箱の「Hamiltonion」は Hamiltonian に直します。原資料③の例には λ の値が抜けているため、λ = √2/2 を補って書きます。</p>
+<h3>例示値・説明用の数字</h3>
+<p>配達ロボットの速度・危険、答えA・Bの確率、SVMの点4つ、賃金・利子・ケーキ・貯蓄率の数値は説明のために作った例示値です。すべての「数字で一度やってみる」は build/check_numbers.py で検算しています。</p>
+<p>キャラクターの名前・設定・絵は著作権者アン・サンソンの許可なく使用できません。キャラクター絵:fruitfly-lab-expressions。</p>
+<p>文 · アン・サンソン((株)M-Robo 代表) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · 2026-11-19 · v1.4</p>
+<p><a href="index.html">目次</a> · <a href="00_orientation.html">0編</a> · <a href="01_lagrangian.html">①編</a> · <a href="02_hamiltonian.html">②編</a> · <a href="03_ai_lagrangian.html">③編</a> · <a href="04_ai_hamiltonian.html">④編</a> · <a href="05_economics.html">⑤編</a> · <a href="06_quantum.html">⑥編</a> · <a href="07_duel.html">⑦編</a> · <a href="https://github.com/adminmrobo/lagrangian_hamiltonian_lab">リポジトリ</a></p>
+</div></footer>
+<script src="assets/panels.ja.js"></script>
+</body></html>

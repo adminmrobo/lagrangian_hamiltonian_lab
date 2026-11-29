@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "05_economics.html", "en": "05_economics.en.html", "zh": "05_economics.zh.html", "ja": "05_economics.ja.html", "uz": "05_economics.uz.html", "ru": "05_economics.ru.html", "vi": "05_economics.vi.html"}, "cur": "ja", "auto": true, "key": "lagrangian_hamiltonian_l_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Two maps Part ⑤ — Two maps of economics — one scene vs. endless time</title>
+<meta name="description" content="We see whether the growth, saving, and investment models of macroeconomics fall on one of the two maps.">
+<meta property="og:type" content="article"><meta property="og:title" content="Two maps Part ⑤ — Two maps of economics — one scene vs. endless time"><meta property="og:description" content="We see whether the growth, saving, and investment models of macroeconomics fall on one of the two maps.">
+<meta property="og:image" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/assets/og/og_05.jpg"><meta property="og:url" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/05_economics.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="alternate" hreflang="ko" href="05_economics.html"><link rel="alternate" hreflang="en" href="05_economics.en.html"><link rel="alternate" hreflang="zh-CN" href="05_economics.zh.html"><link rel="alternate" hreflang="ja" href="05_economics.ja.html"><link rel="alternate" hreflang="uz" href="05_economics.uz.html"><link rel="alternate" hreflang="ru" href="05_economics.ru.html"><link rel="alternate" hreflang="vi" href="05_economics.vi.html"><link rel="alternate" hreflang="x-default" href="05_economics.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">二枚の<i>地図</i></a><div class="links"><a href="#r15">Room 15</a><a href="#r16">Room 16</a><a href="#r17">Room 17</a><a href="#r18">Room 18</a></div></div></nav>
+<div class="cover"><div class="frame"><img class="art" src="assets/img/cover_05.webp" alt="⑤編 · 部屋15〜18" width="1600" height="900"><span class="cap">⑤編 · 部屋15〜18</span></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">⑤編 · 部屋15〜18</span><h1>経済学の二つの地図 — 一つの場面 vs 終わりのない時間</h1><p class="lead">一つの場面・二期間の選択はラグランジアン、終わりなく続く時間の選択はハミルトニアン。マクロ経済学の中でも二つの地図に分かれます。</p>
+<p class="byline">文 · アン・サンソン((株)M-Robo 代表) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · 2026-11-19 · v1.4</p></div></header>
+<section><div class="wrap"><div class="three"><h2>初めての方へ — このページを3行で</h2><ul>
+<li><b>何を</b>: マクロ経済学の成長・貯蓄・投資モデルが二つの地図のどちらで解けるかを見ます。</li><li><b>なぜ大事か</b>: λ(一つの場面の影の価格)とμ・q(時間上の影の価格)が、AIの影の価格と同じ位置にあります。</li><li><b>仕事では</b>: 貯蓄率・投資の判断を影の価格で説明できるようになります。</li></ul>
+<p>コードや数式を知らなくても大丈夫です。式は助手の箱の中だけにあります。</p>
+<details class="abbr"><summary>原語・略語の説明(開く)</summary><dl><dt>ラグランジアン L</dt><dd>運動エネルギー − 位置エネルギー(T − V)。最適化では 目的 − λ × 条件</dd><dt>ハミルトニアン H</dt><dd>運動エネルギー + 位置エネルギー(T + V)</dd><dt>作用 S</dt><dd>道の上の L をすべて足した点数</dd><dt>λ(ラムダ)、ラグランジュの未定乗数</dt><dd>条件一つの値(影の価格)</dd><dt>運動量 p</dt><dd>質量 × 速度(質量 = 物体がもつ量、kg)</dd><dt>位相空間</dt><dd>位置・運動量の二軸でできた地図</dd><dt>ルジャンドル変換</dt><dd>速度軸を運動量軸に変えて描く式(H = p·v − L)</dd><dt>共役状態変数 μ・q</dt><dd>時間の上の影の価格</dd><dt>SVM·RLHF·HMC</dt><dd>サポートベクターマシン · 人間フィードバックによる強化学習 · ハミルトニアン・モンテカルロ</dd><dt>HNN·LNN</dt><dd>ハミルトニアンニューラルネットワーク · ラグランジアンニューラルネットワーク</dd><dt>KL</dt><dd>二つの確率がどれだけ違うか。距離のように使うが向きがあり対称ではない</dd><dt>記号の読み方</dt><dd>各部屋の助手の箱の下「記号の読み方」に、その部屋に出た記号の読み方と意味があります。例:∂ ラウンドディ(偏微分)、∫ インテグラル(すべて足す)、∇ ナブラ(上り坂の矢印)、λ ラムダ(影の価格)</dd></dl></details></div>
+</div></section>
+<section><div class="wrap"><div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>経済学者も同じ二つの地図を使う。時点がいくつあるかが分かれ道です。</div></div><div class="line"><img src="assets/chars/sia_e01.webp" alt="シア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">シア</b>一つの場面なら私のチームですよね?</div></div><div class="line r"><img src="assets/chars/moa_e09.webp" alt="モア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">モア</b>終わりのない時間なら私のチームです。</div></div></div></div></section>
+<section class="room" id="r15"><div class="wrap">
+<div class="roomno">部屋15</div>
+<h2>ソローモデルと黄金律 — 一つの場面のラグランジアン</h2><p class="muted">定常状態で消費を最も大きくする貯蓄率</p>
+<div class="tags"><span class="tag src">このページで新しく作った実験・例の数値</span><span class="tag how">方法: 柵の中で消費を最大に</span><span class="tag day">日常: 月給からいくら貯めるか</span></div>
+<div class="duo">
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — ある国が所得の何%を貯蓄すれば、長く最も多く消費できるでしょうか?</li><li><b>前の部屋の限界</b> — ソローモデルは貯蓄率を決めて始めます。それ自体では選ぶ問題がありません。</li><li><b>해법</b> — &quot;소비 + 기계 유지비 = 생산&quot;이라는 울타리를 두고 소비를 최대로 하면 라그랑지안 문제가 됩니다.</li></ol><div class="easy"><b>簡単に言うと</b> — 貯めすぎれば機械が足りず、貯めなければ使うお金がなくなります。その間の一点が黄金律です。</div></div>
+<div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b>ソローモデルも最適化モデルなんですか?</div></div>
+<p class="saywords"><b>言葉で先に</b> — 貯蓄率を変えて、十分に時間が経ったときの消費を比べます。少なすぎも多すぎもしない一点で消費が最大になります。</p>
+<p><b>学校の数学で見ると</b> — べき関数、微分(傾きが0の点)</p>
+<div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>貯蓄率0.2 → 機械2.83、消費1.131</li><li>貯蓄率1/3 → 機械6.09、消費1.217(最大)</li><li>貯蓄率0.5 → 機械11.18、消費1.118</li></ol></div>
+<details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品4つと記号の読み方</summary>
+<table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>y = k^(1/3)</td><td>働き手一人あたりの生産(kは機械)</td></tr><tr><td class='m'>0.1k</td><td>機械の維持費 = (人口増加0.02 + 摩耗率0.08) × k</td></tr><tr><td class='m'>c + 0.1k = y</td><td>柵: 消費 + 維持費 = 生産</td></tr><tr><td class='m'>生産の傾き = 0.1</td><td>ラグランジアンの答(λ = 1)</td></tr></tbody></table>
+<div class="symread"><b>Reading the symbols</b><span><b>λ</b> lambda — the value of one condition (shadow price)</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>조수</b> 모형 자체는 최적화가 아닌데, &quot;가장 좋은 저축률은?&quot;을 물으면 라그랑지안이 나오는군요.</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>日常でいえば</h4><p>月給を一切貯めなくても、全部貯めても長くは続きません。適当な割合があります。</p></div><div class="box ml"><h4>AIでは</h4><p>&quot;모형은 정해 두고, 설정값(하이퍼파라미터) 하나를 골라 성과를 최대로&quot;라는 구조가 같습니다. 학습률을 고르는 일과 비슷합니다.</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>&quot;월급의 몇 %를 모을까?&quot;를 나라 단위로 묻는 방입니다. 경제학에도 두 지도가 있다. 먼저 한 장면의 선택이다.</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盤ボット" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">アバボット</b>ソローモデルも最適化モデルでしょ?全部最適化じゃないですか!</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>貯蓄率を動かしてみて。消費の曲線の頂点がどこか。</div></div></div>
+<div class="panel"><div class="ph"><b>실험 패널 15</b><small>저축률을 바꿔 보세요 · 생산 k^(1/3), 유지비 0.1k</small></div><div id="pp-p15" data-panel="p15"></div><div class="ctrl"><label>貯蓄率 <input type="range" min="0.05" max="0.9" step="0.01" value="0.2" aria-label="貯蓄率"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解説</h4><p>貯蓄率1/3(約0.33)で消費が1.217と最大になります。これが黄金律です。</p><p>ソローモデルは貯蓄率を選びません(アバボットの誤答)。黄金律を問うとき初めて、柵のある最適化になります。</p></div>
+<div class="box aicheck"><h4>AIの判断コーナー — そのまま信じてよいか?</h4><p><b>AI의 답</b> AI 비서가 &quot;솔로우 모형은 저축률을 최적화하는 모형&quot;이라고 답했습니다.</p><p><b>確認の質問</b> ソローモデルで貯蓄率は誰が決めますか?選ぶ問題はどこで生じますか?</p><details><summary>確認結果を見る</summary><p>모형은 저축률을 주어진 값으로 둡니다. &quot;소비가 가장 큰 저축률(황금률)&quot;을 물을 때만 최적화 문제가 됩니다.</p></details></div>
+<div class="limit"><b>이 방의 한계</b> — 황금률은 &quot;한 장면(정상 상태)&quot;만 봅니다. 사람이 두 시점에 걸쳐 고르면? → 16번 방</div>
+
+<div class="quiz" data-ans="1" data-ok="모형은 저축률을 정해 두고, 황금률을 물을 때 최적화가 됩니다." data-no="모형 자체는 고르는 문제가 없습니다."><div class="qq">確認クイズ — ソローモデルでラグランジアンを使えるのはどこ?</div><div class="opts"><button type="button">モデル自体の貯蓄率の決定</button><button type="button">黄金律(消費が最も大きい貯蓄率)を問うとき</button><button type="button">どこにもない</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r16"><div class="wrap">
+<div class="roomno">部屋16</div>
+<h2>二期間を生きる人 — 世代重複</h2><p class="muted">若いときに稼ぎ、老後に使う。二時点なのでラグランジアン</p>
+<div class="tags"><span class="tag src">このページで新しく作った実験・例の数値</span><span class="tag how">方法: 二期間の予算の柵 + λ</span><span class="tag day">日常: 老後のための貯金</span></div>
+<div class="duo">
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — 若いときに稼いだお金を、今使うか老後に使うか分けたいです。</li><li><b>앞 방의 한계</b> — 황금률은 한 장면만 봐서 &quot;언제 쓸까&quot;를 다루지 못합니다.</li><li><b>解法</b> — 若いときと老いたときの二時点の予算を柵にして、λを付けて解きます(ダイアモンドモデル)。</li></ol><div class="easy"><b>Simply put</b> — if you hold back 10,000 won today, you get 15,000 won tomorrow. We balance today's and tomorrow's satisfaction.</div></div>
+<div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b>二期間しかないなら、ハミルトニアンは使わないんですか?</div></div>
+<p class="saywords"><b>言葉で先に</b> — 稼いだお金を若いときと老後に分けます。二時点の満足を足して、最も大きな分け方を探します。</p>
+<p><b>学校の数学で見ると</b> — 対数関数、一次関数(予算線)、微分</p>
+<div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>若いときの消費 c₁ = 50、貯蓄 50</li><li>老後 c₂ = 50 × 1.5 = 75</li><li>λ = 1/c₁ = 0.02</li></ol></div>
+<details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品3つと記号の読み方</summary>
+<table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>ln c₁ + ln c₂</td><td>若いときと老いたときの消費の満足</td></tr><tr><td class='m'>c₁ + c₂/1.5 = 100</td><td>予算の柵(利子50%、一世代基準)</td></tr><tr><td class='m'>λ</td><td>お金1円の影の価格</td></tr></tbody></table>
+<div class="symread"><b>記号の読み方</b><span><b>λ</b> ラムダ — 条件一つの値(影の価格)</span><span><b>ln</b> 自然対数 — eを何回掛ければその数になるか</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b>時点がちょうど二つなので、ラグランジアン一つで終わるんですね。対数効用なら、若いときは常に賃金の半分ですね。</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>日常でいえば</h4><p>月給を受け取ると、今月使うお金と老後の年金に分けます。</p></div><div class="box ml"><h4>AIでは</h4><p>두 시점 문제는 강화학습에서 &quot;지금 보상 vs 다음 보상&quot;을 저울질하는 것과 같은 모양입니다.</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>老後の計算機を思い浮かべてください。時点は二つだけです。今回は時点が二つ。若いときと年老いたとき。</div></div><div class="line"><img src="assets/chars/sia_e01.webp" alt="シア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">シア</b>私は若いうちに全部使いたいです!</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>若いときの消費を動かしてみて。満足が最も大きいところを探して。</div></div></div>
+<div class="panel"><div class="ph"><b>実験パネル16</b><small>若いときの消費を変えてみてください · 賃金100、利子50%</small></div><div id="pp-p16" data-panel="p16"></div><div class="ctrl"><label>若いときの消費 <input type="range" min="5" max="95" step="5" value="80" aria-label="若いときの消費"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解説</h4><p>若いときに50、老いて75のとき満足が最も大きくなります。</p><p>このモデルはよく二期間予算のラグランジアンで解かれます。時点が終わりなく続くと話が変わります。</p><p>対数効用なので、利子率が変わっても若いときの消費は賃金の半分(50)で同じです。利子率は老後の消費だけを変えます。</p></div>
+
+<div class="limit"><b>この部屋の限界</b> — 時点が二つではなく終わりなく続くと、時点ごとにλを付けるのが大変です。→ 部屋17</div>
+
+<div class="quiz" data-ans="1" data-ok="남은 50 × 1.5 = 75입니다." data-no="저축한 돈에 이자 50%가 붙습니다."><div class="qq">確認クイズ — 若いときに50を使ったら、老後に使えるお金は?(利子50%)</div><div class="opts"><button type="button">50</button><button type="button">75</button><button type="button">100</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r17"><div class="wrap">
+<div class="roomno">部屋17</div>
+<h2>終わりなく生きる家計 — ラムゼイモデルのハミルトニアン</h2><p class="muted">時間上の影の価格 μ</p>
+<div class="tags"><span class="tag src">このページで新しく作った実験・例の数値</span><span class="tag how">方法: 瞬間ごとに立てたラグランジアン = ハミルトニアン</span><span class="tag day">日常: ケーキを長く分けて食べる</span></div>
+<div class="duo">
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — 家計が終わりなく続く中で消費と貯蓄を選ぶとどうなるでしょうか?</li><li><b>前の部屋の限界</b> — 16番の部屋のように時点ごとにλを付けると、λが無限に増えてしまいます。</li><li><b>해법</b> — 순간마다 &quot;만족 + μ × 재산 변화&quot;를 세운 해밀토니안으로 풀면, μ 하나가 시간을 따라 흐릅니다.</li></ol><div class="easy"><b>簡単に言うと</b> — ケーキ一切れを一生かけて分けて食べるとき、未来を多く割り引く人ほど前に多く食べます。</div></div>
+<div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b>μは時間とともに変わる影の価格なんですか?</div></div>
+<p class="saywords"><b>말로 먼저</b> — 시점이 끝없이 이어지면, 매 순간 &#x27;지금 쓰는 만족 + 남긴 것의 값(μ)&#x27;을 봅니다. μ는 해마다 오르고, 그만큼 소비는 줄어듭니다.</p>
+<p><b>学校の数学で見ると</b> — 指数関数(毎年一定の割合で減る)、等比数列</p>
+<div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>ケーキ100、割引率ρ = 0.05(未来を割り引く割合) → 初年の消費5、毎年5%ずつ減る</li><li>ラムゼイ(生産 k^(1/3)、割引率0.04、摩耗率0.08、人口増加0.02):生産の傾き0.12 → 機械4.63、消費1.204</li><li>黄金律(部屋15):機械6.09、消費1.217 — ラムゼイの方が貯めない</li><li>なぜ毎年5%ずつ? ケーキ一切れの値μ = 1/c。未来を毎年5%割り引くと、μは毎年5%上がり、c = 1/μは毎年5%下がります。</li></ol></div>
+<details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品4つと記号の読み方</summary>
+<table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>H = ln c + μ·(−c)</td><td>ケーキ問題のハミルトニアン</td></tr><tr><td class='m'>μ = 1/c</td><td>ケーキ一切れの影の価格</td></tr><tr><td class='m'>μは毎年ρずつ上がる</td><td>cは毎年ρずつ減る</td></tr><tr><td class='m'>生産の傾き = ρ + 摩耗率</td><td>ラムゼイの定常状態(修正黄金律)</td></tr></tbody></table>
+<div class="symread"><b>記号の読み方</b><span><b>μ</b> ミュー — 時間上の影の価格</span><span><b>ρ</b> ロー — 未来を割り引く割合(割引率)</span><span><b>ln</b> 自然対数 — eを何回掛ければその数になるか</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b>未来を割り引くと、黄金律より機械を貯めなくなるんですね。</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>日常でいえば</h4><p>年金を受け取るとき、前は少し多く使い、後ろに行くほど減らす人が多いのと同じです。</p></div><div class="box ml"><h4>AIでは</h4><p>強化学習の割引率γがρと同じ役割です(γが小さいほど未来を多く割り引く)。連続時間で価値関数が従う式がハミルトン–ヤコビ–ベルマン方程式です。</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>時点が増えただけで、考え方は16番の部屋と同じです。時点が終わりないなら地図を変える。ハミルトニアンです。</div></div><div class="line r"><img src="assets/chars/moa_e09.webp" alt="モア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">モア</b>μが時間とともに上がると、消費は減っていくんですか?</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>年を動かしてみて。ケーキと一年の消費が一緒に減るか。</div></div></div>
+<div class="panel"><div class="ph"><b>実験パネル17</b><small>年数を変えてみてください · ケーキ100、割引率0.05</small></div><div id="pp-p17" data-panel="p17"></div><div class="ctrl"><label>年数 <input type="range" min="0" max="60" step="1" value="0" aria-label="年数"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解説</h4><p>ケーキと一年の消費はどちらも毎年5%ずつ減ります。一年の消費はいつも残りのケーキの5%です。</p><p>ローマーの教科書はラムゼイの家計問題を生涯予算のラグランジアンでも解きます。多くの講義はこのハミルトニアンの解き方を使います。二つの地図は同じ答えを与えます。</p></div>
+
+<div class="limit"><b>この部屋の限界</b> — 家計だけでなく企業も時間をかけて選びます。機械一台の影の価格は何でしょうか? → 部屋18</div>
+
+<div class="quiz" data-ans="1" data-ok="미래를 깎아 보니 4.63 &lt; 6.09, 더 적습니다." data-no="할인율 ρ만큼 미래를 깎아 봅니다."><div class="qq">確認クイズ — ラムゼイモデルの機械(資本)は黄金律と比べて?</div><div class="opts"><button type="button">多い</button><button type="button">少ない</button><button type="button">同じ</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r18"><div class="wrap">
+<div class="roomno">部屋18</div>
+<h2>機械一台の影の価格 — 投資のq理論</h2><p class="muted">ハミルトニアンの共役状態変数 = トービンのq</p>
+<div class="tags"><span class="tag src">このページで新しく作った実験・例の数値</span><span class="tag how">方法: 設置済みの機械の価値と新しい機械の価値を比べる</span><span class="tag day">日常: 中古店を開くか</span></div>
+<div class="duo">
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — 企業が機械をいつ、どれだけ買うかを決めたいです。</li><li><b>前の部屋の限界</b> — 機械を入れると設置・慣れの費用がかかり、一度に変えるのは難しいです。</li><li><b>해법</b> — 해밀토니안으로 풀면 공동상태변수 q가 &quot;설치된 기계 한 대의 값&quot;이 됩니다.</li></ol><div class="easy"><b>簡単に言うと</b> — すでに回っている店が、新しく開く費用より高く売れるなら、店をもっと増やす方が得です。</div></div>
+<div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b>qが1より大きいと投資するというのはなぜですか?</div></div>
+<p class="saywords"><b>言葉で先に</b> — 既に動いている機械の価値(q)と新しい機械の価値(1)を比べます。qが1より大きければ買い足し、小さければ減らします。</p>
+<p><b>学校の数学で見ると</b> — 一次関数、二次関数(設置費用)</p>
+<div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>q = 1.2 → 投資0.2</li><li>q = 1 → 投資0(そのまま)</li><li>q = 0.8 → 投資−0.2(機械を減らす)</li></ol></div>
+<details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品4つと記号の読み方</summary>
+<table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>q</td><td>設置済み機械一台の影の価値(トービンのq)</td></tr><tr><td class='m'>½·I²</td><td>投資Iだけ入れるときの設置費用</td></tr><tr><td class='m'>1 + I = q</td><td>機械の価格1 + 設置費用の傾き = 影の価格</td></tr><tr><td class='m'>I = q − 1</td><td>投資のルール</td></tr></tbody></table>
+</details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b>14番の部屋の誤差逆伝播の影の価格と同じ位置ですね!</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>日常でいえば</h4><p>株式市場が企業を簿価より高く評価すると、その企業は工場をもっと建てます。</p></div><div class="box ml"><h4>AIでは</h4><p>14번 방의 역전파가 나르는 숫자와 같은 자리(공동상태변수)입니다. 둘 다 &quot;이것 1 늘면 목표가 얼마나&quot;를 알려 줍니다.</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>株式市場が会社を高く評価するとき、工場を増やす理由がここにあります。企業にも影の価格があります。ローマーの教科書の投資の章はこのハミルトニアンを使います。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盤ボット" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">アバボット</b>機械は安ければ、とにかく買い足せばいいんですよね!</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>qを1の上下に動かしてみて。投資の棒がどうなるか。</div></div></div>
+<div class="panel"><div class="ph"><b>実験パネル18</b><small>qを変えてみてください · 設置費用 ½·I²</small></div><div id="pp-p18" data-panel="p18"></div><div class="ctrl"><label>q <input type="range" min="0.6" max="1.6" step="0.05" value="1.2" aria-label="q"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解説</h4><p>qが1より大きければ買い足し(投資 +)、1より小さければ減らします(投資 −)。</p><p>주판봇의 말과 달리, 싼 것보다 &quot;설치된 값(q)이 새 값(1)보다 큰가&quot;가 기준입니다.</p></div>
+
+<div class="limit"><b>この部屋の限界</b> — 経済学の二つの地図を見ました。ハミルトニアンが最も深く使われるのは量子力学です。→ ⑥編(応用)</div>
+
+<div class="quiz" data-ans="1" data-ok="I = q − 1 = 0.2, 더 들입니다." data-no="q가 1보다 큰지 보세요."><div class="qq">確認クイズ — トービンのqが1.2のとき、企業は?</div><div class="opts"><button type="button">機械を減らす</button><button type="button">機械を買い足す(投資0.2)</button><button type="button">何もしない</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section><div class="wrap"><div class="next"><a href="04_ai_hamiltonian.html">← ④編</a><a href="06_quantum.html">⑥編 量子のハミルトニアン — 演算子から最適化まで →</a></div></div></section><section id="kg"><div class="wrap"><h2>知識索引 — このページで探す</h2>
+<p class="muted">このページに出た部屋と概念をまとめました。検索して、「解説を見る」で本文に戻れます。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="muted">知識索引を出典付きでファイルにダウンロードします。Zotero(BibTeX・RIS)、Protégé(Turtle)、Neo4j・Gephi(CSV)、複数ページの統合(kg.json)に使えます。</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "05_economics", "series": "두 장의 지도", "nodes": [{"id": "lab:room/r15", "type": "Application", "label": {"ko": "솔로우 모형과 황금률 — 한 장면의 라그랑지안", "en": "Solow golden rule", "ja": "ソローモデルと黄金律 — 一つの場面のラグランジアン"}, "anchor": "#r15", "desc": "정상 상태 소비를 가장 크게 하는 저축률", "page": "05_economics", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r16", "type": "Application", "label": {"ko": "두 기간을 사는 사람 — 중첩세대", "en": "Overlapping generations (Diamond)", "ja": "二期間を生きる人 — 世代重複"}, "anchor": "#r16", "desc": "젊을 때 벌고, 늙어서 쓴다. 두 시점이니 라그랑지안", "page": "05_economics", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r17", "type": "Application", "label": {"ko": "끝없이 사는 가계 — 램지 모형의 해밀토니안", "en": "Ramsey model and current-value Hamiltonian", "ja": "終わりなく生きる家計 — ラムゼイモデルのハミルトニアン"}, "anchor": "#r17", "desc": "시간 위의 그림자 가격 μ", "page": "05_economics", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r18", "type": "Application", "label": {"ko": "기계 한 대의 그림자 가격 — 투자 q 이론", "en": "Tobin's q theory of investment", "ja": "機械一台の影の価格 — 投資のq理論"}, "anchor": "#r18", "desc": "해밀토니안의 공동상태변수 = 토빈의 q", "page": "05_economics", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/lagrangian", "type": "Concept", "label": {"ko": "라그랑지안(T − V)", "en": "Lagrangian", "ja": "ラグランジアン(T − V)"}, "anchor": "#r02", "desc": "길 전체에 점수를 매기는 지도", "page": "01_lagrangian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/hamiltonian", "type": "Concept", "label": {"ko": "해밀토니안(T + V)", "en": "Hamiltonian", "ja": "ハミルトニアン(T + V)"}, "anchor": "#r06", "desc": "지금 이 순간의 화살표를 보는 지도", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:topic/hamiltonian", "type": "Topic", "label": {"ko": "해밀토니안", "en": "Hamiltonian formulation", "ja": "ハミルトニアン"}, "page": "05_economics", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}, {"id": "lab:topic/lagrangian-mechanics", "type": "Topic", "label": {"ko": "라그랑지안", "en": "Lagrangian formulation", "ja": "ラグランジアン"}, "page": "05_economics", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}], "edges": [{"s": "lab:room/r15", "p": "motivates", "o": "lab:room/r16"}, {"s": "lab:room/r16", "p": "motivates", "o": "lab:room/r17"}, {"s": "lab:room/r17", "p": "motivates", "o": "lab:room/r18"}, {"s": "lab:concept/lagrangian", "p": "usedIn", "o": "lab:room/r15"}, {"s": "lab:concept/lagrangian", "p": "usedIn", "o": "lab:room/r16"}, {"s": "lab:concept/hamiltonian", "p": "usedIn", "o": "lab:room/r17"}, {"s": "lab:concept/hamiltonian", "p": "usedIn", "o": "lab:room/r18"}, {"s": "lab:concept/lagrangian", "p": "relatedTo", "o": "lab:concept/hamiltonian"}, {"s": "lab:concept/hamiltonian", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r06", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:concept/lagrangian", "p": "lab:broader", "o": "lab:topic/lagrangian-mechanics", "anchor": "#r02", "confidence": "high", "via": "rehang-2026-11-24"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:room/r15", "@type": "Application", "skos:prefLabel": [{"@value": "솔로우 모형과 황금률 — 한 장면의 라그랑지안", "@language": "ko"}, {"@value": "Solow golden rule", "@language": "en"}], "skos:definition": "정상 상태 소비를 가장 크게 하는 저축률", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/05_economics.html#r15"}, {"@id": "urn:lab:room/r16", "@type": "Application", "skos:prefLabel": [{"@value": "두 기간을 사는 사람 — 중첩세대", "@language": "ko"}, {"@value": "Overlapping generations (Diamond)", "@language": "en"}], "skos:definition": "젊을 때 벌고, 늙어서 쓴다. 두 시점이니 라그랑지안", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/05_economics.html#r16"}, {"@id": "urn:lab:room/r17", "@type": "Application", "skos:prefLabel": [{"@value": "끝없이 사는 가계 — 램지 모형의 해밀토니안", "@language": "ko"}, {"@value": "Ramsey model and current-value Hamiltonian", "@language": "en"}], "skos:definition": "시간 위의 그림자 가격 μ", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/05_economics.html#r17"}, {"@id": "urn:lab:room/r18", "@type": "Application", "skos:prefLabel": [{"@value": "기계 한 대의 그림자 가격 — 투자 q 이론", "@language": "ko"}, {"@value": "Tobin's q theory of investment", "@language": "en"}], "skos:definition": "해밀토니안의 공동상태변수 = 토빈의 q", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/05_economics.html#r18"}, {"@id": "urn:lab:concept/lagrangian", "@type": "Concept", "skos:prefLabel": [{"@value": "라그랑지안(T − V)", "@language": "ko"}, {"@value": "Lagrangian", "@language": "en"}], "skos:definition": "길 전체에 점수를 매기는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html#r02"}, {"@id": "urn:lab:concept/hamiltonian", "@type": "Concept", "skos:prefLabel": [{"@value": "해밀토니안(T + V)", "@language": "ko"}, {"@value": "Hamiltonian", "@language": "en"}], "skos:definition": "지금 이 순간의 화살표를 보는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r06"}, {"@id": "lab:topic/hamiltonian", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "해밀토니안", "@language": "ko"}, {"@value": "Hamiltonian formulation", "@language": "en"}]}, {"@id": "lab:topic/lagrangian-mechanics", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "라그랑지안", "@language": "ko"}, {"@value": "Lagrangian formulation", "@language": "en"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "askwhyvalley_hamiltonian", "type": "graphic", "title": "The Hamiltonian Operator (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}, "note": "사용자 제공 이미지. 다시 그려 실험 패널로 바꿈"}, {"id": "askwhyvalley_taylor", "type": "graphic", "title": "Taylor Series (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "matharium_lagrange", "type": "graphic", "title": "Lagrange Multipliers (infographic)", "author": [{"literal": "matharium"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "greydanus2019", "type": "paper-conference", "title": "Hamiltonian Neural Networks", "author": [{"family": "Greydanus"}, {"family": "Dzamba"}, {"family": "Yosinski"}], "issued": {"date-parts": [[2019]]}, "container-title": "NeurIPS"}, {"id": "cranmer2020", "type": "article", "title": "Lagrangian Neural Networks", "author": [{"family": "Cranmer"}], "issued": {"date-parts": [[2020]]}}, {"id": "chen2018", "type": "paper-conference", "title": "Neural Ordinary Differential Equations", "author": [{"family": "Chen"}], "issued": {"date-parts": [[2018]]}, "container-title": "NeurIPS"}, {"id": "su2014", "type": "paper-conference", "title": "A Differential Equation for Modeling Nesterov's Accelerated Gradient Method", "author": [{"family": "Su"}, {"family": "Boyd"}, {"family": "Candès"}], "issued": {"date-parts": [[2014]]}}, {"id": "ramsauer2020", "type": "article", "title": "Hopfield Networks is All You Need", "author": [{"family": "Ramsauer"}], "issued": {"date-parts": [[2020]]}}, {"id": "romer_am", "type": "book", "title": "Advanced Macroeconomics", "author": [{"family": "Romer", "given": "David"}], "publisher": "McGraw-Hill"}]</script>
+<script type="application/json" id="page-meta">{"title": "05_economics", "series": "二枚の地図", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2026-11-19", "version": "v1.4", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "두 장의 지도", "language": ["ja"], "translationOf": "05_economics.html"}</script>
+<footer><div class="wrap">
+<h3>出典</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>資料</th><th>このページで使った場所</th></tr></thead><tbody>
+<tr><td>[1]</td><td>@askwhyvalley、インフォグラフィック「The Hamiltonian Operator」(ユーザー提供画像、2026-11-19 確認)</td><td>部屋5〜7、19〜20。式を書き直して実験パネルに変えたもの。画像は貼り付けていません</td></tr>
+<tr><td>[2]</td><td>@askwhyvalley、インフォグラフィック「Taylor Series」(ユーザー提供画像)</td><td>部屋8</td></tr>
+<tr><td>[3]</td><td>matharium、インフォグラフィック「Lagrange Multipliers」(ユーザー提供画像)</td><td>部屋4、比較カードの形式</td></tr>
+<tr><td>[4]</td><td>Greydanus ほか(2019)「Hamiltonian Neural Networks」、Cranmer ほか(2020)「Lagrangian Neural Networks」、Chen ほか(2018)「Neural Ordinary Differential Equations」、Su・Boyd・Candès(2014)、Ramsauer ほか(2020)「Hopfield Networks is All You Need」</td><td>部屋12・14・21・22で、名前・年・一行の事実だけ紹介</td></tr>
+<tr><td>[5]</td><td>D. Romer「Advanced Macroeconomics」— ラムゼー・重複世代・投資の枠組みの解き方</td><td>部屋15〜18で解き方を紹介(主張はしない)</td></tr>
+</tbody></table></div>
+<h3>原典と違えて書いた箇所</h3>
+<p>原資料②の e^x 例の二次の注記「1 + x x x²/2」は、このページでは 1 + x + x²/2 に、sin x 例の三次の注記「x − x²/6」は x − x³/6 に直します。原資料①の記号箱の「Hamiltonion」は Hamiltonian に直します。原資料③の例には λ の値が抜けているため、λ = √2/2 を補って書きます。</p>
+<h3>例示値・説明用の数字</h3>
+<p>配達ロボットの速度・危険、答えA・Bの確率、SVMの点4つ、賃金・利子・ケーキ・貯蓄率の数値は説明のために作った例示値です。すべての「数字で一度やってみる」は build/check_numbers.py で検算しています。</p>
+<p>キャラクターの名前・設定・絵は著作権者アン・サンソンの許可なく使用できません。キャラクター絵:fruitfly-lab-expressions。</p>
+<p>文 · アン・サンソン((株)M-Robo 代表) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · 2026-11-19 · v1.4</p>
+<p><a href="index.html">目次</a> · <a href="00_orientation.html">0編</a> · <a href="01_lagrangian.html">①編</a> · <a href="02_hamiltonian.html">②編</a> · <a href="03_ai_lagrangian.html">③編</a> · <a href="04_ai_hamiltonian.html">④編</a> · <a href="05_economics.html">⑤編</a> · <a href="06_quantum.html">⑥編</a> · <a href="07_duel.html">⑦編</a> · <a href="https://github.com/adminmrobo/lagrangian_hamiltonian_lab">リポジトリ</a></p>
+</div></footer>
+<script src="assets/panels.ja.js"></script>
+</body></html>

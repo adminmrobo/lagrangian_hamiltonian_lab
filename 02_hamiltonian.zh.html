@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "02_hamiltonian.html", "en": "02_hamiltonian.en.html", "zh": "02_hamiltonian.zh.html", "ja": "02_hamiltonian.ja.html", "uz": "02_hamiltonian.uz.html", "ru": "02_hamiltonian.ru.html", "vi": "02_hamiltonian.vi.html"}, "cur": "zh", "auto": true, "key": "lagrangian_hamiltonian_l_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>两张地图 第②篇 — 共识地图 — 哈密顿量</title>
+<meta name="description" content="在位置·动量地图上立起能量（T + V）的碗，读出此刻的箭头。">
+<meta property="og:type" content="article"><meta property="og:title" content="两张地图 第②篇 — 共识地图 — 哈密顿量"><meta property="og:description" content="在位置·动量地图上立起能量（T + V）的碗，读出此刻的箭头。">
+<meta property="og:image" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/assets/og/og_02.jpg"><meta property="og:url" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="alternate" hreflang="ko" href="02_hamiltonian.html"><link rel="alternate" hreflang="en" href="02_hamiltonian.en.html"><link rel="alternate" hreflang="zh-CN" href="02_hamiltonian.zh.html"><link rel="alternate" hreflang="ja" href="02_hamiltonian.ja.html"><link rel="alternate" hreflang="uz" href="02_hamiltonian.uz.html"><link rel="alternate" hreflang="ru" href="02_hamiltonian.ru.html"><link rel="alternate" hreflang="vi" href="02_hamiltonian.vi.html"><link rel="alternate" hreflang="x-default" href="02_hamiltonian.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">两张<i>地图</i></a><div class="links"><a href="#r05">第5房</a><a href="#r06">第6房</a><a href="#r07">第7房</a><a href="#r08">第8房</a><a href="#r08b">第8-1房</a></div></div></nav>
+<div class="cover"><div class="frame"><img class="art" src="assets/img/cover_02.webp" alt="第②篇 · 房 5~8-1" width="1600" height="900"><span class="cap">第②篇 · 房 5~8-1</span></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">第②篇 · 房 5~8-1</span><h1>共识地图 — 哈密顿量</h1><p class="lead">把速度轴换成动量轴，再<b>加上</b>能量，就得到一个碗。小球沿着碗的边缘转动。</p>
+<p class="byline">撰文 · 安相善（M-Robo 公司 CEO）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-11-19 · v1.4</p></div></header>
+<section><div class="wrap"><div class="three"><h2>第一次来的朋友——用三行了解本页</h2><ul>
+<li><b>是什么</b>：在位置·动量地图上立起能量（T + V）的碗，读出此刻的箭头。</li><li><b>为什么重要</b>：能量守恒的计算、动量学习、采样、量子力学都在这张地图上运行。</li><li><b>工作中</b>：能说明为什么长时间运行的模拟会出错、为什么学习会打转。</li></ul>
+<p>不懂代码或公式也没关系。公式只出现在助手方框中。</p>
+<details class="abbr"><summary>原文·缩写说明（展开）</summary><dl><dt>拉格朗日量 L</dt><dd>运动能量 − 高度能量（T − V）。优化中为 目标 − λ × 条件</dd><dt>哈密顿量 H</dt><dd>运动能量 + 高度能量（T + V）</dd><dt>作用量 S</dt><dd>路径上所有 L 相加得到的分数</dd><dt>λ（拉姆达），拉格朗日乘子</dt><dd>条件的一个数值（影子价格）</dd><dt>动量 p</dt><dd>质量 × 速度（质量 = 物体所含的量，kg）</dd><dt>相空间</dt><dd>由位置与动量两轴构成的地图</dd><dt>勒让德变换</dt><dd>把速度轴换成动量轴所画出的公式（H = p·v − L）</dd><dt>协态变量 μ·q</dt><dd>时间上的影子价格</dd><dt>SVM·RLHF·HMC</dt><dd>支持向量机 · 基于人类反馈的强化学习 · 哈密顿蒙特卡罗</dd><dt>HNN·LNN</dt><dd>哈密顿神经网络 · 拉格朗日神经网络</dd><dt>KL</dt><dd>两个概率的差异程度。像距离一样使用，但有方向，因此不对称</dd><dt>符号读法</dt><dd>各房间助手方框下方的「符号读法」中，有该房间出现的符号的读法与含义。例：∂ 圆d（偏导数），∫ 积分（全部相加），∇ 纳布拉（上坡箭头），λ 拉姆达（影子价格）</dd></dl></details></div>
+</div></section>
+<section><div class="wrap"><div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>第二章是加法的地图。把一个轴换掉再画。</div></div><div class="line r"><img src="assets/chars/moa_e16.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>我们团队的事。重要的是此刻往哪里走。</div></div><div class="line"><img src="assets/chars/sia_e09.webp" alt="西娅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">西娅</b>和我的地图真的得出同样的运动吗？</div></div></div></div></section>
+<section class="room" id="r05"><div class="wrap">
+<div class="roomno">第5房</div>
+<h2>速度轴换成动量轴 — 换个地图重画</h2><p class="muted">动量 = 质量 × 速度，以及 H = T + V</p>
+<div class="tags"><span class="tag src">原始材料 ① The Hamiltonian Operator · @askwhyvalley（第1·3项）</span><span class="tag how">方法：换一个轴重画</span><span class="tag day">日常：同速的自行车和卡车</span></div>
+<div class="duo">
+<div class="box why"><h4>为什么用这种方法</h4><ol><li><b>问题</b> — 同样的速度，自行车和卡车停下来的难易程度不同。</li><li><b>前一房的局限</b> — ①篇的地图（位置·速度）装不下质量的差别。</li><li><b>解法</b> — 用动量（质量 × 速度）代替速度作轴，并把能量加上去（T + V）来看。</li></ol><div class="easy"><b>쉽게 말하면</b> — 속도 축을 &quot;얼마나 멈추기 어려운가&quot; 축으로 바꿔 그린 지도가 해밀토니안의 지도입니다.</div></div>
+<div class="box mathbox"><h4>助手不擅长数学公式，于是替它来问</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 资料里说勒让德变换，那是换地图重画的意思吗？</div></div>
+<p class="saywords"><b>말로 먼저</b> — 속도 대신 &#x27;멈추기 어려운 정도(운동량)&#x27;를 축으로 씁니다. 그러면 빼기였던 점수가 에너지 더하기로 바뀝니다.</p>
+<p><b>用中学数学看</b> — 一次函数（动量 = 质量 × 速度）、二次函数</p>
+<div class="try"><b>用数字试一试</b><ol class="steps"><li>1kg, 2m/s → p = 2, T = 2²/2 = 2J（与第1房相同）</li><li>2kg, 2m/s → p = 4, T = 4²/4 = 4J</li><li>验证：H = p·v − L = 2·2 − (2 − V) = 2 + V = T + V</li></ol></div>
+<details class="formula"><summary>用公式看（不懂也没关系）——4 个式子片段与符号读法</summary>
+<table><thead><tr><th>式子片段</th><th>含义</th></tr></thead><tbody><tr><td class='m'>p = m·v</td><td>动量</td></tr><tr><td class='m'>T = p²/(2m)</td><td>用动量表示的运动能量</td></tr><tr><td class='m'>H = T + V</td><td>哈密顿量 — 把能量加起来的值</td></tr><tr><td class='m'>H = p·v − L</td><td>勒让德变换：从 ①篇的 L 得到 H 的式子</td></tr></tbody></table>
+</details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 只是用动量代替速度写，减号就变成了加号！</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>卡车以同样速度冲过来更可怕，原因就是动量。</p></div><div class="box ml"><h4>在AI中</h4><p>모멘텀 경사 하강의 &quot;모멘텀&quot;이 바로 이 운동량입니다. 지난 걸음의 기세를 기억합니다. ④편에서 봅니다.</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>只是换了一个轴的名字。地图上画的运动没变。同一个小球画在另一张地图上：把速度轴换成动量轴。</div></div><div class="line"><img src="assets/chars/sia_e01.webp" alt="西娅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">西娅</b>只是换轴名字的话，那很简单嘛？</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>改一下质量看看。右边地图上的点会动，左边没动。</div></div></div>
+<div class="panel"><div class="ph"><b>实验面板 5</b><small>改变质量看看 · 速度 2m/s，高度能量 0</small></div><div id="pp-p05" data-panel="p05"></div><div class="ctrl"><label>质量（kg） <input type="range" min="0.5" max="3" step="0.5" value="1" aria-label="质量"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解读</h4><p>左边地图（位置·速度）上的点即使质量变化也不动。右边地图（位置·动量）上的点则往上走。</p><p>两张地图画的是同一个运动，只是轴不同。</p></div>
+
+<div class="limit"><b>이 방의 한계</b> — 지도를 바꿔 그렸지만 아직 &quot;지형&quot;은 보지 않았습니다. 이 지도 위에 H를 높이로 세워 봅니다. → 6번 방</div>
+
+<div class="quiz" data-ans="1" data-ok="p = m·v = 2 × 3 = 6입니다." data-no="운동량 = 질량 × 속도입니다."><div class="qq">随堂测验 — 质量 2kg 的小球以 3m/s 的速度运动，动量是多少？</div><div class="opts"><button type="button">5</button><button type="button">6</button><button type="button">1.5</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r06"><div class="wrap">
+<div class="roomno">第6房</div>
+<h2>相空间的碗</h2><p class="muted">在位置·动量两个轴上把 H 立成高度，就得到一个碗</p>
+<div class="tags"><span class="tag src">原始材料 ① The Hamiltonian Operator · @askwhyvalley（示例 (c) 谐振子）</span><span class="tag how">方法：高度 = 能量的地图</span><span class="tag day">日常：秋千</span></div>
+<div class="duo">
+<div class="box why"><h4>为什么用这种方法</h4><ol><li><b>问题</b> — 想用一张地图看挂在弹簧上的小球的振动。</li><li><b>前一房的局限</b> — 只看随时间变化的位置图，很难同时看出速度和位置。</li><li><b>解法</b> — 以位置和动量为两个轴，把能量 H 作为高度立起来，就得到一个碗。</li></ol><div class="easy"><b>简单说</b> — 荡秋千时高度和速度不断变化，但两者加起来的能量不变。</div></div>
+<div class="box mathbox"><h4>助手不擅长数学公式，于是替它来问</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 相空间？“相”这个词就很难懂啊。</div></div>
+<p class="saywords"><b>先用话说</b> — 把位置和动量铺在底面，能量作高度立起来，就成了碗。能量相同的地方连起来就是圆。</p>
+<p><b>用中学数学看</b> — 圆的方程 x² + y² = r²，二次函数的图像</p>
+<div class="try"><b>用数字试一试</b><ol class="steps"><li>出发位置 1，动量 0 → H = ½·0² + ½·1² = 0.5</li><li>H = 0.5 的地方是 q² + p² = 1，即半径为 1 的圆。</li><li>若出发位置取 2，则 H = 2，半径为 2 的圆</li></ol></div>
+<details class="formula"><summary>用公式看（不懂也没关系）——4 个式子片段与符号读法</summary>
+<table><thead><tr><th>式子片段</th><th>含义</th></tr></thead><tbody><tr><td class='m'>q</td><td>位置</td></tr><tr><td class='m'>p</td><td>动量</td></tr><tr><td class='m'>H = ½p² + ½q²</td><td>弹簧的能量（质量 1，弹簧强度 1）</td></tr><tr><td class='m'>H = 常数</td><td>沿着同一高度的圆线（等高线）转动</td></tr></tbody></table>
+</details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 出现圆的方程了！能量相同的地方连起来就是圆啊。</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>把秋千推得更高，它画出的圆就更大，因为能量更大。</p></div><div class="box ml"><h4>在AI中</h4><p>与碗系列的误差碗形状相同。但这里不会落到底部，而是绕着转。原因在第7房看。</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>想想秋千就够了。高度和速度变化，但总和不变。把位置和动量铺在底面，把能量立成高度。</div></div><div class="line"><img src="assets/chars/sia_e19.webp" alt="西娅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">西娅</b>是碗！和碗系列一模一样！</div></div><div class="line r"><img src="assets/chars/moa_e09.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>那小球会滚到碗底吗？</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>拖动出发点看看。小球转的圆的大小会变。</div></div></div>
+<div class="panel"><div class="ph"><b>实验面板 6</b><small>拖动出发点（红点）· 圆线 = 相同能量</small></div><div id="pp-p06" data-panel="p06"></div><div class="ctrl"></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解读</h4><p>出发点越往外拖，H 越大，圆也越大。</p><p>小球沿着出发高度的圆线转动。能量不减少，所以不会落到底部。</p></div>
+
+<div class="limit"><b>本房的局限</b> — 还没说明为什么不下落而是转动。需要画出箭头。→ 第7房</div>
+
+<div class="quiz" data-ans="1" data-ok="H = ½·0² + ½·2² = 2입니다." data-no="H = ½p² + ½q²에 q = 2, p = 0을 넣어 보세요."><div class="qq">随堂测验 — 出发位置 2、动量 0 的弹簧小球，能量 H 是多少？</div><div class="opts"><button type="button">1</button><button type="button">2</button><button type="button">4</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r07"><div class="wrap">
+<div class="roomno">第7房</div>
+<h2>绕碗转动的箭头 — 哈密顿方程</h2><p class="muted">箭头与上坡垂直，所以不会下落</p>
+<div class="tags"><span class="tag src">原始材料 ① The Hamiltonian Operator · @askwhyvalley（第2项）</span><span class="tag how">方法：画出当前位置的箭头</span><span class="tag day">日常：山腰环路</span></div>
+<div class="duo">
+<div class="box why"><h4>为什么用这种方法</h4><ol><li><b>问题</b> — 想知道小球此刻往哪里走。</li><li><b>前一房的局限</b> — 只看第6房的碗，会以为小球会滚到碗底。</li><li><b>解法</b> — 用哈密顿方程画箭头，它与上坡垂直，所以绕着转。</li></ol><div class="easy"><b>简单说</b> — 山腰环路既不上也不下，沿着同一高度走。小球的箭头就是那条路。</div></div>
+<div class="box mathbox"><h4>助手不擅长数学公式，于是替它来问</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 哈密顿方程有两行。为什么一个前面有负号？</div></div>
+<p class="saywords"><b>先用话说</b> — 把当前位置的上坡方向转过 90 度，沿那个方向移动。所以高度（能量）不变，绕着转。</p>
+<p><b>用中学数学看</b> — 求导（斜率），向量的内积（垂直时为 0）</p>
+<div class="try"><b>用数字试一试</b><ol class="steps"><li>位置 (1, 0)：上坡 ∇H = (1, 0)</li><li>下行方向 = (p, −q) = (0, −1) — 向下</li><li>两个箭头的重合分数 1 × 0 + 0 × (−1) = 0 → 垂直</li></ol></div>
+<details class="formula"><summary>用公式看（不懂也没关系）——4 个式子片段与符号读法</summary>
+<table><thead><tr><th>式子片段</th><th>含义</th></tr></thead><tbody><tr><td class='m'>q̇ = ∂H/∂p</td><td>位置变化的速率 = H 对动量求导</td></tr><tr><td class='m'>ṗ = −∂H/∂q</td><td>动量变化的速率 = H 对位置求导并取负号</td></tr><tr><td class='m'>∇H = (∂H/∂q, ∂H/∂p)</td><td>上坡箭头（梯度）</td></tr><tr><td class='m'>(q̇, ṗ) · ∇H = 0</td><td>下行方向与上坡垂直</td></tr></tbody></table>
+<div class="symread"><b>符号说明</b><span><b>q̇</b> q 点 — 位置每秒的变化量（速度）</span><span><b>ṗ</b> p 点 — 动量每秒的变化量</span><span><b>∂</b> 偏导 — 其他量不变，只改变一个时变化的比率</span><span><b>∇</b> nabla — 最陡的上坡箭头</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 原来只差一个负号，箭头就转了 90 度！</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>梯度下降是让小球沿下坡滚，哈密顿方程则是让小球沿环路转。</p></div><div class="box ml"><h4>在AI中</h4><p>경사 하강(−∇H)은 바닥으로, 해밀턴 화살표는 둘레로 갑니다. ∇ 특별편의 &quot;도는 학습(GAN)&quot;도 이렇게 도는 화살표가 문제였습니다.</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">박사</b>&quot;왜 바닥으로 안 굴러갈까?&quot;가 이 방의 질문입니다. 화살표 두 개만 보면 풀립니다.</div></div><div class="line r"><img src="assets/chars/moa_e09.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>明明是碗，为什么不滚到底部？</div></div><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>画出箭头就明白了。把上坡箭头和行进箭头放在一起看。</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>拖动时间看看。确认两个箭头是否总是垂直。</div></div></div>
+<div class="panel"><div class="ph"><b>实验面板 7</b><small>拖动时间看看 · 灰色 = 上坡，橙色 = 行进方向</small></div><div id="pp-p07" data-panel="p07"></div><div class="ctrl"><label>时间 t <input type="range" min="0" max="6.25" step="0.25" value="0" aria-label="时间"></label><button type="button" data-toggle="grad" class="on">上坡箭头</button></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解读</h4><p>任何时刻，橙色箭头（行进方向）都与灰色箭头（上坡）垂直。</p><p>因此小球不改变高度（能量），沿顺时针绕一圈。一圈约 6.28 秒（2π）。</p></div>
+<div class="box aicheck"><h4>AI判断角落——可以直接相信吗？</h4><p><b>AI 的回答</b> AI 画的相空间地图里，无摩擦弹簧上的小球被吸入碗底（原点）。</p><p><b>要确认的问题</b> 没有摩擦，能量（高度）会减少吗？请看箭头是否与上坡垂直。</p><details><summary>查看确认结果</summary><p>不会减少。没有摩擦就应该绕圈。若被吸入底部，说明式子里混入了摩擦，或计算步长方法有误（第12·13房）。</p></details></div>
+<div class="limit"><b>本房的局限</b> — 碗的形状来自弹簧。在别的形状的底部还能成立吗？→ 第8房</div>
+
+<div class="quiz" data-ans="1" data-ok="가는 쪽과 오르막의 겹침 점수가 0, 직각입니다." data-no="패널에서 회색과 주황 화살표의 각도를 보세요."><div class="qq">随堂测验 — 哈密顿箭头不下落到碗底的原因是？</div><div class="opts"><button type="button">小球太轻了</button><button type="button">行进方向的箭头与上坡垂直</button><button type="button">碗太平了</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r08"><div class="wrap">
+<div class="roomno">第8房</div>
+<h2>用泰勒展开看，所有底部都是弹簧</h2><p class="muted">放大底部附近，任何地形都会变成碗（二次函数）</p>
+<div class="tags"><span class="tag src">原始材料 ② Taylor Series · @askwhyvalley</span><span class="tag how">方法：用斜率和弯曲来近似</span><span class="tag day">日常：地球是圆的，但操场是平的</span></div>
+<div class="duo">
+<div class="box why"><h4>为什么用这种方法</h4><ol><li><b>问题</b> — 摆（钟摆）的高度能量是 1 − cos q，形状与弹簧不同。</li><li><b>前一房的局限</b> — 第6·7房的碗只有弹簧时才精确。</li><li><b>解法</b> — 用泰勒展开放大底部附近，任何地形都会变成二次函数（碗）。</li></ol><div class="easy"><b>简单说</b> — 地球是圆的，但以操场的大小看是平的。底部附近的地形看起来就是碗。</div></div>
+<div class="box mathbox"><h4>助手不擅长数学公式，于是替它来问</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 泰勒展开的项没完没了，到底要写到哪里？</div></div>
+<p class="saywords"><b>先用话说</b> — 放大底部附近看，任何形状都像二次函数（碗）。依次加上值、斜率、弯曲，就是泰勒展开。</p>
+<p><b>用中学数学看</b> — 多项式函数，求导（斜率），二阶导数（弯曲）</p>
+<div class="try"><b>用数字试一试</b><ol class="steps"><li>q = 0.5 时，实际值 1 − cos 0.5 ≈ 0.1224</li><li>碗的近似 0.5²/2 = 0.125</li><li>差约 2.1% — 底部附近几乎相同。</li><li>原始材料 ② 的 e^x：x = 1 时一阶 2，二阶 2.5，三阶 2.667，实际 2.718</li></ol></div>
+<details class="formula"><summary>用公式看（不懂也没关系）——4 个式子片段与符号读法</summary>
+<table><thead><tr><th>式子片段</th><th>含义</th></tr></thead><tbody><tr><td class='m'>f(a)</td><td>第 0 项：该点的值</td></tr><tr><td class='m'>f′(a)(x − a)</td><td>第 1 项：斜率</td></tr><tr><td class='m'>f″(a)(x − a)²/2!</td><td>第 2 项：弯曲 — 碗的形状</td></tr><tr><td class='m'>1 − cos q ≈ q²/2</td><td>摆在底部附近 = 弹簧</td></tr></tbody></table>
+<div class="symread"><b>符号说明</b><span><b>e^</b> e — 约为 2.718 的数，e^x 是 e 乘 x 次</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 底部斜率为 0，所以只看第 2 项就行了！</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>摆幅很小时，钟摆像弹簧一样以固定节奏摆动，原因就在这里。</p></div><div class="box ml"><h4>在AI中</h4><p>梯度下降只用第 1 项（斜率），牛顿法还用到第 2 项（弯曲，海森矩阵）。学习地形在底部附近看起来像碗，也是靠这第 2 项。</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>和操场看起来是平的是同一个道理。放大来看。摆的底部形状与弹簧不同，那还是碗吗？</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">算盘宝</b>形状不同的话，第7房的内容岂不是没用了！</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>加大摆幅看看。到哪里还和碗一样。</div></div></div>
+<div class="panel"><div class="ph"><b>实验面板 8</b><small>原始材料 ② 重绘 · 选择函数并改变 x（或 q）</small></div><div id="pp-p08" data-panel="p08"></div><div class="ctrl"><button type="button" data-v="pend" class="on">摆 1 − cos q</button><button type="button" data-v="exp">原始材料 ② e^x</button><button type="button" data-v="sin">原始材料 ② sin x</button><label>x <input type="range" min="0" max="2.5" step="0.1" value="0.5" aria-label="位置"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解读</h4><p>q 在 0.5 以下时误差约 2% 多。接近 2 时误差变大。</p><p>바닥 근처에서는 모든 지형이 그릇입니다. 그래서 7번 방의 &quot;둘레를 도는 화살표&quot;가 어디서나 통합니다.</p><p>在原始材料 ② 的 e^x、sin x 按钮中，阶数越高近似的范围越广。原始材料标签里的笔误（e^x 二阶、sin x 三·五阶）已在本面板更正。</p></div>
+
+<div class="limit"><b>本房的局限</b> — 到目前为止两张地图是分开看的。现在把同一个运动并排比较。→ 第8-1房</div>
+
+<div class="quiz" data-ans="2" data-ok="바닥에서는 기울기가 0이고, 2번째 항이 그릇 모양을 정합니다." data-no="원자료 ②의 &quot;2nd term (curvature)&quot;을 보세요."><div class="qq">随堂测验 — 泰勒展开中决定底部形状（碗）的项是？</div><div class="opts"><button type="button">第 0 项（值）</button><button type="button">第 1 项（斜率）</button><button type="button">第 2 项（弯曲）</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r08b"><div class="wrap">
+<div class="roomno">第8-1房</div>
+<h2>两张地图并排</h2><p class="muted">同一根弹簧，在左图是鞍形，在右图是碗</p>
+<div class="tags"><span class="tag src">对比卡 · 格式参考 原始材料 ③ Lagrange Multipliers · matharium</span><span class="tag how">方法：在两张地图上标出同一运动</span><span class="tag day">日常：同一城区的地铁线路图和地形图</span></div>
+<div class="duo">
+<div class="box why"><h4>为什么用这种方法</h4><ol><li><b>问题</b> — 想确认两张地图是否真的画出同一个运动。</li><li><b>前一房的局限</b> — ①②篇是把两张地图分开看的。</li><li><b>解法</b> — 把同一时刻的点同时标在两张地图上进行比较。</li></ol><div class="easy"><b>简单说</b> — 线路图和地形图样子不同，但画的是同一个城区。</div></div>
+<div class="box mathbox"><h4>助手不擅长数学公式，于是替它来问</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 左边是鞍形，右边是碗，怎么会是同一个运动呢？</div></div>
+<p class="saywords"><b>先用话说</b> — 在同一时刻把点同时标在两张地图上。右边的能量不变，左边的得分不断变化。</p>
+<p><b>用中学数学看</b> — 圆的方程，双曲线（鞍形的等高线），三角函数 cos·sin</p>
+<div class="try"><b>用数字试一试</b><ol class="steps"><li>t = 1：位置 cos 1 ≈ 0.54，动量 −sin 1 ≈ −0.84</li><li>H = ½(0.84² + 0.54²) = 0.50，不变</li><li>L = ½(0.84²) − ½(0.54²) ≈ 0.21 — 随时间变化。</li></ol></div>
+<details class="formula"><summary>用公式看（不懂也没关系）——3 个式子片段与符号读法</summary>
+<table><thead><tr><th>式子片段</th><th>含义</th></tr></thead><tbody><tr><td class='m'>L = ½v² − ½q²</td><td>左边地图的高度 — 鞍形</td></tr><tr><td class='m'>H = ½p² + ½q²</td><td>右边地图的高度 — 碗</td></tr><tr><td class='m'>q = cos t, p = v = −sin t</td><td>两张地图共同找到的答案</td></tr></tbody></table>
+</details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> H 不变，L 却不断变化。所以左边必须把整条路加起来看。</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>同一趟旅行，可以用时刻表记录，也可以在地图上画线。</p></div><div class="box ml"><h4>在AI中</h4><p>同一个问题换成另一组变量重写，往往更容易求解。原始问题与对偶问题（③篇 SVM）就是例子。</p></div></div>
+<figure class="fig"><img src="assets/fig/compare_card.svg" alt="拉格朗日量与哈密顿量对比卡" width="1080" height="1350" loading="lazy"><figcaption>对比卡 — 同一根弹簧的两张地图 · 格式参考 matharium「Lagrange Multipliers」· 内容为本页新写</figcaption></figure>
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>两张地图不是竞争关系，而是画同一个城区的两种画法。</div></div><div class="line"><img src="assets/chars/sia_e01.webp" alt="西娅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">西娅</b>一张卡片上有两张地图！</div></div><div class="line r"><img src="assets/chars/moa_e09.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>我们看看同一时刻的两个点是否真的指向同一个位置吧。</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>拖动时间看看。注意右边的能量数字。</div></div></div>
+<div class="panel"><div class="ph"><b>实验面板 8-1</b><small>拖动时间看看 · 左边等高线 = 鞍形，右边 = 碗</small></div><div id="pp-p081" data-panel="p081"></div><div class="ctrl"><label>时间 t <input type="range" min="0" max="6.25" step="0.25" value="1" aria-label="时间"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解读</h4><p>两个点始终指向同一位置。同一运动只是用不同的轴画出来而已。</p><p>右边的 H 始终保持 0.5 不变。左边的 L 不断变化，所以必须对整条路求和才有意义。</p></div>
+
+<div class="limit"><b>本房间的局限</b>——两张地图解法不同但答案相同。接下来看看各张地图在AI模型中用在哪里。→ ③篇</div>
+
+<div class="quiz" data-ans="1" data-ok="H = T + V는 그대로입니다(에너지 보존)." data-no="패널에서 시간을 움직이며 두 숫자를 비교해 보세요."><div class="qq">随堂测验 — 弹簧振动时保持不变的量是？</div><div class="opts"><button type="button">拉格朗日量 L</button><button type="button">哈密顿量 H</button><button type="button">位置 q</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section><div class="wrap"><div class="next"><a href="01_lagrangian.html">← ①篇</a><a href="03_ai_lagrangian.html">③篇 AI 中的拉格朗日量 — 有约束的学习 →</a></div></div></section><section id="kg"><div class="wrap"><h2>知识索引 — 在本页查找</h2>
+<p class="muted">这里汇集了本页出现的房间与概念。可以搜索，点击"查看说明"回到正文。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>本体·文献包 — 带走本页的知识</h2>
+<p class="muted">将知识索引连同来源一起下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）、合并多页（kg.json）。</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "02_hamiltonian", "series": "두 장의 지도", "nodes": [{"id": "lab:room/r05", "type": "Concept", "label": {"ko": "속도 축을 운동량 축으로 — 지도 바꿔 그리기", "en": "Legendre transform: velocity to momentum", "zh": "速度轴换成动量轴 — 换个地图重画"}, "anchor": "#r05", "desc": "운동량 = 질량 × 속도, 그리고 H = T + V", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r06", "type": "Concept", "label": {"ko": "위상 공간의 그릇", "en": "Phase-space bowl (Hamiltonian)", "zh": "相空间的碗"}, "anchor": "#r06", "desc": "위치·운동량 두 축 위에 H를 높이로 세우면 그릇이 된다", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r07", "type": "Concept", "label": {"ko": "그릇을 도는 화살표 — 해밀턴 식", "en": "Hamilton's equations", "zh": "绕碗转动的箭头 — 哈密顿方程"}, "anchor": "#r07", "desc": "화살표가 오르막과 직각이라 내려가지 않는다", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r08", "type": "Concept", "label": {"ko": "테일러로 보면 모든 바닥은 용수철", "en": "Taylor series: every minimum is a spring", "zh": "用泰勒展开看，所有底部都是弹簧"}, "anchor": "#r08", "desc": "바닥 근처를 확대하면 어떤 지형도 그릇(이차함수)이 된다", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r08b", "type": "Concept", "label": {"ko": "두 지도 나란히", "en": "Lagrangian vs Hamiltonian side by side", "zh": "两张地图并排"}, "anchor": "#r08b", "desc": "같은 용수철이 왼쪽 지도에서는 안장, 오른쪽 지도에서는 그릇", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/lagrangian", "type": "Concept", "label": {"ko": "라그랑지안(T − V)", "en": "Lagrangian", "zh": "拉格朗日量（T − V）"}, "anchor": "#r02", "desc": "길 전체에 점수를 매기는 지도", "page": "01_lagrangian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/hamiltonian", "type": "Concept", "label": {"ko": "해밀토니안(T + V)", "en": "Hamiltonian", "zh": "哈密顿量（T + V）"}, "anchor": "#r06", "desc": "지금 이 순간의 화살표를 보는 지도", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:topic/hamiltonian", "type": "Topic", "label": {"ko": "해밀토니안", "en": "Hamiltonian formulation", "zh": "哈密顿量"}, "page": "02_hamiltonian", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}, {"id": "lab:topic/lagrangian-mechanics", "type": "Topic", "label": {"ko": "라그랑지안", "en": "Lagrangian formulation", "zh": "拉格朗日量"}, "page": "02_hamiltonian", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}, {"id": "lab:topic/taylor-approximation", "type": "Topic", "label": {"ko": "테일러 근사", "en": "Taylor approximation", "zh": "泰勒近似"}, "page": "02_hamiltonian", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 2, "via": "rehang-2026-11-24"}], "edges": [{"s": "lab:room/r05", "p": "motivates", "o": "lab:room/r06"}, {"s": "lab:room/r06", "p": "motivates", "o": "lab:room/r07"}, {"s": "lab:room/r07", "p": "motivates", "o": "lab:room/r08"}, {"s": "lab:room/r08", "p": "motivates", "o": "lab:room/r08b"}, {"s": "lab:concept/hamiltonian", "p": "usedIn", "o": "lab:room/r06"}, {"s": "lab:concept/hamiltonian", "p": "usedIn", "o": "lab:room/r07"}, {"s": "lab:concept/lagrangian", "p": "relatedTo", "o": "lab:concept/hamiltonian"}, {"s": "lab:concept/hamiltonian", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r06", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:concept/lagrangian", "p": "lab:broader", "o": "lab:topic/lagrangian-mechanics", "anchor": "#r02", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:room/r05", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r05", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:room/r06", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r06", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:room/r07", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r07", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:room/r08", "p": "lab:broader", "o": "lab:topic/taylor-approximation", "anchor": "#r08", "confidence": "high", "via": "rehang-2026-11-24"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:room/r05", "@type": "Concept", "skos:prefLabel": [{"@value": "속도 축을 운동량 축으로 — 지도 바꿔 그리기", "@language": "ko"}, {"@value": "Legendre transform: velocity to momentum", "@language": "en"}], "skos:definition": "운동량 = 질량 × 속도, 그리고 H = T + V", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r05"}, {"@id": "urn:lab:room/r06", "@type": "Concept", "skos:prefLabel": [{"@value": "위상 공간의 그릇", "@language": "ko"}, {"@value": "Phase-space bowl (Hamiltonian)", "@language": "en"}], "skos:definition": "위치·운동량 두 축 위에 H를 높이로 세우면 그릇이 된다", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r06"}, {"@id": "urn:lab:room/r07", "@type": "Concept", "skos:prefLabel": [{"@value": "그릇을 도는 화살표 — 해밀턴 식", "@language": "ko"}, {"@value": "Hamilton's equations", "@language": "en"}], "skos:definition": "화살표가 오르막과 직각이라 내려가지 않는다", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r07"}, {"@id": "urn:lab:room/r08", "@type": "Concept", "skos:prefLabel": [{"@value": "테일러로 보면 모든 바닥은 용수철", "@language": "ko"}, {"@value": "Taylor series: every minimum is a spring", "@language": "en"}], "skos:definition": "바닥 근처를 확대하면 어떤 지형도 그릇(이차함수)이 된다", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r08"}, {"@id": "urn:lab:room/r08b", "@type": "Concept", "skos:prefLabel": [{"@value": "두 지도 나란히", "@language": "ko"}, {"@value": "Lagrangian vs Hamiltonian side by side", "@language": "en"}], "skos:definition": "같은 용수철이 왼쪽 지도에서는 안장, 오른쪽 지도에서는 그릇", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r08b"}, {"@id": "urn:lab:concept/lagrangian", "@type": "Concept", "skos:prefLabel": [{"@value": "라그랑지안(T − V)", "@language": "ko"}, {"@value": "Lagrangian", "@language": "en"}], "skos:definition": "길 전체에 점수를 매기는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html#r02"}, {"@id": "urn:lab:concept/hamiltonian", "@type": "Concept", "skos:prefLabel": [{"@value": "해밀토니안(T + V)", "@language": "ko"}, {"@value": "Hamiltonian", "@language": "en"}], "skos:definition": "지금 이 순간의 화살표를 보는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r06"}, {"@id": "lab:topic/hamiltonian", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "해밀토니안", "@language": "ko"}, {"@value": "Hamiltonian formulation", "@language": "en"}]}, {"@id": "lab:topic/lagrangian-mechanics", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "라그랑지안", "@language": "ko"}, {"@value": "Lagrangian formulation", "@language": "en"}]}, {"@id": "lab:topic/taylor-approximation", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "테일러 근사", "@language": "ko"}, {"@value": "Taylor approximation", "@language": "en"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "askwhyvalley_hamiltonian", "type": "graphic", "title": "The Hamiltonian Operator (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}, "note": "사용자 제공 이미지. 다시 그려 실험 패널로 바꿈"}, {"id": "askwhyvalley_taylor", "type": "graphic", "title": "Taylor Series (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "matharium_lagrange", "type": "graphic", "title": "Lagrange Multipliers (infographic)", "author": [{"literal": "matharium"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "greydanus2019", "type": "paper-conference", "title": "Hamiltonian Neural Networks", "author": [{"family": "Greydanus"}, {"family": "Dzamba"}, {"family": "Yosinski"}], "issued": {"date-parts": [[2019]]}, "container-title": "NeurIPS"}, {"id": "cranmer2020", "type": "article", "title": "Lagrangian Neural Networks", "author": [{"family": "Cranmer"}], "issued": {"date-parts": [[2020]]}}, {"id": "chen2018", "type": "paper-conference", "title": "Neural Ordinary Differential Equations", "author": [{"family": "Chen"}], "issued": {"date-parts": [[2018]]}, "container-title": "NeurIPS"}, {"id": "su2014", "type": "paper-conference", "title": "A Differential Equation for Modeling Nesterov's Accelerated Gradient Method", "author": [{"family": "Su"}, {"family": "Boyd"}, {"family": "Candès"}], "issued": {"date-parts": [[2014]]}}, {"id": "ramsauer2020", "type": "article", "title": "Hopfield Networks is All You Need", "author": [{"family": "Ramsauer"}], "issued": {"date-parts": [[2020]]}}, {"id": "romer_am", "type": "book", "title": "Advanced Macroeconomics", "author": [{"family": "Romer", "given": "David"}], "publisher": "McGraw-Hill"}]</script>
+<script type="application/json" id="page-meta">{"title": "02_hamiltonian", "series": "两张地图", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2026-11-19", "version": "v1.4", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "두 장의 지도", "language": ["zh"], "translationOf": "02_hamiltonian.html"}</script>
+<footer><div class="wrap">
+<h3>出处</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>参考资料</th><th>本页引用之处</th></tr></thead><tbody>
+<tr><td>[1]</td><td>@askwhyvalley，信息图「The Hamiltonian Operator」（用户提供图片，2026-11-19 确认）</td><td>第5~7、19~20房间。重写公式并改为实验面板，未粘贴图片</td></tr>
+<tr><td>[2]</td><td>@askwhyvalley，信息图「Taylor Series」（用户提供图片）</td><td>第8房间</td></tr>
+<tr><td>[3]</td><td>matharium，信息图「Lagrange Multipliers」（用户提供图片）</td><td>第4房间，对比卡片的形式</td></tr>
+<tr><td>[4]</td><td>Greydanus 等（2019）「Hamiltonian Neural Networks」，Cranmer 等（2020）「Lagrangian Neural Networks」，Chen 等（2018）「Neural Ordinary Differential Equations」，Su·Boyd·Candès（2014），Ramsauer 等（2020）「Hopfield Networks is All You Need」</td><td>第12·14·21·22房间仅介绍名称、年份与一句事实</td></tr>
+<tr><td>[5]</td><td>D. Romer，「Advanced Macroeconomics」——拉姆齐·世代交叠·投资章节的推导方式</td><td>第15~18房间仅介绍推导方式（不作主张）</td></tr>
+</tbody></table></div>
+<h3>与原始资料不同的写法</h3>
+<p>原始资料②中 e^x 示例的二次尾标"1 + x x x²/2"在本页改为 1 + x + x²/2，sin x 示例的三次尾标"x − x²/6"改为 x − x³/6。原始资料①符号框中的"Hamiltonion"改为 Hamiltonian。原始资料③示例缺少 λ 值，此处补写 λ = √2/2。</p>
+<h3>示例数值与说明用数字</h3>
+<p>配送机器人的速度与危险度、答案 A·B 的概率、SVM 的 4 个点、工资·利率·蛋糕·储蓄率数值都是为说明而设计的示例数值。所有"用数字试一试"均已用 build/check_numbers.py 验算。</p>
+<p>角色名、设定与插画未经版权所有者安相善许可不得使用。角色插画：fruitfly-lab-expressions。</p>
+<p>撰文 · 安相善（M-Robo 公司 CEO）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-11-19 · v1.4</p>
+<p><a href="index.html">目录</a> · <a href="00_orientation.html">第0篇</a> · <a href="01_lagrangian.html">第①篇</a> · <a href="02_hamiltonian.html">第②篇</a> · <a href="03_ai_lagrangian.html">第③篇</a> · <a href="04_ai_hamiltonian.html">第④篇</a> · <a href="05_economics.html">第⑤篇</a> · <a href="06_quantum.html">第⑥篇</a> · <a href="07_duel.html">第⑦篇</a> · <a href="https://github.com/adminmrobo/lagrangian_hamiltonian_lab">代码仓库</a></p>
+</div></footer>
+<script src="assets/panels.zh.js"></script>
+</body></html>

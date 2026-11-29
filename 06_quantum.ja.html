@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "06_quantum.html", "en": "06_quantum.en.html", "zh": "06_quantum.zh.html", "ja": "06_quantum.ja.html", "uz": "06_quantum.uz.html", "ru": "06_quantum.ru.html", "vi": "06_quantum.vi.html"}, "cur": "ja", "auto": true, "key": "lagrangian_hamiltonian_l_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>二枚の地図 ⑥編 — 量子のハミルトニアン — 演算子から最適化まで</title>
+<meta name="description" content="量子の世界でハミルトニアンが「決まったエネルギーの階段」を作り、最適化問題を解くのに使われる様子を見ます。">
+<meta property="og:type" content="article"><meta property="og:title" content="二枚の地図 ⑥編 — 量子のハミルトニアン — 演算子から最適化まで"><meta property="og:description" content="量子の世界でハミルトニアンが「決まったエネルギーの階段」を作り、最適化問題を解くのに使われる様子を見ます。">
+<meta property="og:image" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/assets/og/og_06.jpg"><meta property="og:url" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/06_quantum.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="alternate" hreflang="ko" href="06_quantum.html"><link rel="alternate" hreflang="en" href="06_quantum.en.html"><link rel="alternate" hreflang="zh-CN" href="06_quantum.zh.html"><link rel="alternate" hreflang="ja" href="06_quantum.ja.html"><link rel="alternate" hreflang="uz" href="06_quantum.uz.html"><link rel="alternate" hreflang="ru" href="06_quantum.ru.html"><link rel="alternate" hreflang="vi" href="06_quantum.vi.html"><link rel="alternate" hreflang="x-default" href="06_quantum.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">二枚の<i>地図</i></a><div class="links"><a href="#r19">部屋19</a><a href="#r20">部屋20</a><a href="#r21">部屋21</a></div></div></nav>
+<div class="cover"><div class="frame"><img class="art" src="assets/img/cover_06.webp" alt="⑥編 · 部屋19〜21(応用)" width="1600" height="900"><span class="cap">⑥編 · 部屋19〜21(応用)</span></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">⑥編 · 部屋19〜21(応用)</span><h1>量子のハミルトニアン — 演算子から最適化まで</h1><p class="lead">ハミルトニアンが最も深く使われる場所です。応用編なので飛ばしても対決についてこられます。</p>
+<p class="byline">文 · アン・サンソン((株)M-Robo 代表) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · 2026-11-19 · v1.4</p></div></header>
+<section><div class="wrap"><div class="three"><h2>初めての方へ — このページを3行で</h2><ul>
+<li><b>何を</b>: 量子の世界でハミルトニアンが「決まったエネルギーの階段」を作り、最適化問題を解くのに使われる様子を見ます。</li><li><b>なぜ大事か</b>: 量子コンピュータの最適化(VQE・量子アニーリング)が、損失を減らすことと同じ形をしています。</li><li><b>仕事では</b>: 組合せ最適化問題を「エネルギーの底を探す」問題に置き換える目が身につきます。</li></ul>
+<p>コードや数式を知らなくても大丈夫です。式は助手の箱の中だけにあります。</p>
+<details class="abbr"><summary>原語・略語の説明(開く)</summary><dl><dt>ラグランジアン L</dt><dd>運動エネルギー − 位置エネルギー(T − V)。最適化では 目的 − λ × 条件</dd><dt>ハミルトニアン H</dt><dd>運動エネルギー + 位置エネルギー(T + V)</dd><dt>作用 S</dt><dd>道の上の L をすべて足した点数</dd><dt>λ(ラムダ)、ラグランジュの未定乗数</dt><dd>条件一つの値(影の価格)</dd><dt>運動量 p</dt><dd>質量 × 速度(質量 = 物体がもつ量、kg)</dd><dt>位相空間</dt><dd>位置・運動量の二軸でできた地図</dd><dt>ルジャンドル変換</dt><dd>速度軸を運動量軸に変えて描く式(H = p·v − L)</dd><dt>共役状態変数 μ・q</dt><dd>時間の上の影の価格</dd><dt>SVM·RLHF·HMC</dt><dd>サポートベクターマシン · 人間フィードバックによる強化学習 · ハミルトニアン・モンテカルロ</dd><dt>HNN·LNN</dt><dd>ハミルトニアンニューラルネットワーク · ラグランジアンニューラルネットワーク</dd><dt>KL</dt><dd>二つの確率がどれだけ違うか。距離のように使うが向きがあり対称ではない</dd><dt>記号の読み方</dt><dd>各部屋の助手の箱の下「記号の読み方」に、その部屋に出た記号の読み方と意味があります。例:∂ ラウンドディ(偏微分)、∫ インテグラル(すべて足す)、∇ ナブラ(上り坂の矢印)、λ ラムダ(影の価格)</dd></dl></details></div>
+</div></section>
+<section><div class="wrap"><div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>応用編です。ハミルトニアンが数字から演算子に変わります。</div></div><div class="line"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-asst)">助手 ハル</b>数式が一番多い回ですよね?私が代わりに聞きますね。</div></div><div class="line r"><img src="assets/chars/moa_e16.webp" alt="モア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">モア</b>ハミルトニアンチームの最後の舞台ですね。</div></div></div></div></section>
+<section class="room" id="r19"><div class="wrap">
+<div class="roomno">部屋19</div>
+<h2>演算子になったハミルトニアン</h2><p class="muted">量子の世界ではエネルギーが階段のように飛び飛びになる</p>
+<div class="tags"><span class="tag src">原資料① The Hamiltonian Operator · @askwhyvalley(項目1・2・4)</span><span class="tag how">方法: Hを波動に作用する演算子に</span><span class="tag day">日常: ギターの弦の決まった音</span></div>
+<div class="duo">
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — 原子の中の電子のエネルギーは、どんな値でもとれるわけではありません。</li><li><b>앞 방의 한계</b> — 공 하나의 해밀토니안(숫자)으로는 &quot;정해진 값만 된다&quot;를 설명하지 못합니다.</li><li><b>解法</b> — Hを波動に作用する演算子に変えると、決まった値(固有値)だけが出てきます。</li></ol><div class="easy"><b>쉽게 말하면</b> — 기타 줄은 줄 길이에 맞는 음만 납니다. 상자에 갇힌 전자도 상자에 맞는 에너지만 가집니다. 연산자는 숫자 대신 &#x27;파동을 두 번 미분하는 작업&#x27;을 곱하는 것이고, 그 작업을 해도 모양이 그대로인 파동에 붙는 숫자가 허용된 에너지입니다.</div></div>
+<div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b>シュレーディンガー方程式は名前からして怖いです。</div></div>
+<p class="saywords"><b>말로 먼저</b> — 아주 작은 세계에서는 에너지가 계단처럼 정해진 값만 될 수 있습니다. 해밀토니안이 &#x27;파동에 하는 작업(연산자)&#x27;으로 바뀌어 그 계단을 찾아 줍니다.</p>
+<p><b>学校の数学で見ると</b> — 三角関数 sin、累乗</p>
+<div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>1nmの箱の中の電子:底のエネルギー ≈ 0.376eV</li><li>n = 2 → 4倍(1.50eV)、n = 3 → 9倍(3.38eV)</li><li>バネは階段の間隔が一定:½、1½、2½ … (ħω単位)</li></ol></div>
+<details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品4つと記号の読み方</summary>
+<table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>Ĥψ = Eψ</td><td>演算子Hを波動ψに作用すると、数字E倍になる(決まったエネルギー)</td></tr><tr><td class='m'>ψₙ = √(2/L)·sin(nπx/L)</td><td>箱の中の波動。nは節の数 + 1</td></tr><tr><td class='m'>Eₙ = n²π²ħ²/(2mL²)</td><td>箱の中のエネルギーの階段</td></tr><tr><td class='m'>Eₙ = ħω(n + ½)</td><td>バネの階段(部屋6の器)</td></tr></tbody></table>
+<div class="symread"><b>기호 읽기</b><span><b>ψ</b> 프사이 — 파동(전자가 어디쯤 있을지)</span><span><b>ħ</b> 에이치 바 — 아주 작은 자연 상수(약 1.05 × 10⁻³⁴)</span><span><b>Ĥ</b> 에이치 햇 — 파동에 하는 작업(연산자)이 된 H</span><span><b>ω</b> 오메가 — 1초에 흔들리는 빠르기</span><span><b>π</b> 파이 — 원주율(약 3.14). 11번 방에서는 &#x27;확률&#x27;에 붙인 이름표</span><span><b>√</b> 루트 — 제곱하면 그 수가 되는 수</span><span><b>ₙ</b> 아래 첨자 n — n번째</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b>階段がn²で広がる箱と、同じ間隔のバネは違うんですね。</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>日常でいえば</h4><p>ピアノの鍵盤のように、決まった音しか出せない楽器と同じです。</p></div><div class="box ml"><h4>AIでは</h4><p>演算子と固有値はヒルベルト空間の解説のテーマです。量子コンピュータで最適化問題を解くときもこのハミルトニアンを使います(部屋21)。</p><div class="seealso"><b>続けて見る</b> <a href="https://github.com/adminmrobo/hilbert_space_lab">ヒルベルト空間の解説(リポジトリ)</a></div></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>応用編なので数字だけ追えば十分です。ギターの弦の決まった音を思い浮かべてください。ここからはとても小さな世界です。ハミルトニアンが数字ではなく演算子になります。</div></div><div class="line"><img src="assets/chars/sia_e19.webp" alt="シア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">シア</b>エネルギーが階段だなんて、不思議ですね!</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>nを上げてみて。波動の節とエネルギーが一緒に増えるよ。</div></div></div>
+<div class="panel"><div class="ph"><b>実験パネル19</b><small>原資料① 項目4の(b)を描き直しました · 階段の番号nを変えてみてください</small></div><div id="pp-p19" data-panel="p19"></div><div class="ctrl"><label>n <input type="range" min="1" max="4" step="1" value="1" aria-label="階段の番号"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解説</h4><p>nが1、2、3、4と上がるとエネルギーは1、4、9、16倍になります。その間の値はありません。</p><p>原資料①の項目4(b)の式を1nmの箱に入れて計算した値です。</p></div>
+
+<div class="limit"><b>この部屋の限界</b> — 正確な階段を求めるのが難しい大きな分子はどうするのでしょうか? → 部屋20</div>
+
+<div class="quiz" data-ans="1" data-ok="n² = 4배입니다." data-no="Eₙ은 n²에 비례합니다."><div class="qq">確認クイズ — 1nmの箱の中の電子の二段目の階段(n = 2)のエネルギーは底の何倍?</div><div class="opts"><button type="button">2倍</button><button type="button">4倍</button><button type="button">8倍</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r20"><div class="wrap">
+<div class="roomno">部屋20</div>
+<h2>平均エネルギーは底より低くなれない — 変分原理</h2><p class="muted">波動の形を変えながら平均エネルギーを下げる — 損失を減らすのと同じ形</p>
+<div class="tags"><span class="tag src">原資料① The Hamiltonian Operator · @askwhyvalley(項目7)</span><span class="tag how">方法: 試験波動のつまみを回して⟨H⟩を最小に</span><span class="tag day">日常: 鍵を削る</span></div>
+<div class="duo">
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — 大きな分子の最も低いエネルギー(底)を知りたいです。</li><li><b>前の部屋の限界</b> — 部屋19のように式を正確に解くのは、大きな分子では不可能です。</li><li><b>解法</b> — 試験波動を決めて平均エネルギー⟨H⟩を計算し、つまみを回して最も低くします。</li></ol><div class="easy"><b>簡単に言うと</b> — 鍵を少しずつ削って、錠前に最もよく合う形を探すのと同じです。</div></div>
+<div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b>⟨H⟩はなぜ本当の底より低くなれないんですか?</div></div>
+<p class="saywords"><b>言葉で先に</b> — 波動の形をつまみで変えながら平均エネルギーを下げます。どれだけ回しても、本当の底より低くはなりません。</p>
+<p><b>学校の数学で見ると</b> — 分数関数、相加・相乗平均(a + 1/a ≥ 2)</p>
+<div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>a = 2 → ⟨H⟩ = 0.5 + 0.125 = 0.625</li><li>a = 1 → ⟨H⟩ = 0.5 = 本当の底</li><li>a = 0.5 → ⟨H⟩ = 0.125 + 0.5 = 0.625</li></ol></div>
+<details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品3つと記号の読み方</summary>
+<table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>⟨H⟩ = ⟨ψ|Ĥ|ψ⟩</td><td>波動ψのときの平均エネルギー(原資料① 項目7)</td></tr><tr><td class='m'>⟨H⟩ ≥ 底のエネルギー</td><td>変分原理 — どんな試験波動も底より下には行けない</td></tr><tr><td class='m'>⟨H⟩ = a/4 + 1/(4a)</td><td>バネ、幅のつまみaを持つ釣り鐘型の波動</td></tr></tbody></table>
+<div class="symread"><b>記号の読み方</b><span><b>ψ</b> プサイ — 波動(電子がどのあたりにいるか)</span><span><b>Ĥ</b> エイチハット — 波動に作用する作業(演算子)となったH</span><span><b>⟨</b> ⟨ ⟩ — 山括弧、中の値の平均</span><span><b>≥</b> 以上</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b>つまみaがモデルの重み、⟨H⟩が損失なんですね!</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>日常でいえば</h4><p>たくさん鍵を削るほどよく合いますが、元の鍵より良く合うことはありません。</p></div><div class="box ml"><h4>AIでは</h4><p>量子コンピュータのVQEは、波動のつまみを古典コンピュータの最適化で回して⟨H⟩を下げます。損失を減らす学習と同じ形です。</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>損失を減らす学習とまったく同じ形ですね。グラフの底だけ探せばいい。正確に解けなければ近似で行く。ただし、底より低くは絶対に行けません。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盤ボット" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">アバボット</b>つまみを回し続ければ0まで下がりますよね!</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>aを動かしてみて。0.5より下に行くか見てみよう。</div></div></div>
+<div class="panel"><div class="ph"><b>実験パネル20</b><small>試験波動の幅aを変えてみてください · 単位1のバネ</small></div><div id="pp-p20" data-panel="p20"></div><div class="ctrl"><label>幅a <input type="range" min="0.2" max="3" step="0.1" value="2" aria-label="幅"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解説</h4><p>a = 1で⟨H⟩ = 0.5、本当の底と同じです。どちらに回しても0.5より大きくなります。</p><p>주판봇의 &quot;0까지&quot;는 틀렸습니다. 바닥(0.5) 아래로는 내려가지 않습니다.</p></div>
+<div class="box aicheck"><h4>AIの判断コーナー — そのまま信じてよいか?</h4><p><b>AI의 답</b> AI 비서가 &quot;손잡이를 계속 돌리면 평균 에너지가 0까지 내려간다&quot;고 답했습니다.</p><p><b>確認の質問</b> パネルで平均エネルギーが0.5より下がるaがあるか探してみてください。</p><details><summary>確認結果を見る</summary><p>ありません。試験波動で求めた平均エネルギーは本当の底(0.5)より低くなれません(変分原理)。</p></details></div>
+<div class="limit"><b>この部屋の限界</b> — 量子側の最後の部屋は、逆に問題をハミルトニアンに変えて解く話です。→ 部屋21</div>
+
+<div class="quiz" data-ans="1" data-ok="변분 원리: ⟨H⟩ ≥ 바닥 에너지입니다." data-no="a를 어디로 돌려도 0.5 아래로 안 갑니다."><div class="qq">確認クイズ — 試験波動で求めた平均エネルギー⟨H⟩と本当の底のエネルギーの関係は?</div><div class="opts"><button type="button">⟨H⟩は底より小さくなりうる</button><button type="button">⟨H⟩は底より小さくできない</button><button type="button">二つは常に同じ</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r21"><div class="wrap">
+<div class="roomno">部屋21</div>
+<h2>問題をエネルギーに変える — 量子アニーリング</h2><p class="muted">最適化問題 = 最も低いエネルギーの状態を探す</p>
+<div class="tags"><span class="tag src">このページで新しく作った実験</span><span class="tag how">方法: 条件をエネルギーで書く(イジング・ハミルトニアン)</span><span class="tag day">日常: 席の配置</span></div>
+<div class="duo">
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>문제</b> — &quot;서로 사이가 나쁜 두 사람은 다른 조에&quot; 같은 조합 문제를 풀고 싶습니다.</li><li><b>前の部屋の限界</b> — 場合の数が多くなると、一つずつ調べるのは不可能になります。</li><li><b>解法</b> — 条件をエネルギーとして書いたハミルトニアンを作り、エネルギーが最も低い状態を探します。</li></ol><div class="easy"><b>쉽게 말하면</b> — 불편한 자리 배치일수록 &quot;에너지가 높다&quot;고 적어 두고, 가장 편한 배치를 찾습니다.</div></div>
+<div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> スピンが+1、−1というのは、組分けと同じことですか?</div></div>
+<p class="saywords"><b>まず言葉で</b> — 不都合な組み合わせごとにエネルギーを付け、合計が最も低い配置を探します。問題をエネルギーに変えると、量子コンピュータが底を探してくれます。</p>
+<p><b>学校の数学で見ると</b> — 掛け算、場合の数</p>
+<div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>(+1, +1): 1 + 1 = 2</li><li>(+1, −1): −1 + 1 = 0</li><li>(−1, +1): −1 − 1 = −2 ← 最も低い</li><li>(−1, −1): 1 − 1 = 0</li></ol></div>
+<details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品4つと記号の読み方</summary>
+<table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>s = +1 または −1</td><td>スピン(二つの組のどちらか)</td></tr><tr><td class='m'>s₁·s₂</td><td>同じ組なら+1(不都合)、違う組なら−1(居心地がよい)</td></tr><tr><td class='m'>+ s₁</td><td>1番の人は−1の組を好む</td></tr><tr><td class='m'>H = s₁s₂ + s₁</td><td>この問題のエネルギー</td></tr></tbody></table>
+</details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> 四通りしかないので全部調べられましたが、100人なら2¹⁰⁰通りですね。</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>日常でいえば</h4><p>集まりの座席を決めるとき、不都合な組み合わせごとに罰点を付け、罰点の合計が最も小さい配置を選びます。</p></div><div class="box ml"><h4>AIでは</h4><p>ニューラルネットワーク図鑑のホップフィールド・ネットワークやボルツマンマシンも、こうしたエネルギーを下げながら答えを探します。最新のホップフィールド・ネットワークの更新則がアテンションと同じ形だという研究もあります(Ramsauer ら、2020)。</p><div class="seealso"><b>続けて見る</b> <a href="https://adminmrobo.github.io/neural_network_atlas/1_neural_network_atlas_chart.html">ニューラルネットワーク図鑑① — ホップフィールド・ボルツマンマシン</a> · <a href="https://adminmrobo.github.io/neural_network_atlas/2_neural_network_atlas_after.html#b1">ニューラルネットワーク図鑑② — Transformer(アテンション)</a></div></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>座席の配置の悩みを計算機に任せる方法です。問題をエネルギーに変えると、量子コンピュータが底を探してくれます。</div></div><div class="line r"><img src="assets/chars/moa_e09.webp" alt="モア" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">モア</b>四つとも押してみます。どれが一番低いか。</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>一つずつ押してみて。棒が一番下まで下がるものを探して。</div></div></div>
+<div class="panel"><div class="ph"><b>実験パネル 21</b><small>四通りの配置を一つずつ押してみてください</small></div><div id="pp-p21" data-panel="p21"></div><div class="ctrl"><button type="button" data-v="0" class="on">(+1, +1)</button><button type="button" data-v="1">(+1, −1)</button><button type="button" data-v="2">(−1, +1)</button><button type="button" data-v="3">(−1, −1)</button></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解説</h4><p>(−1, +1)のとき、エネルギーは−2で最も低くなります。二人は違う組で、1番の人が望む組です。</p><p>量子アニーリングは、このハミルトニアンの底を物理的に探させます。この形の問題はQUBOやイジング問題と呼ばれます。</p></div>
+
+<div class="limit"><b>この部屋の限界</b> — 量子編まで、ハミルトニアンの使い道を見ました。最後に、両方の地図を学ぶニューラルネットワークを見ます。→ 22番の部屋</div>
+
+<div class="quiz" data-ans="1" data-ok="−1 − 1 = −2로 가장 낮습니다." data-no="네 경우를 모두 계산해 보세요."><div class="qq">確認クイズ — H = s₁s₂ + s₁ で、エネルギーが最も低い配置は?</div><div class="opts"><button type="button">(+1, +1)</button><button type="button">(−1, +1)</button><button type="button">(−1, −1)</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section><div class="wrap"><div class="next"><a href="05_economics.html">← ⑤編</a><a href="07_duel.html">⑦編 同じ玉、二つの地図 — 対決 →</a></div></div></section><section id="kg"><div class="wrap"><h2>知識索引 — このページで探す</h2>
+<p class="muted">このページに出た部屋と概念をまとめました。検索して、「解説を見る」で本文に戻れます。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="muted">知識索引を出典付きでファイルにダウンロードします。Zotero(BibTeX・RIS)、Protégé(Turtle)、Neo4j・Gephi(CSV)、複数ページの統合(kg.json)に使えます。</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "06_quantum", "series": "두 장의 지도", "nodes": [{"id": "lab:room/r19", "type": "Concept", "label": {"ko": "연산자가 된 해밀토니안", "en": "Hamiltonian operator and energy levels", "ja": "演算子になったハミルトニアン"}, "anchor": "#r19", "desc": "양자 세계에서는 에너지가 계단처럼 띄엄띄엄", "page": "06_quantum", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r20", "type": "Concept", "label": {"ko": "평균 에너지는 바닥보다 낮을 수 없다 — 변분 원리", "en": "Variational principle and VQE", "ja": "平均エネルギーは底より低くなれない — 変分原理"}, "anchor": "#r20", "desc": "파동 모양을 바꿔 가며 평균 에너지를 낮춘다 — 손실 줄이기와 같은 모양", "page": "06_quantum", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r21", "type": "Application", "label": {"ko": "문제를 에너지로 바꾸기 — 양자 어닐링", "en": "Quantum annealing and Ising Hamiltonian", "ja": "問題をエネルギーに変える — 量子アニーリング"}, "anchor": "#r21", "desc": "최적화 문제 = 가장 낮은 에너지 상태 찾기", "page": "06_quantum", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/lagrangian", "type": "Concept", "label": {"ko": "라그랑지안(T − V)", "en": "Lagrangian", "ja": "ラグランジアン(T − V)"}, "anchor": "#r02", "desc": "길 전체에 점수를 매기는 지도", "page": "01_lagrangian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/hamiltonian", "type": "Concept", "label": {"ko": "해밀토니안(T + V)", "en": "Hamiltonian", "ja": "ハミルトニアン(T + V)"}, "anchor": "#r06", "desc": "지금 이 순간의 화살표를 보는 지도", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:topic/hamiltonian", "type": "Topic", "label": {"ko": "해밀토니안", "en": "Hamiltonian formulation", "ja": "ハミルトニアン"}, "page": "06_quantum", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}, {"id": "lab:topic/lagrangian-mechanics", "type": "Topic", "label": {"ko": "라그랑지안", "en": "Lagrangian formulation", "ja": "ラグランジアン"}, "page": "06_quantum", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}], "edges": [{"s": "lab:room/r19", "p": "motivates", "o": "lab:room/r20"}, {"s": "lab:room/r20", "p": "motivates", "o": "lab:room/r21"}, {"s": "lab:concept/hamiltonian", "p": "usedIn", "o": "lab:room/r19"}, {"s": "lab:concept/hamiltonian", "p": "usedIn", "o": "lab:room/r20"}, {"s": "lab:concept/hamiltonian", "p": "usedIn", "o": "lab:room/r21"}, {"s": "lab:concept/lagrangian", "p": "relatedTo", "o": "lab:concept/hamiltonian"}, {"s": "lab:concept/hamiltonian", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r06", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:concept/lagrangian", "p": "lab:broader", "o": "lab:topic/lagrangian-mechanics", "anchor": "#r02", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:room/r19", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r19", "confidence": "mid", "via": "rehang-2026-11-24"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:room/r19", "@type": "Concept", "skos:prefLabel": [{"@value": "연산자가 된 해밀토니안", "@language": "ko"}, {"@value": "Hamiltonian operator and energy levels", "@language": "en"}], "skos:definition": "양자 세계에서는 에너지가 계단처럼 띄엄띄엄", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/06_quantum.html#r19"}, {"@id": "urn:lab:room/r20", "@type": "Concept", "skos:prefLabel": [{"@value": "평균 에너지는 바닥보다 낮을 수 없다 — 변분 원리", "@language": "ko"}, {"@value": "Variational principle and VQE", "@language": "en"}], "skos:definition": "파동 모양을 바꿔 가며 평균 에너지를 낮춘다 — 손실 줄이기와 같은 모양", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/06_quantum.html#r20"}, {"@id": "urn:lab:room/r21", "@type": "Application", "skos:prefLabel": [{"@value": "문제를 에너지로 바꾸기 — 양자 어닐링", "@language": "ko"}, {"@value": "Quantum annealing and Ising Hamiltonian", "@language": "en"}], "skos:definition": "최적화 문제 = 가장 낮은 에너지 상태 찾기", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/06_quantum.html#r21"}, {"@id": "urn:lab:concept/lagrangian", "@type": "Concept", "skos:prefLabel": [{"@value": "라그랑지안(T − V)", "@language": "ko"}, {"@value": "Lagrangian", "@language": "en"}], "skos:definition": "길 전체에 점수를 매기는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html#r02"}, {"@id": "urn:lab:concept/hamiltonian", "@type": "Concept", "skos:prefLabel": [{"@value": "해밀토니안(T + V)", "@language": "ko"}, {"@value": "Hamiltonian", "@language": "en"}], "skos:definition": "지금 이 순간의 화살표를 보는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r06"}, {"@id": "lab:topic/hamiltonian", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "해밀토니안", "@language": "ko"}, {"@value": "Hamiltonian formulation", "@language": "en"}]}, {"@id": "lab:topic/lagrangian-mechanics", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "라그랑지안", "@language": "ko"}, {"@value": "Lagrangian formulation", "@language": "en"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "askwhyvalley_hamiltonian", "type": "graphic", "title": "The Hamiltonian Operator (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}, "note": "사용자 제공 이미지. 다시 그려 실험 패널로 바꿈"}, {"id": "askwhyvalley_taylor", "type": "graphic", "title": "Taylor Series (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "matharium_lagrange", "type": "graphic", "title": "Lagrange Multipliers (infographic)", "author": [{"literal": "matharium"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "greydanus2019", "type": "paper-conference", "title": "Hamiltonian Neural Networks", "author": [{"family": "Greydanus"}, {"family": "Dzamba"}, {"family": "Yosinski"}], "issued": {"date-parts": [[2019]]}, "container-title": "NeurIPS"}, {"id": "cranmer2020", "type": "article", "title": "Lagrangian Neural Networks", "author": [{"family": "Cranmer"}], "issued": {"date-parts": [[2020]]}}, {"id": "chen2018", "type": "paper-conference", "title": "Neural Ordinary Differential Equations", "author": [{"family": "Chen"}], "issued": {"date-parts": [[2018]]}, "container-title": "NeurIPS"}, {"id": "su2014", "type": "paper-conference", "title": "A Differential Equation for Modeling Nesterov's Accelerated Gradient Method", "author": [{"family": "Su"}, {"family": "Boyd"}, {"family": "Candès"}], "issued": {"date-parts": [[2014]]}}, {"id": "ramsauer2020", "type": "article", "title": "Hopfield Networks is All You Need", "author": [{"family": "Ramsauer"}], "issued": {"date-parts": [[2020]]}}, {"id": "romer_am", "type": "book", "title": "Advanced Macroeconomics", "author": [{"family": "Romer", "given": "David"}], "publisher": "McGraw-Hill"}]</script>
+<script type="application/json" id="page-meta">{"title": "06_quantum", "series": "二枚の地図", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2026-11-19", "version": "v1.4", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "두 장의 지도", "language": ["ja"], "translationOf": "06_quantum.html"}</script>
+<footer><div class="wrap">
+<h3>出典</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>資料</th><th>このページで使った場所</th></tr></thead><tbody>
+<tr><td>[1]</td><td>@askwhyvalley、インフォグラフィック「The Hamiltonian Operator」(ユーザー提供画像、2026-11-19 確認)</td><td>部屋5〜7、19〜20。式を書き直して実験パネルに変えたもの。画像は貼り付けていません</td></tr>
+<tr><td>[2]</td><td>@askwhyvalley、インフォグラフィック「Taylor Series」(ユーザー提供画像)</td><td>部屋8</td></tr>
+<tr><td>[3]</td><td>matharium、インフォグラフィック「Lagrange Multipliers」(ユーザー提供画像)</td><td>部屋4、比較カードの形式</td></tr>
+<tr><td>[4]</td><td>Greydanus ほか(2019)「Hamiltonian Neural Networks」、Cranmer ほか(2020)「Lagrangian Neural Networks」、Chen ほか(2018)「Neural Ordinary Differential Equations」、Su・Boyd・Candès(2014)、Ramsauer ほか(2020)「Hopfield Networks is All You Need」</td><td>部屋12・14・21・22で、名前・年・一行の事実だけ紹介</td></tr>
+<tr><td>[5]</td><td>D. Romer「Advanced Macroeconomics」— ラムゼー・重複世代・投資の枠組みの解き方</td><td>部屋15〜18で解き方を紹介(主張はしない)</td></tr>
+</tbody></table></div>
+<h3>原典と違えて書いた箇所</h3>
+<p>原資料②の e^x 例の二次の注記「1 + x x x²/2」は、このページでは 1 + x + x²/2 に、sin x 例の三次の注記「x − x²/6」は x − x³/6 に直します。原資料①の記号箱の「Hamiltonion」は Hamiltonian に直します。原資料③の例には λ の値が抜けているため、λ = √2/2 を補って書きます。</p>
+<h3>例示値・説明用の数字</h3>
+<p>配達ロボットの速度・危険、答えA・Bの確率、SVMの点4つ、賃金・利子・ケーキ・貯蓄率の数値は説明のために作った例示値です。すべての「数字で一度やってみる」は build/check_numbers.py で検算しています。</p>
+<p>キャラクターの名前・設定・絵は著作権者アン・サンソンの許可なく使用できません。キャラクター絵:fruitfly-lab-expressions。</p>
+<p>文 · アン・サンソン((株)M-Robo 代表) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · 2026-11-19 · v1.4</p>
+<p><a href="index.html">目次</a> · <a href="00_orientation.html">0編</a> · <a href="01_lagrangian.html">①編</a> · <a href="02_hamiltonian.html">②編</a> · <a href="03_ai_lagrangian.html">③編</a> · <a href="04_ai_hamiltonian.html">④編</a> · <a href="05_economics.html">⑤編</a> · <a href="06_quantum.html">⑥編</a> · <a href="07_duel.html">⑦編</a> · <a href="https://github.com/adminmrobo/lagrangian_hamiltonian_lab">リポジトリ</a></p>
+</div></footer>
+<script src="assets/panels.ja.js"></script>
+</body></html>

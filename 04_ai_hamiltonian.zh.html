@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "04_ai_hamiltonian.html", "en": "04_ai_hamiltonian.en.html", "zh": "04_ai_hamiltonian.zh.html", "ja": "04_ai_hamiltonian.ja.html", "uz": "04_ai_hamiltonian.uz.html", "ru": "04_ai_hamiltonian.ru.html", "vi": "04_ai_hamiltonian.vi.html"}, "cur": "zh", "auto": true, "key": "lagrangian_hamiltonian_l_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>两张地图 ④篇 — AI 中的哈密顿量 — 移动中的学习</title>
+<meta name="description" content="用哈密顿量的地图看动量学习、HMC·扩散模型的采样，以及反向传播。">
+<meta property="og:type" content="article"><meta property="og:title" content="两张地图 ④篇 — AI 中的哈密顿量 — 移动中的学习"><meta property="og:description" content="用哈密顿量的地图看动量学习、HMC·扩散模型的采样，以及反向传播。">
+<meta property="og:image" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/assets/og/og_04.jpg"><meta property="og:url" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/04_ai_hamiltonian.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="alternate" hreflang="ko" href="04_ai_hamiltonian.html"><link rel="alternate" hreflang="en" href="04_ai_hamiltonian.en.html"><link rel="alternate" hreflang="zh-CN" href="04_ai_hamiltonian.zh.html"><link rel="alternate" hreflang="ja" href="04_ai_hamiltonian.ja.html"><link rel="alternate" hreflang="uz" href="04_ai_hamiltonian.uz.html"><link rel="alternate" hreflang="ru" href="04_ai_hamiltonian.ru.html"><link rel="alternate" hreflang="vi" href="04_ai_hamiltonian.vi.html"><link rel="alternate" hreflang="x-default" href="04_ai_hamiltonian.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">两张<i>地图</i></a><div class="links"><a href="#r12">第 12 房间</a><a href="#r13">第 13 房间</a><a href="#r14">第 14 房间</a></div></div></nav>
+<div class="cover"><div class="frame"><img class="art" src="assets/img/cover_04.webp" alt="④篇 · 房间 12~14" width="1600" height="900"><span class="cap">④篇 · 房间 12~14</span></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">④篇 · 房间 12~14</span><h1>AI 中的哈密顿量 — 移动中的学习</h1><p class="lead">带有动势（动量）的学习、保持能量的采样、逆向流动的影子价格。用哈密顿量的地图来读。</p>
+<p class="byline">撰文 · 安相善（M-Robo 公司 CEO）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-11-19 · v1.4</p></div></header>
+<section><div class="wrap"><div class="three"><h2>第一次来的朋友——用三行了解本页</h2><ul>
+<li><b>是什么</b>：用哈密顿量的地图看动量学习、HMC·扩散模型的采样，以及反向传播。</li><li><b>为什么重要</b>：深度学习训练和图像生成模型的核心计算都在这张地图上。</li><li><b>在工作中</b>：理解为什么选择动量值和步进方法（积分方法）。</li></ul>
+<p>不懂代码或公式也没关系。公式只出现在助手方框中。</p>
+<details class="abbr"><summary>原文·缩写说明（展开）</summary><dl><dt>拉格朗日量 L</dt><dd>运动能量 − 高度能量（T − V）。优化中为 目标 − λ × 条件</dd><dt>哈密顿量 H</dt><dd>运动能量 + 高度能量（T + V）</dd><dt>作用量 S</dt><dd>路径上所有 L 相加得到的分数</dd><dt>λ（拉姆达），拉格朗日乘子</dt><dd>条件的一个数值（影子价格）</dd><dt>动量 p</dt><dd>质量 × 速度（质量 = 物体所含的量，kg）</dd><dt>相空间</dt><dd>由位置与动量两轴构成的地图</dd><dt>勒让德变换</dt><dd>把速度轴换成动量轴所画出的公式（H = p·v − L）</dd><dt>协态变量 μ·q</dt><dd>时间上的影子价格</dd><dt>SVM·RLHF·HMC</dt><dd>支持向量机 · 基于人类反馈的强化学习 · 哈密顿蒙特卡罗</dd><dt>HNN·LNN</dt><dd>哈密顿神经网络 · 拉格朗日神经网络</dd><dt>KL</dt><dd>两个概率的差异程度。像距离一样使用，但有方向，因此不对称</dd><dt>符号读法</dt><dd>各房间助手方框下方的「符号读法」中，有该房间出现的符号的读法与含义。例：∂ 圆d（偏导数），∫ 积分（全部相加），∇ 纳布拉（上坡箭头），λ 拉姆达（影子价格）</dd></dl></details></div>
+</div></section>
+<section><div class="wrap"><div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>这次是边移动边学习的模型。哈密顿量的小球原样保留在其中。</div></div><div class="line r"><img src="assets/chars/moa_e10.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>轮到哈密顿量小组啦！</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">算盘宝</b>神经网络为什么会出现物理？</div></div></div></div></section>
+<section class="room" id="r12"><div class="wrap">
+<div class="roomno">第 12 房间</div>
+<h2>有摩擦的小球 — 动量梯度下降</h2><p class="muted">给哈密顿量的小球加上摩擦，它就会落到碗底</p>
+<div class="tags"><span class="tag src">本页新做的实验</span><span class="tag how">方法：保留上一步的动势（动量）</span><span class="tag day">日常：雪橇滑下山谷</span></div>
+<div class="duo">
+<div class="box why"><h4>为什么用这种方法</h4><ol><li><b>问题</b> — 在细长碗形的地形上，梯度下降会走之字形，下降很慢。</li><li><b>上一房间的局限</b> — 第 7 房间的小球不损失能量，因此永远到不了底部，一直转下去。</li><li><b>解法</b> — 保留动量（动势），但慢慢减少（摩擦），就能又快又最终落到底部。</li></ol><div class="easy"><b>简单来说</b> — 雪橇借着动势快速下滑，又因为与雪面的摩擦，最终停在山谷里。</div></div>
+<div class="box mathbox"><h4>助手不擅长数学公式，于是替它来问</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 动量 0.9、0.6……这个数字就是摩擦吗？</div></div>
+<p class="saywords"><b>先用话说</b> — 保留一部分上一步的动势加到下一步上。动势恰当就会变快，太大则会冲过底部来回振荡。</p>
+<p><b>用中学数学看</b> — 数列（重复同一件事）、微分（斜率）</p>
+<div class="try"><b>用数字试一试</b><ol class="steps"><li>出发点 (1, 1)，学习率 0.07，到底部 0.01 以内所需的步数</li><li>无动量（β = 0）：64 步</li><li>β = 0.6：19 步 — 快了三倍多</li><li>β = 0.9：85 步 — 摩擦太小，冲过底部在附近振荡</li></ol></div>
+<details class="formula"><summary>用公式看（不懂也没关系）——4 个式子片段与符号读法</summary>
+<table><thead><tr><th>式子片段</th><th>含义</th></tr></thead><tbody><tr><td class='m'>v ← β·v − 学习率 × 梯度</td><td>修正动势。β 决定保留多少动势</td></tr><tr><td class='m'>w ← w + v</td><td>按动势移动</td></tr><tr><td class='m'>1 − β</td><td>摩擦的强度。β = 0.9 时摩擦为 0.1</td></tr><tr><td class='m'>(x² + 25y²)/2</td><td>细长碗（一侧陡 25 倍）</td></tr></tbody></table>
+<div class="symread"><b>符号解读</b><span><b>β</b> 贝塔 — 保留动势的比例，或罚分系数</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 动势有帮助，但太大的话就像第 7 房间的小球一样一直转！</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>即使停止踩自行车踏板，车轮仍会转——那股力就是动量。刹车就是摩擦。</p></div><div class="box ml"><h4>在AI中</h4><p>딥러닝 학습에서 모멘텀이나 그 친척(Adam)이 널리 쓰입니다. 네스테로프 가속법을 &quot;마찰 있는 공의 운동&quot;으로 읽는 연구도 있습니다(Su·Boyd·Candès, 2014).</p><div class="seealso"><b>继续阅读</b> <a href="https://adminmrobo.github.io/optimization_3d_map/2_experiment_lab.html">坐标轴上的碗 第 2 篇 — 实验室篇（学习率）</a> · <a href="https://adminmrobo.github.io/neural_network_atlas/0_neural_network_essence.html">神经网络图鉴 — 神经网络的本质</a></div></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>学习慢时，实际工作者最先拨动的旋钮就是它。第 7 房间的小球会永远转。学习需要摩擦。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">算盘宝</b>动势当然越大越好！动量 0.99 走起！</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>依次按三个按钮试试。比较步数。</div></div></div>
+<div class="panel"><div class="ph"><b>实验面板 12</b><small>选择动量 β · 出发 (1, 1)，学习率 0.07</small></div><div id="pp-p12" data-panel="p12"></div><div class="ctrl"><button type="button" data-v="0" class="on">β = 0（无动量）</button><button type="button" data-v="0.6">β = 0.6</button><button type="button" data-v="0.9">β = 0.9</button></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解读</h4><p>β = 0.6 以 19 步最快。靠动势，之字形减少了。</p><p>β = 0.9는 85걸음입니다. 마찰이 너무 작아 해밀토니안의 공처럼 바닥 주변을 맴돕니다. 주판봇의 &quot;클수록 좋다&quot;는 틀렸습니다.</p></div>
+<div class="box aicheck"><h4>AI判断角落——可以直接相信吗？</h4><p><b>AI의 답</b> AI 비서가 &quot;모멘텀은 클수록 빠르니 0.99를 쓰라&quot;고 답했습니다.</p><p><b>待确认的问题</b> 在面板中比较 β = 0.6 和 0.9。真的越大越快吗？</p><details><summary>查看确认结果</summary><p>β = 0.9 需要 85 步，比 0.6（19 步）慢。合适的值取决于地形形状和学习率。</p></details></div>
+<div class="limit"><b>本房间的局限</b> — 这里找到的是底部的一个点。如果想在整个地形上均匀采样呢？→ 第 13 房间</div>
+<details class="code"><summary>用 Python 代码看（不懂也没关系）</summary><pre><code>optimizer = torch.optim.SGD(params, lr=0.07, momentum=0.6)</code></pre><p>这是使用动量梯度下降的一行代码。momentum 就是 β。</p></details>
+<div class="quiz" data-ans="1" data-ok="마찰이 작아 맴돌며 85걸음이 걸립니다." data-no="패널에서 β = 0.9 경로를 보세요."><div class="qq">随堂测验 — 动量 β 设为 0.9 很大时，在这个碗上会怎样？</div><div class="opts"><button type="button">总是最快</button><button type="button">冲过底部来回振荡，反而更慢</button><button type="button">完全不动</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r13"><div class="wrap">
+<div class="roomno">第 13 房间</div>
+<h2>从雪橇到图像生成 — HMC·朗之万·扩散模型</h2><p class="muted">保持能量的移动方法能采集好的样本</p>
+<div class="tags"><span class="tag src">本页新做的实验</span><span class="tag how">方法：分半步走（蛙跳法）</span><span class="tag day">日常：乘游乐场雪橇</span></div>
+<div class="duo">
+<div class="box why"><h4>为什么用这种方法</h4><ol><li><b>问题</b> — 想从概率分布中均匀地采样。必须既走访高处（概率低）又走访低处。</li><li><b>上一房间的局限</b> — 原地轻微摇晃的方法会长期困在一个山谷里。</li><li><b>解法</b> — 像雪橇一样推动小球，让它按哈密顿方程远距离滑行，就能广泛移动（哈密顿蒙特卡洛，HMC）。</li></ol><div class="easy"><b>简单来说</b> — 用力推雪橇，它会越过山谷到达另一个山谷。那个到达点就是样本。</div></div>
+<div class="box mathbox"><h4>助手不擅长数学公式，于是替它来问</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 为什么计算方法（欧拉法、蛙跳法）不同，能量会不一样？</div></div>
+<p class="saywords"><b>先用话说</b> — 用力推雪橇使其远远滑行，把停下来的位置作为样本。若把步子分成两半来走，即使长时间计算，能量也能守住。</p>
+<p><b>用中学数学看</b> — 数列、圆的方程、近似值</p>
+<div class="try"><b>用数字试一试</b><ol class="steps"><li>弹簧，每步 0.1，走 100 步，初始能量 0.5</li><li>欧拉法：能量 0.5 → 1.35，膨胀（约 2.7 倍）</li><li>蛙跳法：误差在 0.25% 以内</li></ol></div>
+<details class="formula"><summary>用公式看（不懂也没关系）——4 个式子片段与符号读法</summary>
+<table><thead><tr><th>式子片段</th><th>含义</th></tr></thead><tbody><tr><td class='m'>欧拉步</td><td>同时修正位置和动量 — 能量逐渐膨胀</td></tr><tr><td class='m'>蛙跳步</td><td>动量半步 → 位置整步 → 动量半步</td></tr><tr><td class='m'>朗之万</td><td>雪橇加上摩擦和晃动</td></tr><tr><td class='m'>扩散模型</td><td>把晃动倒过来，从噪声中生成图像</td></tr></tbody></table>
+</details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 同样的公式，只改变走的顺序，能量就守住了！</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>骑雪橇时，把扶手拉到一半，滑行，再拉回一半，就能保持平衡。</p></div><div class="box ml"><h4>在AI中</h4><p>HMC 用于贝叶斯模型的采样。给雪橇加上摩擦和晃动，就成了朗之万方法。基于分数的扩散模型在采样时使用的计算与这种朗之万方法很接近。</p><div class="seealso"><b>继续阅读</b> <a href="https://adminmrobo.github.io/neural_network_atlas/2_neural_network_atlas_after.html#b3">神经网络图鉴 ② — 扩散模型（Diffusion）</a> · <a href="https://adminmrobo.github.io/probability_distribution_dictionary/">概率分布图鉴</a></div></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>亲自看看只改变计算顺序结果就会不同。卡住也没关系，只比较图就行。采样时不能只看碗底一点，而要在整个地形上游走。</div></div><div class="line r"><img src="assets/chars/moa_e09.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>雪橇跑久了，计算误差不会累积吗？</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>切换两种步进法试试。圆是扩散还是保持。</div></div></div>
+<div class="panel"><div class="ph"><b>实验面板 13</b><small>选择步进法 · 弹簧，每步 0.1，走 100 步</small></div><div id="pp-p13" data-panel="p13"></div><div class="ctrl"><button type="button" data-v="euler" class="on">欧拉步</button><button type="button" data-v="leap">蛙跳步</button></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解读</h4><p>欧拉步会像漩涡一样向圆外扩散。能量膨胀到 2.7 倍。</p><p>蛙跳步保持最初的圆。所以 HMC 用蛙跳法来走。</p></div>
+<div class="box aicheck"><h4>AI判断角落——可以直接相信吗？</h4><p><b>AI 的回答</b> AI 生成的模拟图中，明明没有施加任何力，能量却越来越大。</p><p><b>待确认的问题</b> 这是应该保持能量的问题吗？如果是，应该先怀疑什么？</p><details><summary>查看确认结果</summary><p>先看步进法。简单的欧拉步会让能量膨胀（面板中的 2.7 倍）。改用蛙跳法后，在 0.25% 以内。</p></details></div>
+<div class="limit"><b>本房间的局限</b> — 到目前为止讲的是向前移动。学习的核心反向传播是逆向流动的。→ 第 14 房间</div>
+<details class="code"><summary>用 Python 代码看（不懂也没关系）</summary><pre><code>p -= 0.5*h*grad(q); q += h*p; p -= 0.5*h*grad(q)</code></pre><p>这是一步蛙跳：半步、整步、半步。</p></details>
+<div class="quiz" data-ans="1" data-ok="리프프로그는 에너지를 0.25% 안으로 지킵니다." data-no="패널에서 두 걸음법의 원을 비교해 보세요."><div class="qq">随堂测验 — HMC 使用蛙跳步的原因是？</div><div class="opts"><button type="button">因为计算最短</button><button type="button">因为能量几乎守恒</button><button type="button">因为摩擦大</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r14"><div class="wrap">
+<div class="roomno">第 14 房间</div>
+<h2>逆向流动的影子价格 — 反向传播</h2><p class="muted">反向传播携带的数字 = 哈密顿量的协态变量</p>
+<div class="tags"><span class="tag src">이 페이지에서 새로 만든 실험</span><span class="tag how">방법: 뒤에서부터 &quot;이게 1 늘면 오차가 얼마나&quot;를 전달</span><span class="tag day">일상: 공장 공정별 원가 따지기</span></div>
+<div class="duo">
+<div class="box why"><h4>为什么用这种方法</h4><ol><li><b>문제</b> — 신경망 층마다 &quot;이 값이 조금 바뀌면 최종 오차가 얼마나 바뀌나&quot;를 알고 싶습니다.</li><li><b>上一房间的局限</b> — 从前往后逐个轻推，旋钮很多时会花太长时间。</li><li><b>해법</b> — 끝에서부터 거꾸로 &quot;그림자 가격&quot;을 곱해 전달합니다. 최적 제어 해밀토니안의 공동상태변수와 같은 일입니다.</li></ol><div class="easy"><b>쉽게 말하면</b> — 완제품 불량이 얼마나 비싼지 알면, 거꾸로 공정마다 &quot;여기서 1 틀리면 얼마 손해&quot;를 매길 수 있습니다.</div></div>
+<div class="box mathbox"><h4>助手不擅长数学公式，于是替它来问</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 协态变量？经济学篇里也出现过，是同一个东西吗？</div></div>
+<p class="saywords"><b>말로 먼저</b> — 먼저 앞으로 계산한 뒤, 끝에서부터 &#x27;이 값이 1 늘면 결과가 얼마나 바뀌나&#x27;를 곱해 전달합니다. 한 번 거꾸로 가면 모든 손잡이의 값이 나옵니다.</p>
+<p><b>用中学数学看</b> — 复合函数的微分（链式法则）</p>
+<div class="try"><b>用数字试一试</b><ol class="steps"><li>x = 1 → h = 2 → y = 4</li><li>h 的影子价格 = 2 × 2 = 4</li><li>x 的影子价格 = 4 × 2 = 8 → x 增加 0.01，y 约增加 0.08</li></ol></div>
+<details class="formula"><summary>用公式看（不懂也没关系）——4 个式子片段与符号读法</summary>
+<table><thead><tr><th>式子片段</th><th>含义</th></tr></thead><tbody><tr><td class='m'>h = 2x, y = h²</td><td>两层计算（向前）</td></tr><tr><td class='m'>a_h = ∂y/∂h = 2h</td><td>h 的影子价格</td></tr><tr><td class='m'>a_x = a_h × 2</td><td>逆向相乘得到 x 的影子价格</td></tr><tr><td class='m'>Neural ODE 的伴随法</td><td>若各层连续，a 就像哈密顿方程一样逆向流动</td></tr></tbody></table>
+<div class="symread"><b>符号读法</b><span><b>∂</b> 圆d（偏导数）——其他量保持不变，只改变一个量时的变化率</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>조수</b> ∇ 특별편의 &quot;화살표 이어 달리기&quot; 8과 같은 숫자예요!</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>원가 계산에서 &quot;이 부품 1개가 늦으면 완제품이 얼마 손해&quot;를 공정 끝에서부터 따집니다.</p></div><div class="box ml"><h4>在AI中</h4><p>这是所有深度学习训练的基础——反向传播。将层视为连续的 Neural ODE（Chen 等，2018）用哈密顿方程形式逆向求解这个影子价格（伴随法）。</p><div class="seealso"><b>继续阅读</b> <a href="https://adminmrobo.github.io/backprop_lab/">反向传播实验室</a> · <a href="https://adminmrobo.github.io/neural_network_atlas/2_neural_network_atlas_after.html#b2">神经网络图鉴 ② — Neural ODE</a></div></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>做过成本计算的人应该已经懂这个思路。向前计算，向后定价。它就是经济学篇中的 q。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">算盘宝</b>一个一个轻推输入不就行了！就算有 100 万个旋钮！</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>移动 x 看看。逆向流动的数字是怎么变化的。</div></div></div>
+<div class="panel"><div class="ph"><b>实验面板 14</b><small>改变输入 x · 上 = 向前，下 = 逆向</small></div><div id="pp-p14" data-panel="p14"></div><div class="ctrl"><label>输入 x <input type="range" min="-2" max="2" step="0.25" value="1" aria-label="输入"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解读</h4><p>向前沿 x → h → y 计算，逆向则从 y → h → x 乘以影子价格传递。</p><p>一次逆向计算就能得到所有旋钮的影子价格。像算盘宝那样一个一个轻推，就需要 100 万次。</p></div>
+
+<div class="limit"><b>本房间的局限</b> — 影子价格是经济学中较早使用的词。接下来看经济学的两张地图。→ ⑤篇</div>
+<details class="code"><summary>用 Python 代码看（不懂也没关系）</summary><pre><code>y.backward(); x.grad  # 8</code></pre><p>逆向计算一行就得到 x 的影子价格 8。</p></details>
+<div class="quiz" data-ans="1" data-ok="4(h의 그림자 가격) × 2 = 8입니다." data-no="거꾸로 곱해 보세요: 2h × 2."><div class="qq">随堂测验 — x = 1 时 x 的影子价格（∂y/∂x）是多少？</div><div class="opts"><button type="button">4</button><button type="button">8</button><button type="button">2</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section><div class="wrap"><div class="next"><a href="03_ai_lagrangian.html">← ③篇</a><a href="05_economics.html">⑤篇 经济学的两张地图 — 一个场景 vs 无尽的时间 →</a></div></div></section><section id="kg"><div class="wrap"><h2>知识索引 — 在本页查找</h2>
+<p class="muted">这里汇集了本页出现的房间与概念。可以搜索，点击"查看说明"回到正文。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>本体·文献包 — 带走本页的知识</h2>
+<p class="muted">将知识索引连同来源一起下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）、合并多页（kg.json）。</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "04_ai_hamiltonian", "series": "두 장의 지도", "nodes": [{"id": "lab:room/r12", "type": "Application", "label": {"ko": "마찰 있는 공 — 모멘텀 경사 하강", "en": "Momentum gradient descent", "zh": "有摩擦的小球 — 动量梯度下降"}, "anchor": "#r12", "desc": "해밀토니안의 공에 마찰을 더하면 그릇 바닥으로 내려간다", "page": "04_ai_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r13", "type": "Application", "label": {"ko": "썰매에서 그림 생성까지 — HMC·랑주뱅·확산 모델", "en": "HMC, Langevin and diffusion sampling", "zh": "从雪橇到图像生成 — HMC·朗之万·扩散模型"}, "anchor": "#r13", "desc": "에너지를 지키는 걸음법이 좋은 표본을 뽑는다", "page": "04_ai_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r14", "type": "Application", "label": {"ko": "거꾸로 흐르는 그림자 가격 — 역전파", "en": "Backpropagation as costate (adjoint)", "zh": "逆向流动的影子价格 — 反向传播"}, "anchor": "#r14", "desc": "역전파가 나르는 숫자 = 해밀토니안의 공동상태변수", "page": "04_ai_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/lagrangian", "type": "Concept", "label": {"ko": "라그랑지안(T − V)", "en": "Lagrangian", "zh": "拉格朗日量（T − V）"}, "anchor": "#r02", "desc": "길 전체에 점수를 매기는 지도", "page": "01_lagrangian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/hamiltonian", "type": "Concept", "label": {"ko": "해밀토니안(T + V)", "en": "Hamiltonian", "zh": "哈密顿量（T + V）"}, "anchor": "#r06", "desc": "지금 이 순간의 화살표를 보는 지도", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:topic/hamiltonian", "type": "Topic", "label": {"ko": "해밀토니안", "en": "Hamiltonian formulation", "zh": "哈密顿量"}, "page": "04_ai_hamiltonian", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}, {"id": "lab:topic/lagrangian-mechanics", "type": "Topic", "label": {"ko": "라그랑지안", "en": "Lagrangian formulation", "zh": "拉格朗日量"}, "page": "04_ai_hamiltonian", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}], "edges": [{"s": "lab:room/r12", "p": "motivates", "o": "lab:room/r13"}, {"s": "lab:room/r13", "p": "motivates", "o": "lab:room/r14"}, {"s": "lab:concept/hamiltonian", "p": "usedIn", "o": "lab:room/r12"}, {"s": "lab:concept/hamiltonian", "p": "usedIn", "o": "lab:room/r13"}, {"s": "lab:concept/hamiltonian", "p": "usedIn", "o": "lab:room/r14"}, {"s": "lab:concept/lagrangian", "p": "relatedTo", "o": "lab:concept/hamiltonian"}, {"s": "lab:concept/hamiltonian", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r06", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:concept/lagrangian", "p": "lab:broader", "o": "lab:topic/lagrangian-mechanics", "anchor": "#r02", "confidence": "high", "via": "rehang-2026-11-24"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:room/r12", "@type": "Application", "skos:prefLabel": [{"@value": "마찰 있는 공 — 모멘텀 경사 하강", "@language": "ko"}, {"@value": "Momentum gradient descent", "@language": "en"}], "skos:definition": "해밀토니안의 공에 마찰을 더하면 그릇 바닥으로 내려간다", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/04_ai_hamiltonian.html#r12"}, {"@id": "urn:lab:room/r13", "@type": "Application", "skos:prefLabel": [{"@value": "썰매에서 그림 생성까지 — HMC·랑주뱅·확산 모델", "@language": "ko"}, {"@value": "HMC, Langevin and diffusion sampling", "@language": "en"}], "skos:definition": "에너지를 지키는 걸음법이 좋은 표본을 뽑는다", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/04_ai_hamiltonian.html#r13"}, {"@id": "urn:lab:room/r14", "@type": "Application", "skos:prefLabel": [{"@value": "거꾸로 흐르는 그림자 가격 — 역전파", "@language": "ko"}, {"@value": "Backpropagation as costate (adjoint)", "@language": "en"}], "skos:definition": "역전파가 나르는 숫자 = 해밀토니안의 공동상태변수", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/04_ai_hamiltonian.html#r14"}, {"@id": "urn:lab:concept/lagrangian", "@type": "Concept", "skos:prefLabel": [{"@value": "라그랑지안(T − V)", "@language": "ko"}, {"@value": "Lagrangian", "@language": "en"}], "skos:definition": "길 전체에 점수를 매기는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html#r02"}, {"@id": "urn:lab:concept/hamiltonian", "@type": "Concept", "skos:prefLabel": [{"@value": "해밀토니안(T + V)", "@language": "ko"}, {"@value": "Hamiltonian", "@language": "en"}], "skos:definition": "지금 이 순간의 화살표를 보는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r06"}, {"@id": "lab:topic/hamiltonian", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "해밀토니안", "@language": "ko"}, {"@value": "Hamiltonian formulation", "@language": "en"}]}, {"@id": "lab:topic/lagrangian-mechanics", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "라그랑지안", "@language": "ko"}, {"@value": "Lagrangian formulation", "@language": "en"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "askwhyvalley_hamiltonian", "type": "graphic", "title": "The Hamiltonian Operator (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}, "note": "사용자 제공 이미지. 다시 그려 실험 패널로 바꿈"}, {"id": "askwhyvalley_taylor", "type": "graphic", "title": "Taylor Series (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "matharium_lagrange", "type": "graphic", "title": "Lagrange Multipliers (infographic)", "author": [{"literal": "matharium"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "greydanus2019", "type": "paper-conference", "title": "Hamiltonian Neural Networks", "author": [{"family": "Greydanus"}, {"family": "Dzamba"}, {"family": "Yosinski"}], "issued": {"date-parts": [[2019]]}, "container-title": "NeurIPS"}, {"id": "cranmer2020", "type": "article", "title": "Lagrangian Neural Networks", "author": [{"family": "Cranmer"}], "issued": {"date-parts": [[2020]]}}, {"id": "chen2018", "type": "paper-conference", "title": "Neural Ordinary Differential Equations", "author": [{"family": "Chen"}], "issued": {"date-parts": [[2018]]}, "container-title": "NeurIPS"}, {"id": "su2014", "type": "paper-conference", "title": "A Differential Equation for Modeling Nesterov's Accelerated Gradient Method", "author": [{"family": "Su"}, {"family": "Boyd"}, {"family": "Candès"}], "issued": {"date-parts": [[2014]]}}, {"id": "ramsauer2020", "type": "article", "title": "Hopfield Networks is All You Need", "author": [{"family": "Ramsauer"}], "issued": {"date-parts": [[2020]]}}, {"id": "romer_am", "type": "book", "title": "Advanced Macroeconomics", "author": [{"family": "Romer", "given": "David"}], "publisher": "McGraw-Hill"}]</script>
+<script type="application/json" id="page-meta">{"title": "04_ai_hamiltonian", "series": "两张地图", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2026-11-19", "version": "v1.4", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "두 장의 지도", "language": ["zh"], "translationOf": "04_ai_hamiltonian.html"}</script>
+<footer><div class="wrap">
+<h3>出处</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>参考资料</th><th>本页引用之处</th></tr></thead><tbody>
+<tr><td>[1]</td><td>@askwhyvalley，信息图「The Hamiltonian Operator」（用户提供图片，2026-11-19 确认）</td><td>第5~7、19~20房间。重写公式并改为实验面板，未粘贴图片</td></tr>
+<tr><td>[2]</td><td>@askwhyvalley，信息图「Taylor Series」（用户提供图片）</td><td>第8房间</td></tr>
+<tr><td>[3]</td><td>matharium，信息图「Lagrange Multipliers」（用户提供图片）</td><td>第4房间，对比卡片的形式</td></tr>
+<tr><td>[4]</td><td>Greydanus 等（2019）「Hamiltonian Neural Networks」，Cranmer 等（2020）「Lagrangian Neural Networks」，Chen 等（2018）「Neural Ordinary Differential Equations」，Su·Boyd·Candès（2014），Ramsauer 等（2020）「Hopfield Networks is All You Need」</td><td>第12·14·21·22房间仅介绍名称、年份与一句事实</td></tr>
+<tr><td>[5]</td><td>D. Romer，「Advanced Macroeconomics」——拉姆齐·世代交叠·投资章节的推导方式</td><td>第15~18房间仅介绍推导方式（不作主张）</td></tr>
+</tbody></table></div>
+<h3>与原始资料不同的写法</h3>
+<p>原始资料②中 e^x 示例的二次尾标"1 + x x x²/2"在本页改为 1 + x + x²/2，sin x 示例的三次尾标"x − x²/6"改为 x − x³/6。原始资料①符号框中的"Hamiltonion"改为 Hamiltonian。原始资料③示例缺少 λ 值，此处补写 λ = √2/2。</p>
+<h3>示例数值与说明用数字</h3>
+<p>配送机器人的速度与危险度、答案 A·B 的概率、SVM 的 4 个点、工资·利率·蛋糕·储蓄率数值都是为说明而设计的示例数值。所有"用数字试一试"均已用 build/check_numbers.py 验算。</p>
+<p>角色名、设定与插画未经版权所有者安相善许可不得使用。角色插画：fruitfly-lab-expressions。</p>
+<p>撰文 · 安相善（M-Robo 公司 CEO）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-11-19 · v1.4</p>
+<p><a href="index.html">目录</a> · <a href="00_orientation.html">第0篇</a> · <a href="01_lagrangian.html">第①篇</a> · <a href="02_hamiltonian.html">第②篇</a> · <a href="03_ai_lagrangian.html">第③篇</a> · <a href="04_ai_hamiltonian.html">第④篇</a> · <a href="05_economics.html">第⑤篇</a> · <a href="06_quantum.html">第⑥篇</a> · <a href="07_duel.html">第⑦篇</a> · <a href="https://github.com/adminmrobo/lagrangian_hamiltonian_lab">代码仓库</a></p>
+</div></footer>
+<script src="assets/panels.zh.js"></script>
+</body></html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "01_lagrangian.html", "en": "01_lagrangian.en.html", "zh": "01_lagrangian.zh.html", "ja": "01_lagrangian.ja.html", "uz": "01_lagrangian.uz.html", "ru": "01_lagrangian.ru.html", "vi": "01_lagrangian.vi.html"}, "cur": "zh", "auto": true, "key": "lagrangian_hamiltonian_l_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>两张地图 ①篇 — 差的地图 — 拉格朗日量</title>
+<meta name="description" content="学习用能量相减（T − V）给整条路径打分，以及把约束条件放进评分表的方法。">
+<meta property="og:type" content="article"><meta property="og:title" content="两张地图 ①篇 — 差的地图 — 拉格朗日量"><meta property="og:description" content="学习用能量相减（T − V）给整条路径打分，以及把约束条件放进评分表的方法。">
+<meta property="og:image" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/assets/og/og_01.jpg"><meta property="og:url" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="alternate" hreflang="ko" href="01_lagrangian.html"><link rel="alternate" hreflang="en" href="01_lagrangian.en.html"><link rel="alternate" hreflang="zh-CN" href="01_lagrangian.zh.html"><link rel="alternate" hreflang="ja" href="01_lagrangian.ja.html"><link rel="alternate" hreflang="uz" href="01_lagrangian.uz.html"><link rel="alternate" hreflang="ru" href="01_lagrangian.ru.html"><link rel="alternate" hreflang="vi" href="01_lagrangian.vi.html"><link rel="alternate" hreflang="x-default" href="01_lagrangian.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">两张<i>地图</i></a><div class="links"><a href="#r01">第1房间</a><a href="#r02">第2房间</a><a href="#r03">第3房间</a><a href="#r04">第4房间</a></div></div></nav>
+<div class="cover"><div class="frame"><img class="art" src="assets/img/cover_01.webp" alt="第①篇 · 房间 1~4" width="1600" height="900"><span class="cap">第①篇 · 房间 1~4</span></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">第①篇 · 房间 1~4</span><h1>差的地图 — 拉格朗日量</h1><p class="lead">从运动能量中<b>减去</b>高度能量，给整条路径打分。使分数停止变化的路径，就是自然选择的路径。</p>
+<p class="byline">撰文 · 安相善（M-Robo 公司 CEO）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-11-19 · v1.4</p></div></header>
+<section><div class="wrap"><div class="three"><h2>第一次来的朋友——用三行了解本页</h2><ul>
+<li><b>学什么</b>：用能量相减（T − V）给整条路径打分，以及把约束条件放进评分表的方法。</li><li><b>为什么重要</b>：不需要直接编写定律，只要定下评分规则就能得到答案——这与优化和机器学习的思路相同。</li><li><b>在工作中</b>：在守住预算、安全线等条件的同时选出最佳答案，正是直接用到这种方法的场景。</li></ul>
+<p>不懂代码或公式也没关系。公式只出现在助手方框中。</p>
+<details class="abbr"><summary>原文·缩写说明（展开）</summary><dl><dt>拉格朗日量 L</dt><dd>运动能量 − 高度能量（T − V）。优化中为 目标 − λ × 条件</dd><dt>哈密顿量 H</dt><dd>运动能量 + 高度能量（T + V）</dd><dt>作用量 S</dt><dd>路径上所有 L 相加得到的分数</dd><dt>λ（拉姆达），拉格朗日乘子</dt><dd>条件的一个数值（影子价格）</dd><dt>动量 p</dt><dd>质量 × 速度（质量 = 物体所含的量，kg）</dd><dt>相空间</dt><dd>由位置与动量两轴构成的地图</dd><dt>勒让德变换</dt><dd>把速度轴换成动量轴所画出的公式（H = p·v − L）</dd><dt>协态变量 μ·q</dt><dd>时间上的影子价格</dd><dt>SVM·RLHF·HMC</dt><dd>支持向量机 · 基于人类反馈的强化学习 · 哈密顿蒙特卡罗</dd><dt>HNN·LNN</dt><dd>哈密顿神经网络 · 拉格朗日神经网络</dd><dt>KL</dt><dd>两个概率的差异程度。像距离一样使用，但有方向，因此不对称</dd><dt>符号读法</dt><dd>各房间助手方框下方的「符号读法」中，有该房间出现的符号的读法与含义。例：∂ 圆d（偏导数），∫ 积分（全部相加），∇ 纳布拉（上坡箭头），λ 拉姆达（影子价格）</dd></dl></details></div>
+</div></section>
+<section><div class="wrap"><div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>今天我们用两张地图画出一个球的运动。第一张是相减的地图。</div></div><div class="line"><img src="assets/chars/sia_e19.webp" alt="西娅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">西娅</b>我站这一边。看整条路径一目了然，我喜欢！</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">算盘宝</b>减也好，加也好，不都一样吗？</div></div></div></div></section>
+<section id="cast"><div class="wrap"><h2>登场人物</h2><p class="muted">正文中西娅、茉雅以名字称呼。本特辑暂不出现旁听者 X1~X3。</p><div class="cast-grid"><div class="who"><img src="assets/chars/sia_e01.webp" alt="西娅" width="96" height="96" loading="lazy"><b>西娅</b><span>实习生(No.005) · 直觉派。拉格朗日组——看整条路径</span></div><div class="who"><img src="assets/chars/moa_e01.webp" alt="茉雅" width="96" height="96" loading="lazy"><b>茉雅</b><span>实习生(No.006) · 细致派。哈密顿组——看此刻这一瞬间的箭头</span></div><div class="who"><img src="assets/chars/doctor_e13.webp" alt="博士" width="96" height="96" loading="lazy"><b>박사</b><span>두 지도를 그린 사람. 방마다 &quot;AI에서는&quot;을 정리한다</span></div><div class="who"><img src="assets/chars/haru_e13.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><b>助手 Haru</b><span>负责公式方框。替你询问难懂的式子，并用数字计算。担任对决裁判</span></div><div class="who"><img src="assets/chars/fruitfly_e13.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><b>초파리 연구원</b><span>의심 담당. &quot;이걸 눌러 봐&quot;로 실험 패널을 권한다</span></div><div class="who"><img src="assets/chars/jupanbot_e13.webp" alt="算盘宝" width="96" height="96" loading="lazy"><b>算盘宝</b><span>以草率的确信代表常见的误解</span></div></div></div></section>
+<section><div class="wrap"><p class="muted">如果还没准备好，请先看 <a href="00_orientation.html">第0篇背包检查</a>（3分钟）。</p></div></section><section class="room" id="r01"><div class="wrap">
+<div class="roomno">第1房间</div>
+<h2>两种能量 — 运动与高度</h2><p class="muted">移动的力（T）与高度中隐藏的力（V）</p>
+<div class="tags"><span class="tag src">本页新设计的实验</span><span class="tag how">方法：把能量分成两种</span><span class="tag day">日常：滑梯上的孩子</span></div>
+<div class="duo">
+<div class="box why"><h4>为什么用这种方法</h4><ol><li><b>问题</b> — 想提前算出一颗球会怎样运动。</li><li><b>前一房间的局限</b> — 用力与加速度来解，方向一多，式子很快就变复杂。</li><li><b>解法</b> — 只写下运动能量与高度能量这两个数，就开始。</li></ol><div class="easy"><b>简单说</b> — 滑梯顶端的孩子高度能量大，滑下来时转化为速度能量。</div></div>
+<div class="box mathbox"><h4>助手不擅长数学公式，于是替它来问</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 动能、势能……物理课上学过，但忘了。</div></div>
+<p class="saywords"><b>先用话说</b> — 把移动的力与高度中隐藏的力分开写下。两者相减或相加，就是本特辑的两个主角。</p>
+<p><b>用学校数学看</b> — 二次函数（速度的平方）、一次函数（与高度成正比）</p>
+<div class="try"><b>用数字试一试</b><ol class="steps"><li>1kg 的球以初速 2m 滚动，则 T = ½ × 1 × 2² = 2J</li><li>同一个球放在 1m 高处，则 V = 1 × 9.8 × 1 = 9.8J</li></ol></div>
+<details class="formula"><summary>用公式看（不懂也没关系）——3 个式子片段与符号读法</summary>
+<table><thead><tr><th>式子片段</th><th>含义</th></tr></thead><tbody><tr><td class='m'>T = ½·m·v²</td><td>움직임의 에너지(운동에너지). 질량 m(물체가 가진 양, kg — 일상에서 &#x27;몸무게 50kg&#x27;의 그 숫자), 속도 v</td></tr><tr><td class='m'>V = m·g·h</td><td>高度的能量（势能）。高度 h，重力加速度 g ≈ 9.8</td></tr><tr><td class='m'>J（焦耳）</td><td>能量的单位</td></tr></tbody></table>
+</details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 速度是平方的，所以速度加倍时，运动能量变为四倍，对吧。</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>骑自行车下坡时，高度减少，速度增加。两种能量相互转换。</p></div><div class="box ml"><h4>在AI中</h4><p>모델 학습도 &quot;높이 = 오차&quot;인 지형 위를 굴러가는 공으로 봅니다. 그릇 시리즈의 그 지형입니다.</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>想想滑梯。即使公式陌生也没关系，今天只需要看两个数字。今天用两种地图画一颗球的运动。先准备两样材料。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">算盘宝</b>能量一个不就够了吗？为什么要分成两个？</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>分别拖动速度和高度的把手试试。看看柱子怎么变。</div></div></div>
+<div class="panel"><div class="ph"><b>实验面板 1</b><small>改变速度与高度看看 · 球的质量 1kg</small></div><div id="pp-p01" data-panel="p01"></div><div class="ctrl"><label>速度(m/s) <input type="range" min="0" max="4" step="0.5" value="2" aria-label="速度"></label><label>高度(m) <input type="range" min="0" max="2" step="0.25" value="1" aria-label="高度"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解读</h4><p>运动能量随速度的平方增大，高度能量与高度成正比增大。</p><p>柱子下方的两行是本特辑的两个主角。相减(T − V)是拉格朗日量，相加(T + V)是哈密顿量。</p></div>
+
+<div class="limit"><b>本房间的局限</b> — 即使知道两种能量，也不知道球会走哪条路。需要选择路径的规则。→ 第2房间</div>
+
+<div class="quiz" data-ans="1" data-ok="½ × 1 × 4² = 8J, 네 배입니다." data-no="속도가 제곱으로 들어갑니다. 2² = 4, 4² = 16입니다."><div class="qq">检测题 — 1kg 的球速度从 2m/s 增至 4m/s（加倍），运动能量变为？</div><div class="opts"><button type="button">加倍（4J）</button><button type="button">四倍（8J）</button><button type="button">不变（2J）</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r02"><div class="wrap">
+<div class="roomno">第2房间</div>
+<h2>给整条路打分 — 作用量</h2><p class="muted">起点与终点相同的多条路径中，自然选择的那一条</p>
+<div class="tags"><span class="tag src">本页新设计的实验</span><span class="tag how">方法：给每条路径分数并相加</span><span class="tag day">日常：导航的路线分数</span></div>
+<div class="duo">
+<div class="box why"><h4>为什么用这种方法</h4><ol><li><b>问题</b> — 0秒在起点、1秒在终点的球，会走哪条路？</li><li><b>前一房间的局限</b> — 第1房间只告诉能量的数字，没有选出路径。</li><li><b>解法</b> — 把路径上每一瞬间的 T − V 全部相加得到分数（作用量），选出分数停止变化的路径。</li></ol><div class="easy"><b>简单说</b> — 就像导航对每条路线打分再选一条，自然也对每条路径打分。</div></div>
+<div class="box mathbox"><h4>助手不擅长数学公式，于是替它来问</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 作用量？给整条路径打分是什么意思？</div></div>
+<p class="saywords"><b>先用话说</b> — 把路径切成小段，在每一段打分然后全部相加。稍微扭动一下，这个总和几乎不变的路径，就是实际路径。</p>
+<p><b>用学校数学看</b> — 定积分（曲线下的面积）、二次函数的最小值</p>
+<div class="try"><b>用数字试一试</b><ol class="steps"><li>无高度能量时（V = 0），作用量 = ½(1 + a²/3)</li><li>直线 a = 0 → 0.5，弯曲 a = 1 → 约 0.667</li><li>最小分数在 a = 0，即直线路径。</li></ol></div>
+<details class="formula"><summary>用公式看（不懂也没关系）——3 个式子片段与符号读法</summary>
+<table><thead><tr><th>式子片段</th><th>含义</th></tr></thead><tbody><tr><td class='m'>L = T − V</td><td>每一瞬间的分数（拉格朗日量）</td></tr><tr><td class='m'>S = ∫ L dt</td><td>路径上所有分数相加的值（作用量）</td></tr><tr><td class='m'>x = t + a·t(1 − t)</td><td>从 0 到 1 的路径。a 为弯曲程度</td></tr></tbody></table>
+<div class="symread"><b>符号读法</b><span><b>∫</b> 积分——切成小段后全部相加</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 弯曲的路径中间必须跑得更快，所以分数变大，对吧。</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>在相同时间内到达同一地点，绕远路只会更费力。</p></div><div class="box ml"><h4>在AI中</h4><p>选择模型时，也会给每个候选打分（损失），选出最低的那个。不过这里不是给点（权重）打分，而是给整条路径打分。</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e09.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>导航会给每条路线打分，对吧？今天我们看自然界的导航。起点与终点相同的路径有很多条。自然会选哪一条？</div></div><div class="line"><img src="assets/chars/sia_e01.webp" alt="西娅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">西娅</b>直线看起来最简单！</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>改变弯曲程度 a 试试。看分数图上红点在哪里最低。</div></div></div>
+<div class="panel"><div class="ph"><b>实验面板 2</b><small>改变路径的弯曲程度 a 看看 · 起点 0 秒·0，终点 1 秒·1</small></div><div id="pp-p02" data-panel="p02"></div><div class="ctrl"><label>弯曲程度 a <input type="range" min="-1.5" max="1.5" step="0.25" value="1" aria-label="弯曲程度"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解读</h4><p>a = 0（直线）时分数最低，为 0.5。无论向哪边弯曲，分数都会变大。</p><p>진짜 길은 &quot;살짝 비틀어도 점수가 거의 변하지 않는 길&quot;입니다. 그래프 바닥이 평평한 곳이 바로 그 자리입니다.</p><p>이 예에서는 그 자리가 가장 낮은 점수이기도 합니다. 일반적으로 자연이 고르는 길은 &quot;가장 낮은&quot; 길이 아니라 &quot;점수가 멈추는(평평한)&quot; 길입니다.</p></div>
+
+<div class="limit"><b>本房间的局限</b> — 有高度能量时，直线不是答案。需要从评分规则推导出运动定律。→ 第3房间</div>
+
+<div class="quiz" data-ans="1" data-ok="길 전체의 T − V를 더해 점수를 매깁니다." data-no="작용은 한 순간이 아니라 길 전체의 점수입니다."><div class="qq">检测题 — 作用量（整条路径的分数）的作用是？</div><div class="opts"><button type="button">只测量某一瞬间的速度</button><button type="button">给每条路径打分，选出真正的路径</button><button type="button">测量球的质量</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r03"><div class="wrap">
+<div class="roomno">第3房间</div>
+<h2>从评分规则推出牛顿定律</h2><p class="muted">竖直上抛的球——分数停止变化的路径 = 重力加速度 9.8</p>
+<div class="tags"><span class="tag src">本页新设计的实验</span><span class="tag how">方法：找分数停止变化的路径</span><span class="tag day">日常：抛球</span></div>
+<div class="duo">
+<div class="box why"><h4>为什么用这种方法</h4><ol><li><b>问题</b> — 把球竖直向上抛，1 秒后在同一只手接住。球能升到多高？</li><li><b>前一房间的局限</b> — 第2房间没有高度能量，直线就是答案。</li><li><b>解法</b> — 加入高度能量，找分数最低的路径，就会得到与牛顿定律相同的答案。</li></ol><div class="easy"><b>쉽게 말하면</b> — 점수 규칙 하나만 정하면, &quot;떨어지는 가속도는 9.8&quot;이라는 법칙이 저절로 나옵니다.</div></div>
+<div class="box mathbox"><h4>助手不擅长数学公式，于是替它来问</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 欧拉–拉格朗日方程？名字连着两个，更吓人了。</div></div>
+<p class="saywords"><b>先用话说</b> — 只改变抛球的力度（A），边改边计算分数。在分数最低的力度上，重力加速度 9.8 自然出现。</p>
+<p><b>用学校数学看</b> — 二次函数的顶点、导数（切线的斜率）</p>
+<div class="try"><b>用数字试一试</b><ol class="steps"><li>分数停止变化的点：A = g/2 = 4.9</li><li>此时最高点（0.5 秒）= 4.9 × 0.25 ≈ 1.23m</li><li>路径 x = 4.9·t(1 − t) 的加速度 = −9.8 → 与牛顿定律相同。</li><li>代入 A = 4.9：(4.9² − 9.8 × 4.9) ÷ 6 = (24.01 − 48.02) ÷ 6 ≈ −4.0</li></ol></div>
+<details class="formula"><summary>用公式看（不懂也没关系）——4 个式子片段与符号读法</summary>
+<table><thead><tr><th>式子片段</th><th>含义</th></tr></thead><tbody><tr><td class='m'>L = ½·v² − g·x</td><td>质量 1kg 的球的分数。x 为高度</td></tr><tr><td class='m'>x = A·t(1 − t)</td><td>0 秒·1 秒时手的高度为 0 的路径。A 越大，抛得越高</td></tr><tr><td class='m'>作用量 = A²/6 − g·A/6</td><td>路径 A 的分数</td></tr><tr><td class='m'>d/dt(∂L/∂v) = ∂L/∂x</td><td>欧拉–拉格朗日方程 → 加速度 = −g</td></tr></tbody></table>
+<div class="symread"><b>符号读法</b><span><b>∂</b> 圆d（偏导数）——其他量保持不变，只改变一个量时的变化率</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 不用背定律，分数最小的路径就按定律运动！</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>同样的时间里停留在空中的球，只能以唯一的高度抛出。</p></div><div class="box ml"><h4>在AI中</h4><p>&quot;규칙(손실)만 정하고 가장 좋은 답은 계산에 맡긴다&quot;는 생각이 머신러닝과 같습니다. 법칙을 직접 짜지 않고 점수를 정합니다.</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e07.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>不需要背物理定律。只要看看定律是如何从一张评分表中出现的就行。把球抛出，1 秒后接住。升到多高不是由你们的手决定的，而是由评分规则决定的。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">算盘宝</b>抛得越高分数越大吧！低低抛出就结束了！</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>试着移动抛球的力度 A。分数最低的地方可不是 0哦。</div></div></div>
+<div class="panel"><div class="ph"><b>实验面板 3</b><small>改变抛球力度 A 看看 · 1 秒后在同一只手接住</small></div><div id="pp-p03" data-panel="p03"></div><div class="ctrl"><label>抛球力度 A <input type="range" min="0" max="10" step="0.1" value="2" aria-label="抛球力度"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解读</h4><p>分数在 A = 4.9 时最低。既不是 0（不抛），也不是 10（用力抛）。</p><p>그 길의 가속도는 정확히 −9.8입니다. 점수 규칙 하나에서 &quot;중력 가속도 9.8&quot;이 나왔습니다.</p><p>오일러–라그랑주 식은 &quot;점수가 멈추는 길&quot;을 한 줄로 적은 것입니다(조수 상자).</p><p>这里只比较了 x = A·t(1 − t) 形式的路径，这是一种简化。比较所有路径，答案（加速度 −9.8）也相同。</p></div>
+<div class="box aicheck"><h4>AI判断角落——可以直接相信吗？</h4><p><b>AI의 답</b> AI 비서가 &quot;공을 세게 던질수록 점수(작용)가 낮아지니, 세게 던지는 길이 자연스럽다&quot;고 답했습니다.</p><p><b>需要确认的问题</b> 在面板中把抛球力度 A 调到 10 看看。分数会一直变低吗？</p><details><summary>查看确认结果</summary><p>不会。A = 4.9 时为 −4.0，最低；A = 10 时回升到 +0.33。分数停止变化的那一点才是答案。</p></details></div>
+<div class="limit"><b>本房间的局限</b> — 这种方法同时看整条路径。有围栏（条件）时该怎么办？→ 第4房间</div>
+
+<div class="quiz" data-ans="1" data-ok="A = g/2 = 4.9에서 점수가 멈추고, 가속도는 −9.8입니다." data-no="패널에서 빨간 점이 가장 낮은 곳을 찾아보세요."><div class="qq">检测题 — 1 秒后要在同一只手接住，分数最低的路径是？</div><div class="opts"><button type="button">不抛（A = 0）</button><button type="button">以 A = 4.9 抛出 — 加速度 −9.8</button><button type="button">尽可能用力抛</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section class="room" id="r04"><div class="wrap">
+<div class="roomno">第4房间</div>
+<h2>有约束时 — 拉格朗日乘子</h2><p class="muted">同样的名字，同样的想法：把条件也放进评分表</p>
+<div class="tags"><span class="tag src">原始资料③ Lagrange Multipliers · matharium</span><span class="tag how">方法：为条件赋值（λ）并加到分数中</span><span class="tag day">日常：在预算内购物</span></div>
+<div class="duo">
+<div class="box why"><h4>为什么用这种方法</h4><ol><li><b>问题</b> — 只能在圆周上移动时，想找出 x + y 最大的点。</li><li><b>前一房间的局限</b> — 像第3房间那样单纯寻找最佳点，会跑到围栏外面去。</li><li><b>解法</b> — 把围栏条件乘以一个值（λ，拉姆达）后一起放进评分表。这就是优化的拉格朗日量。</li></ol><div class="easy"><b>쉽게 말하면</b> — &quot;예산을 1만 원 넘기면 벌점 λ&quot;를 점수에 넣으면, 예산 안의 최선이 저절로 나옵니다.</div></div>
+<div class="box mathbox"><h4>助手不擅长数学公式，于是替它来问</h4>
+<div class="q"><img src="assets/chars/haru_e04.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 物理的拉格朗日量和优化的拉格朗日量，名字一样，是同一个东西吗？</div></div>
+<p class="saywords"><b>先用话说</b> — 想增大目标（x + y），但不能走出围栏（圆）。目标增大的方向与围栏外侧方向相同的那个点就是答案。</p>
+<p><b>用学校数学看</b> — 圆的方程、导数（斜率）、联立方程</p>
+<div class="try"><b>用数字试一试</b><ol class="steps"><li>∇f = (1, 1), ∇g = (2x, 2y)</li><li>1 = λ·2x, 1 = λ·2y → x = y = 1/√2 ≈ 0.707</li><li>最大值 x + y = √2 ≈ 1.414，λ = √2/2 ≈ 0.707</li></ol></div>
+<details class="formula"><summary>用公式看（不懂也没关系）——4 个式子片段与符号读法</summary>
+<table><thead><tr><th>式子片段</th><th>含义</th></tr></thead><tbody><tr><td class='m'>𝓛 = f − λ·g</td><td>从目标 f 中减去条件 g 乘以 λ 的评分表</td></tr><tr><td class='m'>f = x + y</td><td>想增大的目标</td></tr><tr><td class='m'>g = x² + y² − 1 = 0</td><td>围栏：半径为 1 的圆周上</td></tr><tr><td class='m'>∇f = λ·∇g</td><td>最优点处，两根箭头排成一条直线</td></tr></tbody></table>
+<div class="symread"><b>符号读法</b><span><b>∇</b> 纳布拉——最陡上坡的箭头</span><span><b>λ</b> 拉姆达——条件的一个数值（影子价格）</span><span><b>√</b> 根号——平方后得到该数的数</span></div></details>
+<div class="q"><img src="assets/chars/haru_e16.webp" alt="助手 Haru" width="96" height="96" loading="lazy"><div><b>助手</b> 两根箭头平行的地方就是答案，λ 则是这两根箭头长度的比值，对吧。</div></div></div>
+</div>
+<div class="pair"><div class="box"><h4>用日常来比喻</h4><p>장바구니를 채울 때 &quot;이 물건 하나 더 사면 만족이 얼마나 느나&quot;와 &quot;돈이 얼마나 드나&quot;가 맞아떨어지는 곳에서 멈춥니다.</p></div><div class="box ml"><h4>在AI中</h4><p>SVM, 안전 강화학습, 언어모델 미세조정처럼 &quot;조건을 지키며 배우는&quot; 모델이 모두 이 방법을 씁니다. ③편에서 자세히 봅니다.</p></div></div>
+
+<div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>这和在预算内购物是完全一样的问题。公司的预算分配也是这个形状。同样的拉格朗日的名字，同样的工具。这次有围栏。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盘宝" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">算盘宝</b>拉格朗日量在物理和最优化里只是同名，其实没有关系，对吧？</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="果蝇研究员" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">果蝇研究员</b>转动圆上的点看看。抓住两个箭头排成一条直线的那一刻。</div></div></div>
+<div class="panel"><div class="ph"><b>实验面板 4</b><small>原始材料 ③ 示例重绘 · 转动圆上的点看看</small></div><div id="pp-p04" data-panel="p04"></div><div class="ctrl"><label>角度 <input type="range" min="0" max="360" step="5" value="10" aria-label="圆上角度"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="solve"><h4>解读</h4><p>在 45° 时 x + y 最大，为 1.414。此时绿色箭头（∇f）与红色箭头（∇g）排成一条直线。</p><p>주판봇의 말은 틀렸습니다. 두 라그랑지안 모두 &quot;규칙을 한 점수표에 넣고 멈추는 점을 찾는다&quot;는 같은 생각입니다.</p></div>
+
+<div class="limit"><b>이 방의 한계</b> — 여기까지는 &quot;길 전체&quot; 또는 &quot;한 장면&quot;을 봤습니다. 지금 이 순간 어디로 가는지 화살표로 보는 다른 지도가 있습니다. → 5번 방</div>
+<details class="code"><summary>用 Python 代码看（不懂也没关系）</summary><pre><code>lam = 1 / (2 * x)   # x = y = 0.707 时为 0.707</code></pre><p>这是把原始材料 ③ 的第一个式子（1 = λ·2x）对 λ 解出来的结果。</p></details>
+<div class="quiz" data-ans="1" data-ok="최적점에서 ∇f = λ·∇g, 두 화살표가 나란합니다." data-no="패널에서 45°로 돌려 두 화살표를 보세요."><div class="qq">随堂测验 — 圆上 x + y 最大的点会发生什么？</div><div class="opts"><button type="button">目标箭头（∇f）与约束箭头（∇g）成直角</button><button type="button">两个箭头排成一条直线（平行）</button><button type="button">目标箭头变为 0</button></div><div class="fb" aria-live="polite"></div></div>
+</div></section>
+<section><div class="wrap"><div class="next"><a href="00_orientation.html">← 第0篇</a><a href="02_hamiltonian.html">第②篇 共识地图 — 哈密顿量 →</a></div></div></section><section id="kg"><div class="wrap"><h2>知识索引 — 在本页查找</h2>
+<p class="muted">这里汇集了本页出现的房间与概念。可以搜索，点击"查看说明"回到正文。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>本体·文献包 — 带走本页的知识</h2>
+<p class="muted">将知识索引连同来源一起下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）、合并多页（kg.json）。</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "01_lagrangian", "series": "두 장의 지도", "nodes": [{"id": "lab:room/r01", "type": "Concept", "label": {"ko": "두 가지 에너지 — 움직임과 높이", "en": "Kinetic and potential energy", "zh": "两种能量 — 运动与高度"}, "anchor": "#r01", "desc": "움직이는 힘(T)과 높이에 숨은 힘(V)", "page": "01_lagrangian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r02", "type": "Concept", "label": {"ko": "길 전체에 점수 매기기 — 작용", "en": "Action (path score)", "zh": "给整条路打分 — 作用量"}, "anchor": "#r02", "desc": "출발과 도착이 같은 여러 길 중 자연이 고르는 길", "page": "01_lagrangian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r03", "type": "Concept", "label": {"ko": "점수 규칙에서 뉴턴 법칙이 나온다", "en": "Euler–Lagrange equation and Newton's law", "zh": "从评分规则推出牛顿定律"}, "anchor": "#r03", "desc": "위로 던진 공 — 점수가 멈추는 길 = 중력 가속도 9.8", "page": "01_lagrangian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:room/r04", "type": "Concept", "label": {"ko": "울타리가 있을 때 — 라그랑주 승수", "en": "Lagrange multipliers", "zh": "有约束时 — 拉格朗日乘子"}, "anchor": "#r04", "desc": "같은 이름, 같은 생각: 조건도 점수표에 넣는다", "page": "01_lagrangian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/lagrangian", "type": "Concept", "label": {"ko": "라그랑지안(T − V)", "en": "Lagrangian", "zh": "拉格朗日量（T − V）"}, "anchor": "#r02", "desc": "길 전체에 점수를 매기는 지도", "page": "01_lagrangian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/hamiltonian", "type": "Concept", "label": {"ko": "해밀토니안(T + V)", "en": "Hamiltonian", "zh": "哈密顿量（T + V）"}, "anchor": "#r06", "desc": "지금 이 순간의 화살표를 보는 지도", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:topic/euler-lagrange", "type": "Topic", "label": {"ko": "오일러-라그랑주 방정식", "en": "Euler–Lagrange equation", "zh": "欧拉-拉格朗日方程"}, "page": "01_lagrangian", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}, {"id": "lab:topic/hamiltonian", "type": "Topic", "label": {"ko": "해밀토니안", "en": "Hamiltonian formulation", "zh": "哈密顿量"}, "page": "01_lagrangian", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}, {"id": "lab:topic/lagrange-multipliers", "type": "Topic", "label": {"ko": "라그랑주 승수", "en": "Lagrange multipliers", "zh": "拉格朗日乘子"}, "page": "01_lagrangian", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 2, "via": "rehang-2026-11-24"}, {"id": "lab:topic/lagrangian-mechanics", "type": "Topic", "label": {"ko": "라그랑지안", "en": "Lagrangian formulation", "zh": "拉格朗日量"}, "page": "01_lagrangian", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}], "edges": [{"s": "lab:room/r01", "p": "motivates", "o": "lab:room/r02"}, {"s": "lab:room/r02", "p": "motivates", "o": "lab:room/r03"}, {"s": "lab:room/r03", "p": "motivates", "o": "lab:room/r04"}, {"s": "lab:concept/lagrangian", "p": "usedIn", "o": "lab:room/r02"}, {"s": "lab:concept/lagrangian", "p": "usedIn", "o": "lab:room/r03"}, {"s": "lab:concept/lagrangian", "p": "usedIn", "o": "lab:room/r04"}, {"s": "lab:concept/lagrangian", "p": "relatedTo", "o": "lab:concept/hamiltonian"}, {"s": "lab:concept/hamiltonian", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r06", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:concept/lagrangian", "p": "lab:broader", "o": "lab:topic/lagrangian-mechanics", "anchor": "#r02", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:room/r01", "p": "lab:broader", "o": "lab:topic/lagrangian-mechanics", "anchor": "#r01", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:room/r02", "p": "lab:broader", "o": "lab:topic/euler-lagrange", "anchor": "#r02", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:room/r03", "p": "lab:broader", "o": "lab:topic/euler-lagrange", "anchor": "#r03", "confidence": "mid", "via": "rehang-2026-11-24"}, {"s": "lab:room/r04", "p": "lab:broader", "o": "lab:topic/lagrange-multipliers", "anchor": "#r04", "confidence": "high", "via": "rehang-2026-11-24"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:room/r01", "@type": "Concept", "skos:prefLabel": [{"@value": "두 가지 에너지 — 움직임과 높이", "@language": "ko"}, {"@value": "Kinetic and potential energy", "@language": "en"}], "skos:definition": "움직이는 힘(T)과 높이에 숨은 힘(V)", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html#r01"}, {"@id": "urn:lab:room/r02", "@type": "Concept", "skos:prefLabel": [{"@value": "길 전체에 점수 매기기 — 작용", "@language": "ko"}, {"@value": "Action (path score)", "@language": "en"}], "skos:definition": "출발과 도착이 같은 여러 길 중 자연이 고르는 길", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html#r02"}, {"@id": "urn:lab:room/r03", "@type": "Concept", "skos:prefLabel": [{"@value": "점수 규칙에서 뉴턴 법칙이 나온다", "@language": "ko"}, {"@value": "Euler–Lagrange equation and Newton's law", "@language": "en"}], "skos:definition": "위로 던진 공 — 점수가 멈추는 길 = 중력 가속도 9.8", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html#r03"}, {"@id": "urn:lab:room/r04", "@type": "Concept", "skos:prefLabel": [{"@value": "울타리가 있을 때 — 라그랑주 승수", "@language": "ko"}, {"@value": "Lagrange multipliers", "@language": "en"}], "skos:definition": "같은 이름, 같은 생각: 조건도 점수표에 넣는다", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html#r04"}, {"@id": "urn:lab:concept/lagrangian", "@type": "Concept", "skos:prefLabel": [{"@value": "라그랑지안(T − V)", "@language": "ko"}, {"@value": "Lagrangian", "@language": "en"}], "skos:definition": "길 전체에 점수를 매기는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html#r02"}, {"@id": "urn:lab:concept/hamiltonian", "@type": "Concept", "skos:prefLabel": [{"@value": "해밀토니안(T + V)", "@language": "ko"}, {"@value": "Hamiltonian", "@language": "en"}], "skos:definition": "지금 이 순간의 화살표를 보는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r06"}, {"@id": "lab:topic/euler-lagrange", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "오일러-라그랑주 방정식", "@language": "ko"}, {"@value": "Euler–Lagrange equation", "@language": "en"}]}, {"@id": "lab:topic/hamiltonian", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "해밀토니안", "@language": "ko"}, {"@value": "Hamiltonian formulation", "@language": "en"}]}, {"@id": "lab:topic/lagrange-multipliers", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "라그랑주 승수", "@language": "ko"}, {"@value": "Lagrange multipliers", "@language": "en"}]}, {"@id": "lab:topic/lagrangian-mechanics", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "라그랑지안", "@language": "ko"}, {"@value": "Lagrangian formulation", "@language": "en"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "askwhyvalley_hamiltonian", "type": "graphic", "title": "The Hamiltonian Operator (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}, "note": "사용자 제공 이미지. 다시 그려 실험 패널로 바꿈"}, {"id": "askwhyvalley_taylor", "type": "graphic", "title": "Taylor Series (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "matharium_lagrange", "type": "graphic", "title": "Lagrange Multipliers (infographic)", "author": [{"literal": "matharium"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "greydanus2019", "type": "paper-conference", "title": "Hamiltonian Neural Networks", "author": [{"family": "Greydanus"}, {"family": "Dzamba"}, {"family": "Yosinski"}], "issued": {"date-parts": [[2019]]}, "container-title": "NeurIPS"}, {"id": "cranmer2020", "type": "article", "title": "Lagrangian Neural Networks", "author": [{"family": "Cranmer"}], "issued": {"date-parts": [[2020]]}}, {"id": "chen2018", "type": "paper-conference", "title": "Neural Ordinary Differential Equations", "author": [{"family": "Chen"}], "issued": {"date-parts": [[2018]]}, "container-title": "NeurIPS"}, {"id": "su2014", "type": "paper-conference", "title": "A Differential Equation for Modeling Nesterov's Accelerated Gradient Method", "author": [{"family": "Su"}, {"family": "Boyd"}, {"family": "Candès"}], "issued": {"date-parts": [[2014]]}}, {"id": "ramsauer2020", "type": "article", "title": "Hopfield Networks is All You Need", "author": [{"family": "Ramsauer"}], "issued": {"date-parts": [[2020]]}}, {"id": "romer_am", "type": "book", "title": "Advanced Macroeconomics", "author": [{"family": "Romer", "given": "David"}], "publisher": "McGraw-Hill"}]</script>
+<script type="application/json" id="page-meta">{"title": "01_lagrangian", "series": "两张地图", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2026-11-19", "version": "v1.4", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "두 장의 지도", "language": ["zh"], "translationOf": "01_lagrangian.html"}</script>
+<footer><div class="wrap">
+<h3>出处</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>参考资料</th><th>本页引用之处</th></tr></thead><tbody>
+<tr><td>[1]</td><td>@askwhyvalley，信息图「The Hamiltonian Operator」（用户提供图片，2026-11-19 确认）</td><td>第5~7、19~20房间。重写公式并改为实验面板，未粘贴图片</td></tr>
+<tr><td>[2]</td><td>@askwhyvalley，信息图「Taylor Series」（用户提供图片）</td><td>第8房间</td></tr>
+<tr><td>[3]</td><td>matharium，信息图「Lagrange Multipliers」（用户提供图片）</td><td>第4房间，对比卡片的形式</td></tr>
+<tr><td>[4]</td><td>Greydanus 等（2019）「Hamiltonian Neural Networks」，Cranmer 等（2020）「Lagrangian Neural Networks」，Chen 等（2018）「Neural Ordinary Differential Equations」，Su·Boyd·Candès（2014），Ramsauer 等（2020）「Hopfield Networks is All You Need」</td><td>第12·14·21·22房间仅介绍名称、年份与一句事实</td></tr>
+<tr><td>[5]</td><td>D. Romer，「Advanced Macroeconomics」——拉姆齐·世代交叠·投资章节的推导方式</td><td>第15~18房间仅介绍推导方式（不作主张）</td></tr>
+</tbody></table></div>
+<h3>与原始资料不同的写法</h3>
+<p>原始资料②中 e^x 示例的二次尾标"1 + x x x²/2"在本页改为 1 + x + x²/2，sin x 示例的三次尾标"x − x²/6"改为 x − x³/6。原始资料①符号框中的"Hamiltonion"改为 Hamiltonian。原始资料③示例缺少 λ 值，此处补写 λ = √2/2。</p>
+<h3>示例数值与说明用数字</h3>
+<p>配送机器人的速度与危险度、答案 A·B 的概率、SVM 的 4 个点、工资·利率·蛋糕·储蓄率数值都是为说明而设计的示例数值。所有"用数字试一试"均已用 build/check_numbers.py 验算。</p>
+<p>角色名、设定与插画未经版权所有者安相善许可不得使用。角色插画：fruitfly-lab-expressions。</p>
+<p>撰文 · 安相善（M-Robo 公司 CEO）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-11-19 · v1.4</p>
+<p><a href="index.html">目录</a> · <a href="00_orientation.html">第0篇</a> · <a href="01_lagrangian.html">第①篇</a> · <a href="02_hamiltonian.html">第②篇</a> · <a href="03_ai_lagrangian.html">第③篇</a> · <a href="04_ai_hamiltonian.html">第④篇</a> · <a href="05_economics.html">第⑤篇</a> · <a href="06_quantum.html">第⑥篇</a> · <a href="07_duel.html">第⑦篇</a> · <a href="https://github.com/adminmrobo/lagrangian_hamiltonian_lab">代码仓库</a></p>
+</div></footer>
+<script src="assets/panels.zh.js"></script>
+</body></html>

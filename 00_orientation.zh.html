@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "00_orientation.html", "en": "00_orientation.en.html", "zh": "00_orientation.zh.html", "ja": "00_orientation.ja.html", "uz": "00_orientation.uz.html", "ru": "00_orientation.ru.html", "vi": "00_orientation.vi.html"}, "cur": "zh", "auto": true, "key": "lagrangian_hamiltonian_l_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>两张地图 第0篇 — 背包检查（导览）</title>
+<meta name="description" content="用三个小实验简要回顾碗、上坡箭头和弯曲度。跳过也可以。">
+<meta property="og:type" content="article"><meta property="og:title" content="两张地图 第0篇 — 背包检查（导览）"><meta property="og:description" content="用三个小实验简要回顾碗、上坡箭头和弯曲度。跳过也可以。">
+<meta property="og:image" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/assets/og/og_00.jpg"><meta property="og:url" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/00_orientation.html"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Ahn Sangsun">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="alternate" hreflang="ko" href="00_orientation.html"><link rel="alternate" hreflang="en" href="00_orientation.en.html"><link rel="alternate" hreflang="zh-CN" href="00_orientation.zh.html"><link rel="alternate" hreflang="ja" href="00_orientation.ja.html"><link rel="alternate" hreflang="uz" href="00_orientation.uz.html"><link rel="alternate" hreflang="ru" href="00_orientation.ru.html"><link rel="alternate" hreflang="vi" href="00_orientation.vi.html"><link rel="alternate" hreflang="x-default" href="00_orientation.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div id="prog"></div>
+<nav class="top"><div class="row"><a class="logo" href="index.html">两张<i>地图</i></a><div class="links"><a href="#bag1">碗与斜率</a><a href="#bag2">上坡箭头</a><a href="#bag3">弯曲度</a><a href="#check">检测</a><a href="01_lagrangian.html">前往第①篇</a></div></div></nav>
+<div class="cover"><div class="frame"><img class="art" src="assets/img/cover_00.webp" alt="研究室书桌 · 背包检查" width="1600" height="900"><span class="cap">研究室书桌 · 背包检查</span></div></div>
+<header class="hero"><div class="wrap"><span class="kicker">第0篇 · 导览</span><h1>背包检查</h1>
+<p class="lead">打开地图之前，博士先打开西娅和茉雅的背包。取出的东西有三样——都是在碗系列中用过的。</p>
+<p>如果先看过坐标轴上的碗系列会更好。第一次看的话，只读这一部分也能跟上。</p>
+<a class="skip" href="01_lagrangian.html#r01">跳过，直接去第1房间 →</a>
+<p class="byline" style="margin-top:12px">撰文 · 安相善（M-Robo 公司 CEO）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-11-19 · v1.4</p></div></header>
+<section><div class="wrap"><div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>打开两张地图之前，先看看背包。碗、箭头，还有弯曲。</div></div><div class="line"><img src="assets/chars/sia_e01.webp" alt="西娅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-sia)">西娅</b>这些都是碗系列里见过的！</div></div><div class="line r"><img src="assets/chars/moa_e09.webp" alt="茉雅" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-moa)">茉雅</b>用这些就能解释物理和AI吗？</div></div><div class="line"><img src="assets/chars/doctor_e16.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>足够了。一个一个拿出来看看。</div></div></div></div></section>
+<section class="room" id="bag1"><div class="wrap"><h2>背包里的 ① 碗与斜率</h2>
+<div class="box"><h4>三行摘要</h4><ol><li>误差碗 y = x² 上的每个点都有斜率（导数）。</li><li>斜率为正时右边是上坡，为负时左边是上坡。</li><li>梯度下降沿着斜率的反方向一步步走下去。</li></ol></div>
+<div class="panel"><div class="ph"><b>实验</b><small>改变点的位置 x 看看</small></div><div id="pp-o1" data-panel="o1"></div><div class="ctrl"><label>x <input type="range" min="-2" max="2" step="0.25" value="1" aria-label="位置"></label></div><div class="readout" aria-live="polite"></div></div>
+<p class="muted">更多：<a href="https://adminmrobo.github.io/optimization_3d_map/first_step_1.html">优化第一步 — 喜欢导数吗</a></p></div></section>
+<section class="room" id="bag2"><div class="wrap"><h2>背包里的 ② 等高线与上坡箭头</h2>
+<div class="box"><h4>三行摘要</h4><ol><li>高度相同的点连成的线是等高线。</li><li>上坡箭头（梯度）总是与等高线垂直。</li><li>7번 방의 &quot;직각으로 도는 화살표&quot;가 여기서 나옵니다.</li></ol></div>
+<div class="panel"><div class="ph"><b>实验</b><small>拖动这个点看看</small></div><div id="pp-o2" data-panel="o2"></div><div class="ctrl"></div><div class="readout" aria-live="polite"></div></div>
+<p class="muted">更多：<a href="https://adminmrobo.github.io/optimization_3d_map/3_arrow_field.html">坐标轴上的碗 第3篇 — 箭头田野</a></p></div></section>
+<section class="room" id="bag3"><div class="wrap"><h2>背包里的 ③ 碗底的弯曲度</h2>
+<div class="box"><h4>三行摘要</h4><ol><li>同样是碗，底部可能尖也可能平。</li><li>弯曲度用二阶导数（海森矩阵）来测量。y = a·x² 时为 2a。</li><li>8번 방 테일러 급수의 &quot;2번째 항&quot;이 바로 이 굽음입니다.</li></ol></div>
+<div class="panel"><div class="ph"><b>实验</b><small>改变弯曲度 a 看看</small></div><div id="pp-o3" data-panel="o3"></div><div class="ctrl"><label>a <input type="range" min="0.25" max="2" step="0.25" value="1" aria-label="弯曲度"></label></div><div class="readout" aria-live="polite"></div></div>
+<p class="muted">更多：<a href="https://adminmrobo.github.io/optimization_3d_map/1_math_map.html">坐标轴上的碗 第1篇 — 数学篇</a></p></div></section>
+<section id="check"><div class="wrap"><h2>背包检测 3 题</h2><div class="quiz" data-ans="1" data-ok="2x = 2입니다." data-no="실험 ①에서 x = 1로 놓아 보세요."><div class="qq">检测题 — y = x² 在 x = 1 处的斜率是？</div><div class="opts"><button type="button">1</button><button type="button">2</button><button type="button">0</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-ans="1" data-ok="늘 직각입니다." data-no="실험 ②에서 점을 옮겨 보세요."><div class="qq">检测题 — 上坡箭头与等高线的夹角是？</div><div class="opts"><button type="button">平行</button><button type="button">垂直</button><button type="button">45度</button></div><div class="fb" aria-live="polite"></div></div><div class="quiz" data-ans="1" data-ok="2a = 4입니다." data-no="y = a·x²이면 굽음은 2a입니다."><div class="qq">检测题 — y = 2x² 的弯曲度（二阶导数）是？</div><div class="opts"><button type="button">2</button><button type="button">4</button><button type="button">1</button></div><div class="fb" aria-live="polite"></div></div>
+<p id="gate" class="readout">三题全部答对，第1房间的门就会打开。</p>
+<div class="next"><span></span><a href="01_lagrangian.html#r01">前往第①篇第1房间 →</a></div></div></section>
+<script>(function(){var g=document.getElementById('gate');var qs=document.querySelectorAll('#check .quiz');function chk(){var n=0;qs.forEach(function(q){if(q.querySelector('button.ok'))n++;});if(n===qs.length){g.innerHTML='<span class=\"alert\">🔓 第1房间的门已打开！</span> <a href=\"01_lagrangian.html#r01\">进入 →</a>';}else{g.textContent='答对的题目 '+n+'/'+qs.length+' — 三题全部答对，第1房间的门就会打开。';}}qs.forEach(function(q){q.addEventListener('click',function(){setTimeout(chk,0);});});})();</script>
+<section id="kg"><div class="wrap"><h2>知识索引 — 在本页查找</h2>
+<p class="muted">这里汇集了本页出现的房间与概念。可以搜索，点击"查看说明"回到正文。</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>本体·文献包 — 带走本页的知识</h2>
+<p class="muted">将知识索引连同来源一起下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）、合并多页（kg.json）。</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{"version": "1.3", "page": "00_orientation", "series": "두 장의 지도", "nodes": [{"id": "lab:concept/lagrangian", "type": "Concept", "label": {"ko": "라그랑지안(T − V)", "en": "Lagrangian", "zh": "拉格朗日量（T − V）"}, "anchor": "#r02", "desc": "길 전체에 점수를 매기는 지도", "page": "01_lagrangian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:concept/hamiltonian", "type": "Concept", "label": {"ko": "해밀토니안(T + V)", "en": "Hamiltonian", "zh": "哈密顿量（T + V）"}, "anchor": "#r06", "desc": "지금 이 순간의 화살표를 보는 지도", "page": "02_hamiltonian", "source": "lab:work/lagrangian_hamiltonian_lab", "domain": ["math"]}, {"id": "lab:topic/hamiltonian", "type": "Topic", "label": {"ko": "해밀토니안", "en": "Hamiltonian formulation", "zh": "哈密顿量"}, "page": "00_orientation", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}, {"id": "lab:topic/lagrangian-mechanics", "type": "Topic", "label": {"ko": "라그랑지안", "en": "Lagrangian formulation", "zh": "拉格朗日量"}, "page": "00_orientation", "anchor": "#kg", "domain": ["math"], "status": "known", "confidence": "high", "level": 4, "via": "rehang-2026-11-24"}], "edges": [{"s": "lab:concept/lagrangian", "p": "relatedTo", "o": "lab:concept/hamiltonian"}, {"s": "lab:concept/hamiltonian", "p": "lab:broader", "o": "lab:topic/hamiltonian", "anchor": "#r06", "confidence": "high", "via": "rehang-2026-11-24"}, {"s": "lab:concept/lagrangian", "p": "lab:broader", "o": "lab:topic/lagrangian-mechanics", "anchor": "#r02", "confidence": "high", "via": "rehang-2026-11-24"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"}, "@graph": [{"@id": "urn:lab:concept/lagrangian", "@type": "Concept", "skos:prefLabel": [{"@value": "라그랑지안(T − V)", "@language": "ko"}, {"@value": "Lagrangian", "@language": "en"}], "skos:definition": "길 전체에 점수를 매기는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/01_lagrangian.html#r02"}, {"@id": "urn:lab:concept/hamiltonian", "@type": "Concept", "skos:prefLabel": [{"@value": "해밀토니안(T + V)", "@language": "ko"}, {"@value": "Hamiltonian", "@language": "en"}], "skos:definition": "지금 이 순간의 화살표를 보는 지도", "schema:url": "https://adminmrobo.github.io/lagrangian_hamiltonian_lab/02_hamiltonian.html#r06"}, {"@id": "lab:topic/hamiltonian", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "해밀토니안", "@language": "ko"}, {"@value": "Hamiltonian formulation", "@language": "en"}]}, {"@id": "lab:topic/lagrangian-mechanics", "@type": ["skos:Concept", "lab:Topic"], "lab:via": "rehang-2026-11-24", "skos:prefLabel": [{"@value": "라그랑지안", "@language": "ko"}, {"@value": "Lagrangian formulation", "@language": "en"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id": "askwhyvalley_hamiltonian", "type": "graphic", "title": "The Hamiltonian Operator (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}, "note": "사용자 제공 이미지. 다시 그려 실험 패널로 바꿈"}, {"id": "askwhyvalley_taylor", "type": "graphic", "title": "Taylor Series (infographic)", "author": [{"literal": "@askwhyvalley"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "matharium_lagrange", "type": "graphic", "title": "Lagrange Multipliers (infographic)", "author": [{"literal": "matharium"}], "accessed": {"date-parts": [[2026, 11, 19]]}}, {"id": "greydanus2019", "type": "paper-conference", "title": "Hamiltonian Neural Networks", "author": [{"family": "Greydanus"}, {"family": "Dzamba"}, {"family": "Yosinski"}], "issued": {"date-parts": [[2019]]}, "container-title": "NeurIPS"}, {"id": "cranmer2020", "type": "article", "title": "Lagrangian Neural Networks", "author": [{"family": "Cranmer"}], "issued": {"date-parts": [[2020]]}}, {"id": "chen2018", "type": "paper-conference", "title": "Neural Ordinary Differential Equations", "author": [{"family": "Chen"}], "issued": {"date-parts": [[2018]]}, "container-title": "NeurIPS"}, {"id": "su2014", "type": "paper-conference", "title": "A Differential Equation for Modeling Nesterov's Accelerated Gradient Method", "author": [{"family": "Su"}, {"family": "Boyd"}, {"family": "Candès"}], "issued": {"date-parts": [[2014]]}}, {"id": "ramsauer2020", "type": "article", "title": "Hopfield Networks is All You Need", "author": [{"family": "Ramsauer"}], "issued": {"date-parts": [[2020]]}}, {"id": "romer_am", "type": "book", "title": "Advanced Macroeconomics", "author": [{"family": "Romer", "given": "David"}], "publisher": "McGraw-Hill"}]</script>
+<script type="application/json" id="page-meta">{"title": "00_orientation", "series": "两张地图", "creator": [{"name": "안상선", "role": "author", "affiliation": "(주)M-Robo"}], "date": "2026-11-19", "version": "v1.4", "license": "캐릭터·그림 무단 사용 금지", "series_ko": "두 장의 지도", "language": ["zh"], "translationOf": "00_orientation.html"}</script>
+<footer><div class="wrap">
+<h3>出处</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>参考资料</th><th>本页引用之处</th></tr></thead><tbody>
+<tr><td>[1]</td><td>@askwhyvalley，信息图「The Hamiltonian Operator」（用户提供图片，2026-11-19 确认）</td><td>第5~7、19~20房间。重写公式并改为实验面板，未粘贴图片</td></tr>
+<tr><td>[2]</td><td>@askwhyvalley，信息图「Taylor Series」（用户提供图片）</td><td>第8房间</td></tr>
+<tr><td>[3]</td><td>matharium，信息图「Lagrange Multipliers」（用户提供图片）</td><td>第4房间，对比卡片的形式</td></tr>
+<tr><td>[4]</td><td>Greydanus 等（2019）「Hamiltonian Neural Networks」，Cranmer 等（2020）「Lagrangian Neural Networks」，Chen 等（2018）「Neural Ordinary Differential Equations」，Su·Boyd·Candès（2014），Ramsauer 等（2020）「Hopfield Networks is All You Need」</td><td>第12·14·21·22房间仅介绍名称、年份与一句事实</td></tr>
+<tr><td>[5]</td><td>D. Romer，「Advanced Macroeconomics」——拉姆齐·世代交叠·投资章节的推导方式</td><td>第15~18房间仅介绍推导方式（不作主张）</td></tr>
+</tbody></table></div>
+<h3>与原始资料不同的写法</h3>
+<p>原始资料②中 e^x 示例的二次尾标"1 + x x x²/2"在本页改为 1 + x + x²/2，sin x 示例的三次尾标"x − x²/6"改为 x − x³/6。原始资料①符号框中的"Hamiltonion"改为 Hamiltonian。原始资料③示例缺少 λ 值，此处补写 λ = √2/2。</p>
+<h3>示例数值与说明用数字</h3>
+<p>配送机器人的速度与危险度、答案 A·B 的概率、SVM 的 4 个点、工资·利率·蛋糕·储蓄率数值都是为说明而设计的示例数值。所有"用数字试一试"均已用 build/check_numbers.py 验算。</p>
+<p>角色名、设定与插画未经版权所有者安相善许可不得使用。角色插画：fruitfly-lab-expressions。</p>
+<p>撰文 · 安相善（M-Robo 公司 CEO）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">作者简介</a> · 2026-11-19 · v1.4</p>
+<p><a href="index.html">目录</a> · <a href="00_orientation.html">第0篇</a> · <a href="01_lagrangian.html">第①篇</a> · <a href="02_hamiltonian.html">第②篇</a> · <a href="03_ai_lagrangian.html">第③篇</a> · <a href="04_ai_hamiltonian.html">第④篇</a> · <a href="05_economics.html">第⑤篇</a> · <a href="06_quantum.html">第⑥篇</a> · <a href="07_duel.html">第⑦篇</a> · <a href="https://github.com/adminmrobo/lagrangian_hamiltonian_lab">代码仓库</a></p>
+</div></footer>
+<script src="assets/panels.zh.js"></script>
+</body></html>
