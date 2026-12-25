@@ -40,21 +40,22 @@ function mount(){if(document.getElementById('i18nSel'))return;
   b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Two maps Part ⑤ — Two maps of economics — one scene vs. endless time</title>
-<meta name="description" content="We see whether the growth, saving, and investment models of macroeconomics fall on one of the two maps.">
-<meta property="og:type" content="article"><meta property="og:title" content="Two maps Part ⑤ — Two maps of economics — one scene vs. endless time"><meta property="og:description" content="We see whether the growth, saving, and investment models of macroeconomics fall on one of the two maps.">
-<meta property="og:image" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/assets/og/og_05.jpg"><meta property="og:url" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/05_economics.html"><meta name="twitter:card" content="summary_large_image">
+<title>二枚の地図 ⑤編 — 経済学の二つの地図 — 一つの場面 vs 終わりのない時間</title>
+<meta name="description" content="マクロ経済学の成長・貯蓄・投資モデルが、二つの地図のどちらで解けるかを見ます。">
+<meta property="og:type" content="article"><meta property="og:title" content="二枚の地図 ⑤編 — 経済学の二つの地図 — 一つの場面 vs 終わりのない時間"><meta property="og:description" content="マクロ経済学の成長・貯蓄・投資モデルが、二つの地図のどちらで解けるかを見ます。">
+<meta property="og:image" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/assets/og/og_05.jpg"><meta property="og:url" content="https://adminmrobo.github.io/lagrangian_hamiltonian_lab/05_economics.ja.html"><meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Ahn Sangsun">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lab.css">
 
 
+
 <link rel="alternate" hreflang="ko" href="05_economics.html"><link rel="alternate" hreflang="en" href="05_economics.en.html"><link rel="alternate" hreflang="zh-CN" href="05_economics.zh.html"><link rel="alternate" hreflang="ja" href="05_economics.ja.html"><link rel="alternate" hreflang="uz" href="05_economics.uz.html"><link rel="alternate" hreflang="ru" href="05_economics.ru.html"><link rel="alternate" hreflang="vi" href="05_economics.vi.html"><link rel="alternate" hreflang="x-default" href="05_economics.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
 <div id="prog"></div>
-<nav class="top"><div class="row"><a class="logo" href="index.html">二枚の<i>地図</i></a><div class="links"><a href="#r15">Room 15</a><a href="#r16">Room 16</a><a href="#r17">Room 17</a><a href="#r18">Room 18</a></div></div></nav>
+<nav class="top"><div class="row"><a class="logo" href="index.html">二枚の<i>地図</i></a><div class="links"><a href="#r15">15番の部屋</a><a href="#r16">16番の部屋</a><a href="#r17">17番の部屋</a><a href="#r18">18番の部屋</a></div></div></nav>
 <div class="cover"><div class="frame"><img class="art" src="assets/img/cover_05.webp" alt="⑤編 · 部屋15〜18" width="1600" height="900"><span class="cap">⑤編 · 部屋15〜18</span></div></div>
 <header class="hero"><div class="wrap"><span class="kicker">⑤編 · 部屋15〜18</span><h1>経済学の二つの地図 — 一つの場面 vs 終わりのない時間</h1><p class="lead">一つの場面・二期間の選択はラグランジアン、終わりなく続く時間の選択はハミルトニアン。マクロ経済学の中でも二つの地図に分かれます。</p>
 <p class="byline">文 · アン・サンソン((株)M-Robo 代表) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a> · 2026-11-19 · v1.4</p></div></header>
@@ -77,13 +78,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="try"><b>数字で一度やってみる</b><ol class="steps"><li>貯蓄率0.2 → 機械2.83、消費1.131</li><li>貯蓄率1/3 → 機械6.09、消費1.217(最大)</li><li>貯蓄率0.5 → 機械11.18、消費1.118</li></ol></div>
 <details class="formula"><summary>式で見る(知らなくても大丈夫)— 式の部品4つと記号の読み方</summary>
 <table><thead><tr><th>式の部品</th><th>意味</th></tr></thead><tbody><tr><td class='m'>y = k^(1/3)</td><td>働き手一人あたりの生産(kは機械)</td></tr><tr><td class='m'>0.1k</td><td>機械の維持費 = (人口増加0.02 + 摩耗率0.08) × k</td></tr><tr><td class='m'>c + 0.1k = y</td><td>柵: 消費 + 維持費 = 生産</td></tr><tr><td class='m'>生産の傾き = 0.1</td><td>ラグランジアンの答(λ = 1)</td></tr></tbody></table>
-<div class="symread"><b>Reading the symbols</b><span><b>λ</b> lambda — the value of one condition (shadow price)</span></div></details>
+<div class="symread"><b>記号の読み方</b><span><b>λ</b> ラムダ — 条件ひとつの値(影の価格)</span></div></details>
 <div class="q"><img src="assets/chars/haru_e16.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b> モデル自体は最適化ではないのに、「最も良い貯蓄率は？」と問えばラグランジアンが出てくるんですね。</div></div></div>
 </div>
 <div class="pair"><div class="box"><h4>日常でいえば</h4><p>月給を一切貯めなくても、全部貯めても長くは続きません。適当な割合があります。</p></div><div class="box ml"><h4>AIでは</h4><p>「モデルは決めておき、設定値（ハイパーパラメータ）一つを選んで成果を最大にする」という構造が同じです。学習率を選ぶことと似ています。</p></div></div>
 
 <div class="talk"><div class="line"><img src="assets/chars/doctor_e08.webp" alt="博士" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-doc)">博士</b>「月給の何%を貯めるか？」を国の単位で問う部屋です。経済学にも二つの地図があります。まずは一場面の選択です。</div></div><div class="line"><img src="assets/chars/jupanbot_e16.webp" alt="算盤ボット" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-robo)">アバボット</b>ソローモデルも最適化モデルでしょ?全部最適化じゃないですか!</div></div><div class="line"><img src="assets/chars/fruitfly_e09.webp" alt="ショウジョウバエ研究員" width="96" height="96" loading="lazy"><div class="bub"><b style="color:var(--c-fly)">ショウジョウバエ研究員</b>貯蓄率を動かしてみて。消費の曲線の頂点がどこか。</div></div></div>
-<div class="panel"><div class="ph"><b>실험 패널 15</b><small>저축률을 바꿔 보세요 · 생산 k^(1/3), 유지비 0.1k</small></div><div id="pp-p15" data-panel="p15"></div><div class="ctrl"><label>貯蓄率 <input type="range" min="0.05" max="0.9" step="0.01" value="0.2" aria-label="貯蓄率"></label></div><div class="readout" aria-live="polite"></div></div>
+<div class="panel"><div class="ph"><b>実験パネル15</b><small>貯蓄率を変えてみてください · 生産 k^(1/3)、維持費 0.1k</small></div><div id="pp-p15" data-panel="p15"></div><div class="ctrl"><label>貯蓄率 <input type="range" min="0.05" max="0.9" step="0.01" value="0.2" aria-label="貯蓄率"></label></div><div class="readout" aria-live="polite"></div></div>
 <div class="solve"><h4>解説</h4><p>貯蓄率1/3(約0.33)で消費が1.217と最大になります。これが黄金律です。</p><p>ソローモデルは貯蓄率を選びません(アバボットの誤答)。黄金律を問うとき初めて、柵のある最適化になります。</p></div>
 <div class="box aicheck"><h4>AIの判断コーナー — そのまま信じてよいか?</h4><p><b>AIの答え</b> AIアシスタントが「ソローモデルは貯蓄率を最適化するモデル」と答えました。</p><p><b>確認の質問</b> ソローモデルで貯蓄率は誰が決めますか?選ぶ問題はどこで生じますか?</p><details><summary>確認結果を見る</summary><p>モデルは貯蓄率を与えられた値として置きます。「消費が最も大きくなる貯蓄率（黄金律）」を問うたときだけ最適化問題になります。</p></details></div>
 <div class="limit"><b>この部屋の限界</b> — 黄金律は「一場面（定常状態）」しか見ません。人が二つの時点にわたって選ぶならどうなるか？ → 16番の部屋</div>
@@ -95,7 +96,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h2>二期間を生きる人 — 世代重複</h2><p class="muted">若いときに稼ぎ、老後に使う。二時点なのでラグランジアン</p>
 <div class="tags"><span class="tag src">このページで新しく作った実験・例の数値</span><span class="tag how">方法: 二期間の予算の柵 + λ</span><span class="tag day">日常: 老後のための貯金</span></div>
 <div class="duo">
-<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — 若いときに稼いだお金を、今使うか老後に使うか分けたいです。</li><li><b>前の部屋の限界</b> — 黄金律は一場面しか見ないので、「いつ使うか」を扱えません。</li><li><b>解法</b> — 若いときと老いたときの二時点の予算を柵にして、λを付けて解きます(ダイアモンドモデル)。</li></ol><div class="easy"><b>Simply put</b> — if you hold back 10,000 won today, you get 15,000 won tomorrow. We balance today's and tomorrow's satisfaction.</div></div>
+<div class="box why"><h4>なぜこの方法を使うのか</h4><ol><li><b>問題</b> — 若いときに稼いだお金を、今使うか老後に使うか分けたいです。</li><li><b>前の部屋の限界</b> — 黄金律は一場面しか見ないので、「いつ使うか」を扱えません。</li><li><b>解法</b> — 若いときと老いたときの二時点の予算を柵にして、λを付けて解きます(ダイアモンドモデル)。</li></ol><div class="easy"><b>쉽게 말하면</b> — 오늘 1만 원을 참으면 내일 1만 5천 원이 됩니다. 오늘과 내일의 만족을 맞춥니다.</div></div>
 <div class="box mathbox"><h4>数式が苦手な助手が代わりに尋ねます</h4>
 <div class="q"><img src="assets/chars/haru_e04.webp" alt="助手ハル" width="96" height="96" loading="lazy"><div><b>助手</b>二期間しかないなら、ハミルトニアンは使わないんですか?</div></div>
 <p class="saywords"><b>言葉で先に</b> — 稼いだお金を若いときと老後に分けます。二時点の満足を足して、最も大きな分け方を探します。</p>
